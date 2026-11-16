@@ -1,5 +1,7 @@
 # Adobe XD MCP · v0.1
 
+**简体中文** | [English](README.en.md)
+
 > **仅验证 Windows**：其他操作系统尚未验证。
 
 本仓库发布版本：**v0.1**（包版本 `0.1.0`）。这是整理后的首次 GitHub 发布，保留现有功能。
@@ -23,11 +25,26 @@
 
 ### 中文快速开始
 
+准备 Node.js 24 或更新版本、Git、Adobe XD 和本地 MCP 客户端。仓库处于私有状态时，需要具有访问权限。
+
+```powershell
+git clone https://github.com/KujoMiyak0/Adobe-XD-MCP.git
+cd Adobe-XD-MCP
+npm ci
+npm run build
+```
+
+也可解压 [v0.1 发布压缩包](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/tag/v0.1)，进入其中的 `Adobe-XD-MCP` 文件夹，再运行 `npm ci` 和 `npm run build`。
+
 1. 安装 Node.js 24 或更新版本，在项目目录运行 `npm ci`、`npm run build`。
 2. 在 XD 的“插件 → 开发 → 显示开发文件夹”中创建 `Adobe XD MCP Bridge` 文件夹，将本项目 `plugin/` 内文件复制进去。
 3. 在 XD 重新加载插件，打开“XD MCP Bridge”面板并保持打开。
 4. 在 MCP 客户端配置 `node` 启动本项目的 `dist/index.js`，路径改为你的实际安装路径。
 5. 如需读取本地 XD 文件，设置 `XD_MCP_ALLOWED_ROOTS` 为允许访问的设计文件目录。
+
+客户端配置示例见下方 [Configure the MCP server](#configure-the-mcp-server)。请将示例中的项目路径和设计目录改为本机实际路径。若客户端无法找到 `node`，将 `command` 改为 Node.js 可执行文件的完整路径；配置后重载 MCP 连接。
+
+打开 XD 文档并保持桥接面板打开，让 AI 先调用 `xd_live_status` 检查连接，再读取文档、提交修改。收到任务后在面板点击“应用这组修改”，通过 `xd_live_edit_status` 检查执行结果，最后在 XD 中保存。
 
 发布 ZIP 包含源码、编译文件和插件；不包含 `node_modules`，首次使用仍需 `npm ci`。Windows 截图依赖系统 .NET Framework 编译器；其他系统不提供该截图功能。
 
