@@ -1,0 +1,156 @@
+﻿owner,kind,member,tool,status,signature,official_file
+AngularGradient,constructor,AngularGradient,xd_api_angular_gradient_new,present,**new AngularGradient**(): [AngularGradient](#AngularGradient),develop\reference\angular-gradient.md
+AngularGradient,method,clone,xd_api_angular_gradient_clone,present,**clone**(): `AngularGradient`,develop\reference\angular-gradient.md
+AngularGradient,method,getEndPoints,xd_api_angular_gradient_get_end_points,present,**getEndPoints**(): `Array<number>`,develop\reference\angular-gradient.md
+AngularGradient,method,setEndPoints,xd_api_angular_gradient_set_end_points,present,"**setEndPoints**(`startX`, `startY`, `endX`, `endY`)",develop\reference\angular-gradient.md
+application,method,editDocument,xd_api_application_edit_document,present,"**editDocument**(`options`, `editFunction`) | (`editFunction`)",develop\reference\application.md
+application,method,createRenditions,xd_api_application_create_renditions,present,**createRenditions**(`renditions`),develop\reference\application.md
+application,method,import,xd_api_application_import,present,**import**(`entries`),develop\reference\application.md
+assets,method,colors.get,xd_api_assets_colors_get,present,**colors.get**(): `Array.<ColorAsset|GradientAsset>`,develop\reference\assets.md
+assets,method,colors.add,xd_api_assets_colors_add,present,**colors.add**(`colorAssets`): `number`,develop\reference\assets.md
+assets,method,colors.delete,xd_api_assets_colors_delete,present,**colors.delete**(`colorAssets`): `number`,develop\reference\assets.md
+assets,method,characterStyles.get,xd_api_assets_character_styles_get,present,**characterStyles.get**(): `Array.<CharacterStyleAsset>`,develop\reference\assets.md
+assets,method,characterStyles.add,xd_api_assets_character_styles_add,present,**characterStyles.add**(`charStyleAssets`): `number`,develop\reference\assets.md
+assets,method,characterStyles.delete,xd_api_assets_character_styles_delete,present,**characterStyles.delete**(`charStyleAssets`): `number`,develop\reference\assets.md
+Blur,constructor,Blur,xd_api_blur_new,present,**new Blur**(): [Blur](#Blur),develop\reference\Blur.md
+clipboard,method,copyText,xd_api_clipboard_copy_text,present,**copyText**(`text`),develop\reference\clipboard.md
+cloud,method,getSharedArtifacts,xd_api_cloud_get_shared_artifacts,present,**getSharedArtifacts()**: `Array.<PrototypeArtifact|SpecsArtifact>`,develop\reference\cloud.md
+Color,constructor,Color,xd_api_color_new,present,"**Color**(`value`, `opacity`)",develop\reference\Color.md
+Color,method,toRgba,xd_api_color_to_rgba,present,"**toRgba**(): `{r:number, g:number, b:number, a:number}`",develop\reference\Color.md
+Color,method,toHex,xd_api_color_to_hex,present,**toHex**(`forceSixDigits`): `string`,develop\reference\Color.md
+Color,method,clone,xd_api_color_clone,present,**clone**(): [Color](#Color),develop\reference\Color.md
+commands,method,group,xd_api_commands_group,present,**group**(),develop\reference\commands.md
+commands,method,ungroup,xd_api_commands_ungroup,present,**ungroup**(),develop\reference\commands.md
+commands,method,createMaskGroup,xd_api_commands_create_mask_group,present,**createMaskGroup**(),develop\reference\commands.md
+commands,method,convertToPath,xd_api_commands_convert_to_path,present,**convertToPath**(),develop\reference\commands.md
+commands,method,outlineStroke,xd_api_commands_outline_stroke,present,**outlineStroke**(),develop\reference\commands.md
+commands,method,duplicate,xd_api_commands_duplicate,present,**duplicate**(),develop\reference\commands.md
+commands,method,bringToFront,xd_api_commands_bring_to_front,present,**bringToFront**(),develop\reference\commands.md
+commands,method,bringForward,xd_api_commands_bring_forward,present,**bringForward**(),develop\reference\commands.md
+commands,method,sendToBack,xd_api_commands_send_to_back,present,**sendToBack**(),develop\reference\commands.md
+commands,method,sendBackward,xd_api_commands_send_backward,present,**sendBackward**(),develop\reference\commands.md
+commands,method,alignLeft,xd_api_commands_align_left,present,**alignLeft**(),develop\reference\commands.md
+commands,method,alignRight,xd_api_commands_align_right,present,**alignRight**(),develop\reference\commands.md
+commands,method,alignHorizontalCenter,xd_api_commands_align_horizontal_center,present,**alignHorizontalCenter**(),develop\reference\commands.md
+commands,method,alignTop,xd_api_commands_align_top,present,**alignTop**(),develop\reference\commands.md
+commands,method,alignBottom,xd_api_commands_align_bottom,present,**alignBottom**(),develop\reference\commands.md
+commands,method,alignVerticalCenter,xd_api_commands_align_vertical_center,present,**alignVerticalCenter**(),develop\reference\commands.md
+commands,method,distributeHorizontal,xd_api_commands_distribute_horizontal,present,**distributeHorizontal**(),develop\reference\commands.md
+commands,method,distributeVertical,xd_api_commands_distribute_vertical,present,**distributeVertical**(),develop\reference\commands.md
+commands,method,alignToPixelGrid,xd_api_commands_align_to_pixel_grid,present,**alignToPixelGrid**(),develop\reference\commands.md
+commands,method,makeBackground,xd_api_commands_make_background,present,**makeBackground**(),develop\reference\commands.md
+commands,method,replaceBackground,xd_api_commands_replace_background,present,**replaceBackground**(),develop\reference\commands.md
+commands,method,reset3DTransforms,xd_api_commands_reset3_dtransforms,present,**reset3DTransforms**(),develop\reference\commands.md
+Group,method,addChild,xd_api_group_add_child,present,"**addChild**(`node`, `index`)",develop\reference\Group.md
+Group,method,addChildAfter,xd_api_group_add_child_after,present,"**addChildAfter**(`node`, `relativeTo`)",develop\reference\Group.md
+Group,method,addChildBefore,xd_api_group_add_child_before,present,"**addChildBefore**(`node`, `relativeTo`)",develop\reference\Group.md
+Group,method,removeAllChildren,xd_api_group_remove_all_children,present,**removeAllChildren**(),develop\reference\Group.md
+ImageFill,constructor,ImageFill,xd_api_image_fill_new,present,**new ImageFill**(`fileOrDataURI`): [ImageFill](#ImageFill),develop\reference\image-fill.md
+ImageFill,method,clone,xd_api_image_fill_clone,present,**clone**(): [ImageFill](#ImageFill),develop\reference\image-fill.md
+InnerShadow,constructor,InnerShadow,xd_api_inner_shadow_new,present,"new InnerShadow(`?x`, `?y`, `?blur`, `?color`, `?visible`): [InnerShadow](#InnerShadow)",develop\reference\inner-shadow.md
+InnerShadow,method,setShadow,xd_api_inner_shadow_set_shadow,present,"setShadow(`x`, `y`, `blur`, `color`, `?visible`)",develop\reference\inner-shadow.md
+Line,method,setStartEnd,xd_api_line_set_start_end,present,"**setStartEnd**(`startX`, `startY`, `endX`, `endY`)",develop\reference\Line.md
+LinearGradient,constructor,LinearGradient,xd_api_linear_gradient_new,present,**new LinearGradient**(): [LinearGradient](#LinearGradient),develop\reference\linear-gradient.md
+LinearGradient,method,clone,xd_api_linear_gradient_clone,present,**clone()**: [LinearGradient](#LinearGradient),develop\reference\linear-gradient.md
+LinearGradient,method,getEndPoints,xd_api_linear_gradient_get_end_points,present,**getEndPoints()**: `Array<number>`,develop\reference\linear-gradient.md
+LinearGradient,method,setEndPoints,xd_api_linear_gradient_set_end_points,present,"**setEndPoints**(`startX`, `startY`, `endX`, `endY`)",develop\reference\linear-gradient.md
+Matrix,constructor,Matrix,xd_api_matrix_new,present,"**new Matrix**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,setFrom,xd_api_matrix_set_from,present,**setFrom**(`otherMatrix`),develop\reference\Matrix.md
+Matrix,method,clone,xd_api_matrix_clone,present,**clone**(): [Matrix](#Matrix),develop\reference\Matrix.md
+Matrix,method,add,xd_api_matrix_add,present,"**add**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,multLeft,xd_api_matrix_mult_left,present,"**multLeft**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,invert,xd_api_matrix_invert,present,**invert**(): [Matrix](#Matrix),develop\reference\Matrix.md
+Matrix,method,translate,xd_api_matrix_translate,present,"**translate**(`tx`, `ty`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,scale,xd_api_matrix_scale,present,"**scale**(`sx`, `sy`, `cx`, `cy`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,rotate,xd_api_matrix_rotate,present,"**rotate**(`angle`, `cx`, `cy`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,x,xd_api_matrix_x,present,"**x**(`x`, `y`): `number`",develop\reference\Matrix.md
+Matrix,method,y,xd_api_matrix_y,present,"**y**(`x`, `y`): `number`",develop\reference\Matrix.md
+Matrix,method,transformPoint,xd_api_matrix_transform_point,present,"**transformPoint**(`point`): `{x:number, y:number}`",develop\reference\Matrix.md
+Matrix,method,transformRect,xd_api_matrix_transform_rect,present,"**transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`",develop\reference\Matrix.md
+Matrix,method,getTranslate,xd_api_matrix_get_translate,present,**getTranslate**(): `Array.<number>`,develop\reference\Matrix.md
+Matrix,method,scaleFactors,xd_api_matrix_scale_factors,present,"**scaleFactors**(): `{scaleX:number, scaleY:number}`",develop\reference\Matrix.md
+Matrix,method,removedScaleMatrix,xd_api_matrix_removed_scale_matrix,present,"**removedScaleMatrix**(`scaleX`, `scaleY`): [Matrix](#Matrix)",develop\reference\Matrix.md
+Matrix,method,hasSkew,xd_api_matrix_has_skew,present,**hasSkew**(): `boolean`,develop\reference\Matrix.md
+Matrix3D,constructor,Matrix3D,xd_api_matrix3_d_new,present,"**new Matrix3D**(`a`, `b`, `c`, `d`, `e`, `f`, `m20`, `m21`, `m02`, `m12`, `m22`, `mz`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,newFrom,xd_api_matrix3_d_new_from,present,**newFrom**(`m`): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,setFrom,xd_api_matrix3_d_set_from,present,**setFrom**(`otherMatrix`),develop\reference\matrix3-d.md
+Matrix3D,method,clone,xd_api_matrix3_d_clone,present,**clone**(): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,add,xd_api_matrix3_d_add,present,"**add**(`m1`, `m2`): [Matrix](/develop/reference/matrix.md) | [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,clear3D,xd_api_matrix3_d_clear3_d,present,**clear3D**(),develop\reference\matrix3-d.md
+Matrix3D,method,strictHas3D,xd_api_matrix3_d_strict_has3_d,present,**strictHas3D**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,has3D,xd_api_matrix3_d_has3_d,present,**has3D**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,set6,xd_api_matrix3_d_set6,present,"**set6**(`a`, `b`, `c`, `d`, `e`, `f`)",develop\reference\matrix3-d.md
+Matrix3D,method,setIdentity,xd_api_matrix3_d_set_identity,present,**setIdentity**(),develop\reference\matrix3-d.md
+Matrix3D,method,isIdentity,xd_api_matrix3_d_is_identity,present,**isIdentity**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,isInvertible,xd_api_matrix3_d_is_invertible,present,**isInvertible**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,invert,xd_api_matrix3_d_invert,present,**invert**(): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,setConcat,xd_api_matrix3_d_set_concat,present,"**setConcat**(`a`, `b`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,multRight,xd_api_matrix3_d_mult_right,present,"**multRight**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,multLeft,xd_api_matrix3_d_mult_left,present,"**multLeft**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,translate,xd_api_matrix3_d_translate,present,"**translate**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,translateLeft,xd_api_matrix3_d_translate_left,present,"**translateLeft**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,translateWithPoint,xd_api_matrix3_d_translate_with_point,present,**translateWithPoint**(`point`): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,getTranslate,xd_api_matrix3_d_get_translate,present,**getTranslate**(): `Array`,develop\reference\matrix3-d.md
+Matrix3D,method,scale,xd_api_matrix3_d_scale,present,"**scale**(`scale`, `sy`, `sz`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,rotate,xd_api_matrix3_d_rotate,present,"**rotate**(`a`, `x`, `y`): [Matrix3D](#Matrix3D)",develop\reference\matrix3-d.md
+Matrix3D,method,rotateX,xd_api_matrix3_d_rotate_x,present,**rotateX**(`a`): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,rotateY,xd_api_matrix3_d_rotate_y,present,**rotateY**(`a`): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+Matrix3D,method,x,xd_api_matrix3_d_x,present,"**x**(`x`, `y`, `z`): `number`",develop\reference\matrix3-d.md
+Matrix3D,method,y,xd_api_matrix3_d_y,present,"**y**(`x`, `y`, `z`): `number`",develop\reference\matrix3-d.md
+Matrix3D,method,z,xd_api_matrix3_d_z,present,"**z**(`x`, `y`, `z`): `number`",develop\reference\matrix3-d.md
+Matrix3D,method,transformPoint,xd_api_matrix3_d_transform_point,present,"**transformPoint**(`point`): `{x:number, y:number}`",develop\reference\matrix3-d.md
+Matrix3D,method,transformOrigin,xd_api_matrix3_d_transform_origin,present,"**transformOrigin**(): `{x:number, y:number}`",develop\reference\matrix3-d.md
+Matrix3D,method,transformRect,xd_api_matrix3_d_transform_rect,present,"**transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`",develop\reference\matrix3-d.md
+Matrix3D,method,hasSkew,xd_api_matrix3_d_has_skew,present,**hasSkew**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,hasSkewXZ,xd_api_matrix3_d_has_skew_xz,present,**hasSkewXZ**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,hasSkewYZ,xd_api_matrix3_d_has_skew_yz,present,**hasSkewYZ**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,isTranslationOnly,xd_api_matrix3_d_is_translation_only,present,**isTranslationOnly**(): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,getRotation,xd_api_matrix3_d_get_rotation,present,**getRotation**(): `number`,develop\reference\matrix3-d.md
+Matrix3D,method,flip,xd_api_matrix3_d_flip,present,"**flip**(`flipInfo`, `width`, `height`)",develop\reference\matrix3-d.md
+Matrix3D,method,equals,xd_api_matrix3_d_equals,present,**equals**(`otherMatrix`): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,strictEquals,xd_api_matrix3_d_strict_equals,present,**strictEquals**(`otherMatrix`): `boolean`,develop\reference\matrix3-d.md
+Matrix3D,method,toTransformString,xd_api_matrix3_d_to_transform_string,present,**toTransformString**(): `string`,develop\reference\matrix3-d.md
+Matrix3D,method,roundToSinglePrecision,xd_api_matrix3_d_round_to_single_precision,present,**roundToSinglePrecision**(): [Matrix3D](#Matrix3D),develop\reference\matrix3-d.md
+PerPluginStorage,method,getAll,xd_api_per_plugin_storage_get_all,present,"**getAll**(): `Object< string`, `Object<string`, `string> >`",develop\reference\per-plugin-storage.md
+PerPluginStorage,method,getForPluginId,xd_api_per_plugin_storage_get_for_plugin_id,present,"**getForPluginId**(`pluginId`): `Object<string`, `string>`",develop\reference\per-plugin-storage.md
+PerPluginStorage,method,keys,xd_api_per_plugin_storage_keys,present,**keys**(`pluginId`): `Array<string>`,develop\reference\per-plugin-storage.md
+PerPluginStorage,method,getItem,xd_api_per_plugin_storage_get_item,present,"**getItem**(`pluginId`, `key`): `?string`",develop\reference\per-plugin-storage.md
+PerPluginStorage,method,setItem,xd_api_per_plugin_storage_set_item,present,"**setItem**(`pluginId`, `key`, `value`)",develop\reference\per-plugin-storage.md
+PerPluginStorage,method,removeItem,xd_api_per_plugin_storage_remove_item,present,"**removeItem**(`pluginId`, `key`)",develop\reference\per-plugin-storage.md
+PerPluginStorage,method,toString,xd_api_per_plugin_storage_to_string,present,**toString**(): `string`,develop\reference\per-plugin-storage.md
+PerPluginStorage,method,toJSON,xd_api_per_plugin_storage_to_json,present,**toJSON**(): `Object`,develop\reference\per-plugin-storage.md
+Polygon,method,setAllCornerRadii,xd_api_polygon_set_all_corner_radii,present,**setAllCornerRadii**(`radius`),develop\reference\Polygon.md
+RadialGradient,constructor,RadialGradient,xd_api_radial_gradient_new,present,**new RadialGradient**(): [RadialGradient](#RadialGradient),develop\reference\radial-gradient.md
+RadialGradient,method,clone,xd_api_radial_gradient_clone,present,**clone**(): [RadialGradient](#RadialGradient),develop\reference\radial-gradient.md
+RadialGradient,method,getCenterPoint,xd_api_radial_gradient_get_center_point,present,"**getCenterPoint**(): `{x:number, y:number}`",develop\reference\radial-gradient.md
+RadialGradient,method,setCenterPoint,xd_api_radial_gradient_set_center_point,present,"**setCenterPoint**(`cx`, `cy`)",develop\reference\radial-gradient.md
+Rectangle,method,setAllCornerRadii,xd_api_rectangle_set_all_corner_radii,present,**setAllCornerRadii**(`radius`),develop\reference\Rectangle.md
+RepeatGrid,method,attachTextDataSeries,xd_api_repeat_grid_attach_text_data_series,present,"**attachTextDataSeries**(`textNode`, `textValues`)",develop\reference\repeat-grid.md
+RepeatGrid,method,attachImageDataSeries,xd_api_repeat_grid_attach_image_data_series,present,"**attachImageDataSeries**(`shapeNode`, `images`)",develop\reference\repeat-grid.md
+RootNode,method,addChild,xd_api_root_node_add_child,present,"**addChild**(`node`, `index`)",develop\reference\root-node.md
+RootNode,method,addChildAfter,xd_api_root_node_add_child_after,present,"**addChildAfter**(`node`, `relativeTo`)",develop\reference\root-node.md
+RootNode,method,addChildBefore,xd_api_root_node_add_child_before,present,"**addChildBefore**(`node`, `relativeTo`)",develop\reference\root-node.md
+RootNode,method,removeAllChildren,xd_api_root_node_remove_all_children,present,**removeAllChildren**(),develop\reference\root-node.md
+SceneNodeList,method,forEach,xd_api_scene_node_list_for_each,present,"**forEach**(`callback`, `thisArg`)",develop\reference\scene-node-list.md
+SceneNodeList,method,forEachRight,xd_api_scene_node_list_for_each_right,present,"**forEachRight**(`callback`, `thisArg`)",develop\reference\scene-node-list.md
+SceneNodeList,method,filter,xd_api_scene_node_list_filter,present,"**filter**(`callback`, `thisArg`): `Array.<`[SceneNode](/develop/reference/scene-node.md)`>`",develop\reference\scene-node-list.md
+SceneNodeList,method,map,xd_api_scene_node_list_map,present,"**map**(`callback`, `thisArg`): `Array.<*>`",develop\reference\scene-node-list.md
+SceneNodeList,method,some,xd_api_scene_node_list_some,present,"**some**(`callback`, `thisArg`): `boolean`",develop\reference\scene-node-list.md
+SceneNodeList,method,at,xd_api_scene_node_list_at,present,**at**(`index`): [SceneNode](/develop/reference/scene-node.md),develop\reference\scene-node-list.md
+SceneNode,method,resetToAutoConstraints,xd_api_scene_node_reset_to_auto_constraints,present,**resetToAutoConstraints**(),develop\reference\scene-node.md
+SceneNode,method,removeFromParent,xd_api_scene_node_remove_from_parent,present,**removeFromParent**(),develop\reference\scene-node.md
+SceneNode,method,moveInParentCoordinates,xd_api_scene_node_move_in_parent_coordinates,present,"**moveInParentCoordinates**(`deltaX`, `deltaY`, ?`deltaZ`)",develop\reference\scene-node.md
+SceneNode,method,placeInParentCoordinates,xd_api_scene_node_place_in_parent_coordinates,present,"**placeInParentCoordinates**(`registrationPoint`, `parentPoint`)",develop\reference\scene-node.md
+SceneNode,method,placeInParentCoordinates3D,xd_api_scene_node_place_in_parent_coordinates3_d,present,"**placeInParentCoordinates3D**(`registrationPoint`, `parentPoint`)",develop\reference\scene-node.md
+SceneNode,method,moveZDepth,xd_api_scene_node_move_zdepth,present,**moveZDepth**(`deltaZ`),develop\reference\scene-node.md
+SceneNode,method,rotateAround,xd_api_scene_node_rotate_around,present,"**rotateAround**(`deltaAngle`, `rotationCenter`)",develop\reference\scene-node.md
+SceneNode,method,rotateXAround,xd_api_scene_node_rotate_xaround,present,"**rotateXAround**(`deltaAngle`, `rotationCenter`)",develop\reference\scene-node.md
+SceneNode,method,rotateYAround,xd_api_scene_node_rotate_yaround,present,"**rotateYAround**(`deltaAngle`, `rotationCenter`)",develop\reference\scene-node.md
+SceneNode,method,resize,xd_api_scene_node_resize,present,"**resize**(`width`, `height`)",develop\reference\scene-node.md
+scenegraph,method,getNodeByGUID,xd_api_scenegraph_get_node_by_guid,present,**getNodeByGUID**(`guid`): [SceneNode](/develop/reference/scene-node.md),develop\reference\scenegraph.md
+selection,method,isInEditContext,xd_api_selection_is_in_edit_context,present,**isInEditContext**(`node`): `boolean`,develop\reference\selection.md
+Shadow,constructor,Shadow,xd_api_shadow_new,present,"**new Shadow**(`x`, `y`, `blur`, `color`, `visible`): [Shadow](#Shadow)",develop\reference\Shadow.md
+Text,method,updateText,xd_api_text_update_text,present,**updateText**(`textValue`),develop\reference\Text.md
+viewport,method,scrollIntoView,xd_api_viewport_scroll_into_view,present,"**scrollIntoView**(`node`) | (`x`, `y`, `width`, `height`)",develop\reference\viewport.md
+viewport,method,scrollToCenter,xd_api_viewport_scroll_to_center,present,"**scrollToCenter**(`x`, `y`)",develop\reference\viewport.md
+viewport,method,zoomToRect,xd_api_viewport_zoom_to_rect,present,"**zoomToRect**(`node`) | (`x`, `y`, `width`, `height`)",develop\reference\viewport.md

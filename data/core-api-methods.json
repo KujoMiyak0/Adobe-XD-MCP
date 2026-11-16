@@ -1,0 +1,2446 @@
+{
+  "source": "https://github.com/AdobeDocs/uxp-xd",
+  "revision": "06ea1d7b50994313cf13b3876aa584f5eae5322b",
+  "entries": [
+    {
+      "tool": "xd_api_blur_new",
+      "owner": "Blur",
+      "member": "Blur",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "Blur"
+      ],
+      "context": "edit",
+      "signature": "**new Blur**(): [Blur](#Blur)",
+      "summary": "Creates an object blur or background blur effect object with the given properties.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/blur#newblur",
+      "documentation": "▸ **new Blur**(): [Blur](#Blur)\n\nCreates an object blur or background blur effect object with the given properties.\n\n| Param                | Type      |\n| -------------------- | --------- |\n| blurAmount           | `number`  |\n| brightnessAmount     | `number`  |\n| fillOpacity          | `number`  |\n| ?visible             | `boolean` |\n| ?isBackgroundEffect  | `boolean` |"
+    },
+    {
+      "tool": "xd_api_color_new",
+      "owner": "Color",
+      "member": "Color",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "Color"
+      ],
+      "context": "edit",
+      "signature": "**Color**(`value`, `opacity`)",
+      "summary": "Create a new color instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/color#newcolor",
+      "documentation": "▸ **Color**(`value`, `opacity`)\n\nCreate a new color instance.\n\n| Param   | Type                                                                        | Description                                                                                                                                                                                                                                                                  |\n| ------- | --------------------------------------------------------------------------  | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| value   | `string` &#124; `number` &#124; `{r:number, g:number, b:number, a:?number}` | One of:\\<ul\\>\\<li\\>String in CSS color format (hex, rgb, rgba, hsl, hsla, hsv, hsva, or color name)\\</li\\>\\<li\\>ARGB numeric value (unsigned 32-bit integer)\\</li\\>\\<li\\>Object with `r`, `g`, `b`, `a` keys all set to integers from 0 - 255 (if `a` is omitted, 255 is used)\\</li\\>\\</ul\\> |\n| opacity | `?number`                                                                   | Optional, floating-point value from 0 - 1. Use when `value` parameter doesn't specify an opacity and you don't want the default 1.0 (100%) opacity.                                                                                                                          |"
+    },
+    {
+      "tool": "xd_api_color_to_rgba",
+      "owner": "Color",
+      "member": "toRgba",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "toRgba"
+      ],
+      "context": "edit",
+      "signature": "**toRgba**(): `{r:number, g:number, b:number, a:number}`",
+      "summary": "Convert to an object with r, g, b, a keys where",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/color#torgba",
+      "documentation": "▸ **toRgba**(): `{r:number, g:number, b:number, a:number}`\n\nConvert to an object with r, g, b, a keys where\nr, g, b, a range from 0 - 255.\n\n**Kind**: instance method of [Color](#Color)"
+    },
+    {
+      "tool": "xd_api_color_to_hex",
+      "owner": "Color",
+      "member": "toHex",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "toHex"
+      ],
+      "context": "edit",
+      "signature": "**toHex**(`forceSixDigits`): `string`",
+      "summary": "Convert to hex string with \"#\" prefix. Ignores the Color's alpha value.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/color#tohex",
+      "documentation": "▸ **toHex**(`forceSixDigits`): `string`\n\nConvert to hex string with \"#\" prefix. Ignores the Color's alpha value.\nReturns a 3-character string in the form `#123` if possible, otherwise returns a 6-character string in the form `#456ABC`.\n\n| Param          | Type      | Description                                          |\n| -------------- | --------- | ---------------------------------------------------- |\n| forceSixDigits | `boolean` | True if you want the result to always have 6 digits. |\n\n**Kind**: instance method of [Color](#Color)"
+    },
+    {
+      "tool": "xd_api_color_clone",
+      "owner": "Color",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): [Color](#Color)",
+      "summary": "Returns a clone of the current color object",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/color#clone",
+      "documentation": "▸ **clone**(): [Color](#Color)\n\nReturns a clone of the current color object\n\n**Kind**: instance method of [Color](#Color)"
+    },
+    {
+      "tool": "xd_api_group_add_child",
+      "owner": "Group",
+      "member": "addChild",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "addChild"
+      ],
+      "context": "edit",
+      "signature": "**addChild**(`node`, `index`)",
+      "summary": "Adds a child node to this container node. You can only add leaf nodes this way; to create structured subtrees of content,",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/group#addchild",
+      "documentation": "▸ **addChild**(`node`, `index`)\n\nAdds a child node to this container node. You can only add leaf nodes this way; to create structured subtrees of content,\nuse [commands](/develop/reference/commands.md).\n\n| Param | Type         | Description                                                                                               |\n| ----- | ------------ | --------------------------------------------------------------------------------------------------------- |\n| node  | SceneNode | Child to add                                                                                              |\n| index | `?number`    | Optional: index to insert child at. Child is appended to end of children list (top of z order) otherwise. |\n\n**Kind**: instance method of [Group](#group) and other container nodes"
+    },
+    {
+      "tool": "xd_api_group_add_child_after",
+      "owner": "Group",
+      "member": "addChildAfter",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "addChildAfter"
+      ],
+      "context": "edit",
+      "signature": "**addChildAfter**(`node`, `relativeTo`)",
+      "summary": "Inserts a child node after the given reference node.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/group#addchildafter",
+      "documentation": "▸ **addChildAfter**(`node`, `relativeTo`)\n\nInserts a child node after the given reference node.\n\n| Param      | Type         | Description                                              |\n| ---------- | ------------ | -------------------------------------------------------- |\n| node       | SceneNode | Child to add                                             |\n| relativeTo | SceneNode | New child is added immediately after this existing child |\n\n**Kind**: instance method of [Group](#group) and other container nodes"
+    },
+    {
+      "tool": "xd_api_group_add_child_before",
+      "owner": "Group",
+      "member": "addChildBefore",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "addChildBefore"
+      ],
+      "context": "edit",
+      "signature": "**addChildBefore**(`node`, `relativeTo`)",
+      "summary": "Inserts a child node before the given reference node.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/group#addchildbefore",
+      "documentation": "▸ **addChildBefore**(`node`, `relativeTo`)\n\nInserts a child node before the given reference node.\n\n| Param      | Type         | Description                                               |\n| ---------- | ------------ | --------------------------------------------------------- |\n| node       | SceneNode | Child to add                                              |\n| relativeTo | SceneNode | New child is added immediately before this existing child |\n\n**Kind**: instance method of [Group](#group) and other container nodes"
+    },
+    {
+      "tool": "xd_api_group_remove_all_children",
+      "owner": "Group",
+      "member": "removeAllChildren",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "removeAllChildren"
+      ],
+      "context": "edit",
+      "signature": "**removeAllChildren**()",
+      "summary": "Removes all children from this node. Equivalent to calling removeFromParent() on each child in turn, but faster.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/group#removeallchildren",
+      "documentation": "▸ **removeAllChildren**()\n\nRemoves all children from this node. Equivalent to calling removeFromParent() on each child in turn, but faster.\n\n**Kind**: instance method of [Group](#group) and other container nodes"
+    },
+    {
+      "tool": "xd_api_line_set_start_end",
+      "owner": "Line",
+      "member": "setStartEnd",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setStartEnd"
+      ],
+      "context": "edit",
+      "signature": "**setStartEnd**(`startX`, `startY`, `endX`, `endY`)",
+      "summary": "Set the start and end points of the Line in local coordinate space. The values may be normalized by this setter, shifting the node's",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/line#setstartend",
+      "documentation": "▸ **setStartEnd**(`startX`, `startY`, `endX`, `endY`)\n\nSet the start and end points of the Line in local coordinate space. The values may be normalized by this setter, shifting the node's\ntranslation and counter-shifting the start/end points. So the start/end getters may return values different from the values you\npassed this setter, even though the line's visual bounds and appearance are the same.\n\n| Param  | Type     |\n| ------ | -------- |\n| startX | `number` |\n| startY | `number` |\n| endX   | `number` |\n| endY   | `number` |\n\n**Kind**: instance method of [Line](#line)"
+    },
+    {
+      "tool": "xd_api_matrix_new",
+      "owner": "Matrix",
+      "member": "Matrix",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "Matrix"
+      ],
+      "context": "edit",
+      "signature": "**new Matrix**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",
+      "summary": "Creates a new transform matrix with the following structure:",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#newmatrix",
+      "documentation": "▸ **new Matrix**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)\n\nCreates a new transform matrix with the following structure:\n\n```\n| a c e |\n| b d f |\n| 0 0 1 |\n```\n\nNote: XD does not generally allow transform matrices with scale or shear (skew) components - only translate and rotate components are typically permitted.\n\nIf no arguments, creates a new identity matrix by default."
+    },
+    {
+      "tool": "xd_api_matrix_set_from",
+      "owner": "Matrix",
+      "member": "setFrom",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setFrom"
+      ],
+      "context": "edit",
+      "signature": "**setFrom**(`otherMatrix`)",
+      "summary": "Copies another matrix's values into this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#setfrom",
+      "documentation": "▸ **setFrom**(`otherMatrix`)\n\nCopies another matrix's values into this matrix.\n\n| Param       | Type                  | Description                     |\n| ----------- | --------------------- | ------------------------------- |\n| otherMatrix | [Matrix](#Matrix) | The matrix to copy values from. |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_clone",
+      "owner": "Matrix",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): [Matrix](#Matrix)",
+      "summary": "Returns a copy of the matrix",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#clone",
+      "documentation": "▸ **clone**(): [Matrix](#Matrix)\n\nReturns a copy of the matrix\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_add",
+      "owner": "Matrix",
+      "member": "add",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "add"
+      ],
+      "context": "edit",
+      "signature": "**add**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",
+      "summary": "Returns the current matrix after right multiply.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#add",
+      "documentation": "▸ **add**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)\n\nReturns the current matrix after right multiply.\n\nMultiplies a passed affine transform to the right: this \\* M. The result effectively applies\nthe transform of the passed in matrix first, followed by the transform of this matrix second.\nModifies this matrix object and also returns it so calls can be chained.\n\n| Param     | Type      | Description                               |\n| --------- | --------- | ----------------------------------------- |\n| aOrMatrix | `number` &#124; [Matrix](#Matrix) | A Matrix or the `a` component of an affine transform. |\n| b         | `?number` | The `b` component of an affine transform. |\n| c         | `?number` | The `c` component of an affine transform. |\n| d         | `?number` | The `d` component of an affine transform. |\n| e         | `?number` | The `e` component of an affine transform. |\n| f         | `?number` | The `f` component of an affine transform. |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_mult_left",
+      "owner": "Matrix",
+      "member": "multLeft",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "multLeft"
+      ],
+      "context": "edit",
+      "signature": "**multLeft**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)",
+      "summary": "Returns the current matrix after left multiply.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#multleft",
+      "documentation": "▸ **multLeft**(`aOrMatrix`, `b`, `c`, `d`, `e`, `f`): [Matrix](#Matrix)\n\nReturns the current matrix after left multiply.\n\nMultiplies a passed affine transform to the left: M \\* this. The result effectively applies\nthe transform of this matrix first, followed by the transform of the passed in matrix second.\nModifies this matrix object and also returns it so calls can be chained.\n\n| Param     | Type      | Description                               |\n| --------- | --------- | ----------------------------------------- |\n| aOrMatrix | `number` &#124; [Matrix](#Matrix) | A Matrix or the `a` component of an affine transform. |\n| b         | `?number` | The `b` component of an affine transform. |\n| c         | `?number` | The `c` component of an affine transform. |\n| d         | `?number` | The `d` component of an affine transform. |\n| e         | `?number` | The `e` component of an affine transform. |\n| f         | `?number` | The `f` component of an affine transform. |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_invert",
+      "owner": "Matrix",
+      "member": "invert",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "invert"
+      ],
+      "context": "edit",
+      "signature": "**invert**(): [Matrix](#Matrix)",
+      "summary": "Returns an inverted version of the matrix. Returns a brand new matrix - does _not_ modify this matrix object.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#invert",
+      "documentation": "▸ **invert**(): [Matrix](#Matrix)\n\nReturns an inverted version of the matrix. Returns a brand new matrix - does _not_ modify this matrix object.\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_translate",
+      "owner": "Matrix",
+      "member": "translate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "translate"
+      ],
+      "context": "edit",
+      "signature": "**translate**(`tx`, `ty`): [Matrix](#Matrix)",
+      "summary": "Applies translation _before_ the current transform of this matrix, as if using the [add()](#add) method.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#translate",
+      "documentation": "▸ **translate**(`tx`, `ty`): [Matrix](#Matrix)\n\nApplies translation _before_ the current transform of this matrix, as if using the [add()](#add) method.\nModifies this matrix object and also returns it so calls can be chained.\n\n| Param | Type     | Description                |\n| ----- | -------- | -------------------------- |\n| tx    | `number` | horizontal offset distance |\n| ty    | `number` | vertical offset distance   |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_scale",
+      "owner": "Matrix",
+      "member": "scale",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "scale"
+      ],
+      "context": "edit",
+      "signature": "**scale**(`sx`, `sy`, `cx`, `cy`): [Matrix](#Matrix)",
+      "summary": "Applies scaling _before_ the current transform of this matrix, as if using the [add()](#add) method.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#scale",
+      "documentation": "▸ **scale**(`sx`, `sy`, `cx`, `cy`): [Matrix](#Matrix)\n\nApplies scaling _before_ the current transform of this matrix, as if using the [add()](#add) method.\nModifies this matrix object and also returns it so calls can be chained.\n\nNote: scale transforms are not generally permitted in XD.\n\n| Param | Type      | Description                                                                                                   |\n| ----- | --------- | ------------------------------------------------------------------------------------------------------------- |\n| sx    | `number`  | amount to be scaled, with `1` resulting in no change                                                          |\n| sy    | `?number` | amount to scale along the vertical axis. (Otherwise `sx` applies to both axes.)                               |\n| cx    | `?number` | horizontal origin point from which to scale (if unspecified, scales from the local coordinates' origin point) |\n| cy    | `?number` | vertical origin point from which to scale                                                                     |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_rotate",
+      "owner": "Matrix",
+      "member": "rotate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotate"
+      ],
+      "context": "edit",
+      "signature": "**rotate**(`angle`, `cx`, `cy`): [Matrix](#Matrix)",
+      "summary": "Applies clockwise rotation _before_ the current transform of this matrix, as if using the [add()](#add) method.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#rotate",
+      "documentation": "▸ **rotate**(`angle`, `cx`, `cy`): [Matrix](#Matrix)\n\nApplies clockwise rotation _before_ the current transform of this matrix, as if using the [add()](#add) method.\nModifies this matrix object and also returns it so calls can be chained.\n\n| Param | Type      | Description                                                                                                    |\n| ----- | --------- | -------------------------------------------------------------------------------------------------------------- |\n| angle | `number`  | angle of rotation, in degrees clockwise                                                                        |\n| cx    | `?number` | horizontal origin point from which to rotate (if unspecified, scales from the local coordinates' origin point) |\n| cy    | `?number` | vertical origin point from which to rotate                                                                     |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_x",
+      "owner": "Matrix",
+      "member": "x",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "x"
+      ],
+      "context": "edit",
+      "signature": "**x**(`x`, `y`): `number`",
+      "summary": "Returns x coordinate of the given point after transformation described by this matrix. See also [Matrix.y](#y) and",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#x",
+      "documentation": "▸ **x**(`x`, `y`): `number`\n\nReturns x coordinate of the given point after transformation described by this matrix. See also [Matrix.y](#y) and\n[Matrix.transformPoint](#transformpoint).\n\n| Param | Type     |\n| ----- | -------- |\n| x     | `number` |\n| y     | `number` |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_y",
+      "owner": "Matrix",
+      "member": "y",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "y"
+      ],
+      "context": "edit",
+      "signature": "**y**(`x`, `y`): `number`",
+      "summary": "Returns y coordinate of the given point after transformation described by this matrix. See also [Matrix.x](#x) and",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#y",
+      "documentation": "▸ **y**(`x`, `y`): `number`\n\nReturns y coordinate of the given point after transformation described by this matrix. See also [Matrix.x](#x) and\n[Matrix.transformPoint](#transformpoint).\n\n| Param | Type     |\n| ----- | -------- |\n| x     | `number` |\n| y     | `number` |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_transform_point",
+      "owner": "Matrix",
+      "member": "transformPoint",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "transformPoint"
+      ],
+      "context": "edit",
+      "signature": "**transformPoint**(`point`): `{x:number, y:number}`",
+      "summary": "Returns x & y coordinates of the given point after transformation described by this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#transformpoint",
+      "documentation": "▸ **transformPoint**(`point`): `{x:number, y:number}`\n\nReturns x & y coordinates of the given point after transformation described by this matrix.\n\n| Param | Type                    |\n| ----- | ----------------------- |\n| point | `{x:number, y:number}` |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_transform_rect",
+      "owner": "Matrix",
+      "member": "transformRect",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "transformRect"
+      ],
+      "context": "edit",
+      "signature": "**transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`",
+      "summary": "Transforms a rectangle using this matrix, returning the _axis-aligned_ bounds of the resulting rectangle. If this matrix has",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#transformrect",
+      "documentation": "▸ **transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`\n\nTransforms a rectangle using this matrix, returning the _axis-aligned_ bounds of the resulting rectangle. If this matrix has\nrotation, then the result will have different width & height from the original rectangle, due to axis alignment. See\n[\"Coordinate Spaces\"](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md) for some illustrations of this.\n\n| Param | Type                                                 |\n| ----- | ---------------------------------------------------- |\n| rect  | `{x:number, y:number, width:number, height:number}` |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_get_translate",
+      "owner": "Matrix",
+      "member": "getTranslate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getTranslate"
+      ],
+      "context": "edit",
+      "signature": "**getTranslate**(): `Array.<number>`",
+      "summary": "Returns the translation component of this matrix: [tx, ty]. Equals the `e` and `f` components of this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#gettranslate",
+      "documentation": "▸ **getTranslate**(): `Array.<number>`\n\nReturns the translation component of this matrix: [tx, ty]. Equals the `e` and `f` components of this matrix.\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_scale_factors",
+      "owner": "Matrix",
+      "member": "scaleFactors",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "scaleFactors"
+      ],
+      "context": "edit",
+      "signature": "**scaleFactors**(): `{scaleX:number, scaleY:number}`",
+      "summary": "Split the matrix into scale factors.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#scalefactors",
+      "documentation": "▸ **scaleFactors**(): `{scaleX:number, scaleY:number}`\n\nSplit the matrix into scale factors.\nThis method assumes that there is no skew in the matrix.\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_removed_scale_matrix",
+      "owner": "Matrix",
+      "member": "removedScaleMatrix",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "removedScaleMatrix"
+      ],
+      "context": "edit",
+      "signature": "**removedScaleMatrix**(`scaleX`, `scaleY`): [Matrix](#Matrix)",
+      "summary": "Returns a new matrix that contains only the translate and rotate components of the current matrix, with the given scale",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#removedscalematrix",
+      "documentation": "▸ **removedScaleMatrix**(`scaleX`, `scaleY`): [Matrix](#Matrix)\n\nReturns a new matrix that contains only the translate and rotate components of the current matrix, with the given scale\nfactors stripped out. Must be passed the exact scale factors returned by [scaleFactors()](#scalefactors) for this\nmatrix, and this matrix must have no skew/shear component.\n\nReturns a brand new matrix, and does _not_ modify this matrix object.\n\n| Param  | Type     | Description                           |\n| ------ | -------- | ------------------------------------- |\n| scaleX | `number` | horrizontal scale component to remove |\n| scaleY | `number` | vertical scale component to remove    |\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_matrix_has_skew",
+      "owner": "Matrix",
+      "member": "hasSkew",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "hasSkew"
+      ],
+      "context": "edit",
+      "signature": "**hasSkew**(): `boolean`",
+      "summary": "Returns true if the matrix includes any skew (shear).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix#hasskew",
+      "documentation": "▸ **hasSkew**(): `boolean`\n\nReturns true if the matrix includes any skew (shear).\n\n**Kind**: instance method of [Matrix](#Matrix)"
+    },
+    {
+      "tool": "xd_api_polygon_set_all_corner_radii",
+      "owner": "Polygon",
+      "member": "setAllCornerRadii",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setAllCornerRadii"
+      ],
+      "context": "edit",
+      "signature": "**setAllCornerRadii**(`radius`)",
+      "summary": "Set the corner radius of all corners of the Polygon to the same value.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/polygon#setallcornerradii",
+      "documentation": "▸ **setAllCornerRadii**(`radius`)\n\nSet the corner radius of all corners of the Polygon to the same value.\n\n**Kind**: instance method of [Polygon](#polygon)\n\n| Param  | Type     |\n| ------ | -------- |\n| radius | `number` |"
+    },
+    {
+      "tool": "xd_api_rectangle_set_all_corner_radii",
+      "owner": "Rectangle",
+      "member": "setAllCornerRadii",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setAllCornerRadii"
+      ],
+      "context": "edit",
+      "signature": "**setAllCornerRadii**(`radius`)",
+      "summary": "Set the rounding radius of all four corners of the Rectangle to the same value. The actual corner radius that is rendered is capped based on",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/rectangle#setallcornerradii",
+      "documentation": "▸ **setAllCornerRadii**(`radius`)\n\nSet the rounding radius of all four corners of the Rectangle to the same value. The actual corner radius that is rendered is capped based on\nthe size of the rectangle even if the radius value set here is higher (see [effectiveCornerRadii](#effectivecornerradii).\n\nTo set the corners to different radius values, use [cornerRadii](#cornerradii).\n\n\n| Param  | Type     |\n| ------ | -------- |\n| radius | `number` |\n\n**Kind**: instance method of [Rectangle](#rectangle)"
+    },
+    {
+      "tool": "xd_api_shadow_new",
+      "owner": "Shadow",
+      "member": "Shadow",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "Shadow"
+      ],
+      "context": "edit",
+      "signature": "**new Shadow**(`x`, `y`, `blur`, `color`, `visible`): [Shadow](#Shadow)",
+      "summary": "Creates a drop shadow style object with the given properties.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/shadow#newshadow",
+      "documentation": "▸ **new Shadow**(`x`, `y`, `blur`, `color`, `visible`): [Shadow](#Shadow)\n\nCreates a drop shadow style object with the given properties.\n\nThe `visible` argument is optional and defaults to true.\n\n| Param   | Type                |\n| ------- | ------------------- |\n| x       | `number`            |\n| y       | `number`            |\n| blur    | `number`            |\n| color   | [Color](/develop/reference/Color.md) |\n| visible | `?boolean`          |"
+    },
+    {
+      "tool": "xd_api_text_update_text",
+      "owner": "Text",
+      "member": "updateText",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "updateText"
+      ],
+      "context": "edit",
+      "signature": "**updateText**(`textValue`)",
+      "summary": "Sets the [text](#text-1) property without changing the Text's [styleRanges](#styleranges).  Styles aligned with the old text's string indices will continue to be applied to the new string's indices unless you explicitly change [styleRanges](#styleranges) as well.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/text#updatetext",
+      "documentation": "▸ **updateText**(`textValue`)\n\n**Since**: XD 48\n\nSets the [text](#text-1) property without changing the Text's [styleRanges](#styleranges).  Styles aligned with the old text's string indices will continue to be applied to the new string's indices unless you explicitly change [styleRanges](#styleranges) as well.\n\n| Param  | Type     | Description |\n| ------ | -------- | -------- |\n| textValue | `string` | The plain text content of the node, including any hard line breaks but excluding soft line wrap breaks. |\n\n**Kind**: instance method of [Text](#text)"
+    },
+    {
+      "tool": "xd_api_angular_gradient_new",
+      "owner": "AngularGradient",
+      "member": "AngularGradient",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "AngularGradient"
+      ],
+      "context": "edit",
+      "signature": "**new AngularGradient**(): [AngularGradient](#AngularGradient)",
+      "summary": "Create a new AngularGradient instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/angular-gradient#newangulargradient",
+      "documentation": "▸ **new AngularGradient**(): [AngularGradient](#AngularGradient)\n\nCreate a new AngularGradient instance."
+    },
+    {
+      "tool": "xd_api_angular_gradient_clone",
+      "owner": "AngularGradient",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): `AngularGradient`",
+      "summary": "Returns a copy of this instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/angular-gradient#clone",
+      "documentation": "▸ **clone**(): `AngularGradient`\n\nReturns a copy of this instance.\n\n**Kind**: instance method of [AngularGradient](#AngularGradient)"
+    },
+    {
+      "tool": "xd_api_angular_gradient_get_end_points",
+      "owner": "AngularGradient",
+      "member": "getEndPoints",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getEndPoints"
+      ],
+      "context": "edit",
+      "signature": "**getEndPoints**(): `Array<number>`",
+      "summary": "Returns an array of \\[startX, startY, endX, endY\\].",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/angular-gradient#getendpoints",
+      "documentation": "▸ **getEndPoints**(): `Array<number>`\n\nReturns an array of \\[startX, startY, endX, endY\\].\n\n**Kind**: instance method of [AngularGradient](#AngularGradient)"
+    },
+    {
+      "tool": "xd_api_angular_gradient_set_end_points",
+      "owner": "AngularGradient",
+      "member": "setEndPoints",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setEndPoints"
+      ],
+      "context": "edit",
+      "signature": "**setEndPoints**(`startX`, `startY`, `endX`, `endY`)",
+      "summary": "Method for setting all four start/endpoint properties. _(endX, endY)_ point is the end of the gradient circle radius.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/angular-gradient#setendpoints",
+      "documentation": "▸ **setEndPoints**(`startX`, `startY`, `endX`, `endY`)\n\nMethod for setting all four start/endpoint properties. _(endX, endY)_ point is the end of the gradient circle radius.\n\n**Kind**: instance method of [AngularGradient](#AngularGradient)"
+    },
+    {
+      "tool": "xd_api_application_edit_document",
+      "owner": "application",
+      "member": "editDocument",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "application"
+      },
+      "path": [
+        "editDocument"
+      ],
+      "context": "panel",
+      "signature": "**editDocument**(`options`, `editFunction`) | (`editFunction`)",
+      "summary": "Call `editDocument()` from a **plugin panel UI** event listener to initiate an [edit operation](/develop/plugin-development/xd-concepts/lifecycle.md#edit-operations) batch in order to modify the XD document. This API is irrelevant for plugin menu item commands, which are wrapped in an edit batch automatically.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/application#editdocument",
+      "documentation": "▸ **editDocument**(`options`, `editFunction`) | (`editFunction`)\n\nCall `editDocument()` from a **plugin panel UI** event listener to initiate an [edit operation](/develop/plugin-development/xd-concepts/lifecycle.md#edit-operations) batch in order to modify the XD document. This API is irrelevant for plugin menu item commands, which are wrapped in an edit batch automatically.\n\nXD calls the `editFunction()` synchronously (before `editDocument()` returns). This function is treated the same as a [menu command handler](/develop/plugin-development/plugin-structure/handlers.md#direct-action-commands-commandid):\n\n- It is passed two arguments, the selection and the root node of the scenegraph\n- It can return a Promise to extend the duration of the edit asynchronously\n\nYou can _only_ call `editDocument()` in response to a user action, such as a button `\"click\"` event or a text input's `\"input\"` event. This generally means you must call it while a UI event handler is on the call stack.\nFor a plugin's panel, these UI events can trigger a call to `editDocument()`:\n* _blur_\n* _change_\n* _click_\n* _drop_ (since XD 47)\n* _input_\n* _keydown_\n* _keypress_\n* _keyup_\n* _mousedown_\n* _mouseup_\n\nFor UI events that often occur in rapid-fire clusters, such as dragging a slider or pressing keys in a text field, XD tries to smartly merge consecutive edits into a single atomic Undo step. See the `mergeId` option below to customize this behavior.\n\n| Param          | Type                                   | Description                                                         |\n| ------------   | -------------------------------------- | ------------------------------------------------------------------- |\n| `options`      | EditSettings                           | Optional settings object (see below). This argument can be omitted. |\n| `editFunction` | function(Selection, RootNode):?Promise | Function which will perform your plugin's edits to the scenegraph.  |\n\n**Kind**: static method of [application](#module_application)\n\n**Typedef EditSettings**\n\n| Property    | Type    | Description                                                                                                                                                                                                                                                                                          |\n| ---------   | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `editLabel` | ?string | Used as the Undo label in the **Edit** menu. If unspecified, XD uses the `uxp-edit-label` attribute on the DOM node which the user interacted with, and if that does not exist then the plugin's name will be used.                                                                                  |\n| `mergeId`   | ?string | If two consecutive edits to the same selection have the same `mergeId`, they are flattened together into one Undo step. If unspecified, for \"high frequency\" UI events (see above), XD treats the originating DOM node as a unique identifier for merging; for other UI events, merging is disabled. |\n\n**Example**\n\n```js\nlet Color = require(\"scenegraph\").Color;\nlet application = require(\"application\");\n\nlet panelButton = document.querySelector(\"panel #myButton\");\n\n// When button is clicked, set selected item's fill to solid red\npanelButton.addEventListener(\"click\", (event) => {\n  application.editDocument((selection) => {\n    selection.items[0].fill = new Color(\"red\");\n  });\n});\n```\n\n**Example**\n\n```js\nconst { editDocument } = require(\"application\");\nconst { Color, selection } = require(\"scenegraph\");\nvar panel;\n\n// Illustrates editing the selected document content in response to a \"drop\" event in the panel UI\nfunction show(event) {\n    if (!panel) {\n        panel = document.createElement(\"div\");\n\n        // Specify plugin panel to have a draggable source div and a target div\n        panel.innerHTML = `\n            <div id=\"divDragSource\" style=\"height: 50px; width: 50%; background-color: aqua\" data-color=\"aqua\" draggable=true>Drag Source</div>\n            <div id=\"divDragTarget\" style=\"height: 50px; width: 50%; background-color: black\">Drag Target</div>`;\n\n        // Upon starting drag, set custom data from drag source\n        panel.querySelector(\"#divDragSource\").addEventListener(\"dragstart\", (event) => {\n            event.dataTransfer.setData(\"text\", event.target.getAttribute(\"data-color\"));\n        });\n\n        // Upon dragging over target, change mouse cursor\n        panel.querySelector(\"#divDragTarget\").addEventListener(\"dragover\", (event) => {\n            event.preventDefault();\n            event.dataTransfer.dropEffect = \"link\";\n        });\n\n        // Upon dropping onto target, get custom data from drag source\n        panel.querySelector(\"#divDragTarget\").addEventListener(\"drop\", (event) => {\n            event.preventDefault();\n            let colorName = event.dataTransfer.getData(\"text\");\n\n            // Set the fill color of everything selected in the document\n            editDocument(() => {\n                selection.items.forEach(item => item.fill = new Color(colorName));\n            });\n        });\n\n        event.node.appendChild(panel);\n    }\n}\n```\n\n> **Info**\n> For comparison, plugin [menu command handlers](/develop/plugin-development/plugin-structure/handlers.md#direct-action-commands-commandid) are effectively run as if they were passed to `editDocument()` with `editLabel` set to the menu item's label and `mergeId` set to null."
+    },
+    {
+      "tool": "xd_api_application_create_renditions",
+      "owner": "application",
+      "member": "createRenditions",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "application"
+      },
+      "path": [
+        "createRenditions"
+      ],
+      "context": "panel",
+      "signature": "**createRenditions**(`renditions`)",
+      "summary": "Generate renditions of nodes in the document in a batch. Overwrites any existing files without warning.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/application#createrenditions",
+      "documentation": "▸ **createRenditions**(`renditions`)\n\nGenerate renditions of nodes in the document in a batch. Overwrites any existing files without warning.\n\nA single `createRenditions()` call can generate any number of renditions, including multiple renditions of the same node (with\ndifferent output settings) or renditions of multiple different nodes. Only one `createRenditions()` call can be executing at any\ngiven time, so wait for the Promise it returns before calling it again.\n\n**Returns**: `Promise<Array<RenditionResult>, string>` - Promise which is fulfilled with an array of RenditionResults (pointing to\nthe same `outputFile`s that were originally passed in, or rejected with an error string if one or more renditions failed for\nany reason.\n\n**Kind**: static method of [application](#module_application)\n\n| Param        | Type                       | Description                    |\n| ----------   | -------------------------- | ------------------------------ |\n| `renditions` | `Array<RenditionSettings>` | List of renditions to generate |\n\n**Typedef RenditionSettings**\n\n_All rendition settings fields are required_ (for a given rendition type) unless otherwise specified.\n\n| Property    | Type              | Description                                                                                                                                                            |\n| ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `node`        | `SceneNode`        | Root of scenegraph subtree to render. This may be _any_ node in the scenegraph, regardless of the current edit context.                                                |\n| `outputFile`  | `uxp.storage.File` | File to save the rendition to (overwritten without warning if it already exists)                                                                                       |\n| `type`        | `string`            | File type: RenditionType.PNG, JPG, PDF, or SVG                                                                                                                         |\n| `scale`       | `number`            | _(PNG & JPG renditions)_ DPI multipler in the range \\[0.1, 100], e.g. 2.0 for @2x DPI.                                                                                  |\n| `quality`     | `number`            | _(JPG renditions)_ Compression quality in the range \\[1, 100].                                                                                                          |\n| `background`  | `?Color`            | _(PNG & JPEG renditions)_ Alpha component ignored for JPG. Optional: defaults to transparent for PNG, solid white for JPG.                                             |\n| `minify`      | `boolean`           | _(SVG renditions)_ If true, SVG code is minified.                                                                                                                      |\n| `embedImages` | `boolean `          | _(SVG renditions)_ If true, bitmap images are stored as base64 data inside the SVG file. If false, bitmap images are saved as separate files linked from the SVG code. |\n\n**Typedef RenditionResult**\n\n| Property   | Type              | Description                                                                    |\n| ---------- | ----------------- | ------------------------------------------------------------------------------ |\n| `outputFile` | `uxp.storage.File` | File the rendition was written to (equal to `outputFile` in RenditionSettings) |\n\n**Example**\n\n```js\n// Generate PNG rendition of the selected node\nlet application = require(\"application\");\nlet fs = require(\"uxp\").storage.localFileSystem;\n\nlet file = await fs.getFileForSaving();\nlet shape = selection.items[0];\nlet renditions = [\n  {\n    node: shape,\n    outputFile: file,\n    type: application.RenditionType.PNG,\n    scale: 2,\n  },\n];\napplication.createRenditions(renditions).then(function (results) {\n  // ...do something with outputFiles on disk...\n});\n```"
+    },
+    {
+      "tool": "xd_api_application_import",
+      "owner": "application",
+      "member": "import",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "application"
+      },
+      "path": [
+        "import"
+      ],
+      "context": "edit",
+      "signature": "**import**(`entries`)",
+      "summary": "Equivalent to _File > Import_.  Brings assets into the XD document, including images, videos, and _Adobe Photoshop_ or _Adobe Illustrator_ files.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/application#import",
+      "documentation": "▸ **import**(`entries`)\n\n**Since**: XD 45\n\nEquivalent to _File > Import_.  Brings assets into the XD document, including images, videos, and _Adobe Photoshop_ or _Adobe Illustrator_ files.\nAssets will be added as a child of the [artboard](/develop/reference/Artboard.md) that is the parent of the current [selection](/develop/reference/selection.md) (or to the [document root](/develop/reference/root-node.md) if nothing is selected).\n\nSupported import file extensions: AI (_Illustrator_), BMP, GIF, JPG, JPEG, JSON ([Lottie](/develop/reference/Lottie.md)), MP4 ([Video](/develop/reference/Video.md)), PNG, PSD (_Photoshop_), TIF, TIFF, TXT\n\nAn error will be thrown if a passed file does not exist or has an unsupported file extension.\nParsing errors or other import problems that are specific to formats supported by XD are displayed to the user in the same way the _File > Import_ action informs users.\n\n**Kind**: static method of [application](#module_application)\n\n| Param        | Type                       | Description                    |\n| ----------   | -------------------------- | ------------------------------ |\n| `entries` | Array&lt;[uxp.storage.File](https://www.adobe.io/xd/uxp/uxp/reference-js/Modules/uxp/Persistent%20File%20Storage/File/)&gt; | List of files to be imported |\n\n**Example**\n\n```js\nconst application = require(\"application\");\nconst fs = require(\"uxp\").storage.localFileSystem;\n\n// Import all files in the plugin's temporary folder\napplication.editDocument({ editLabel: \"Importing assets\" }, async function () {\n    let tempFolder = await fs.getTemporaryFolder();\n    let entries = await tempFolder.getEntries();\n    application.import(entries);\n});\n\n// Import one file selected by the user\napplication.editDocument({ editLabel: \"Importing asset\" }, async function () {\n    let importTypes = [\"ai\", \"bmp\", \"gif\", \"jpeg\", \"jpg\", \"json\", \"mp4\", \"png\", \"psd\", \"tif\", \"tiff\", \"txt\"];\n    let fileAsset = await fs.getFileForOpening({ types: importTypes });\n    if (fileAsset) {\n        application.import([fileAsset]);\n    }\n});\n```"
+    },
+    {
+      "tool": "xd_api_assets_colors_get",
+      "owner": "assets",
+      "member": "colors.get",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "colors",
+        "get"
+      ],
+      "context": "edit",
+      "signature": "**colors.get**(): `Array.<ColorAsset|GradientAsset>`",
+      "summary": "Get a list of all color/gradient assets, in the order they appear in the Assets panel.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#colorsget",
+      "documentation": "▸ **colors.get**(): `Array.<ColorAsset|GradientAsset>`\n\nGet a list of all color/gradient assets, in the order they appear in the Assets panel.\n\nThe list may contain a mix of solid Color assets and/or gradient assets.\nIf there are no color/gradient assets, an empty array is returned.\n\n**Example**\n\n```js\nvar assets = require(\"assets\"),\n  allColors = assets.colors.get();\n```\n\n**Kind**: static method of [colors](#module_assets-colors)\n\n<HorizontalLine />"
+    },
+    {
+      "tool": "xd_api_assets_colors_add",
+      "owner": "assets",
+      "member": "colors.add",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "colors",
+        "add"
+      ],
+      "context": "edit",
+      "signature": "**colors.add**(`colorAssets`): `number`",
+      "summary": "Add color/gradient assets to the collection.  Returns the number of assets added (may be less than requested if duplicates already exist).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#colorsadd",
+      "documentation": "▸ **colors.add**(`colorAssets`): `number`\n\nAdd color/gradient assets to the collection.  Returns the number of assets added (may be less than requested if duplicates already exist).\n\nThe list may contain a mix of solid Color assets and/or gradient assets. Items are not added if a duplicate\ncolor/gradient already exists in the collection, _regardless of its name_.\n\n| Param       | Type                                                                                                                                                                                                         |\n| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| colorAssets | `Color` &#124; `ColorAsset` &#124; `LinearGradient` &#124; `RadialGradient` &#124; `GradientAsset` &#124; `Array.<Color` &#124; `ColorAsset` &#124; `LinearGradient` &#124; `RadialGradient` &#124; `GradientAsset`> |\n\n**Example**\n\n```js\nvar assets = require(\"assets\"),\n  redColor = new Color(\"red\"),\n  blueColor = new Color(\"blue\"),\n  stops = [\n    { stop: 0, color: redColor },\n    { stop: 1, color: blueColor },\n  ],\n  numAdded = assets.colors.add([\n    redColor,\n    { name: \"True Blue\", color: blueColor },\n    {\n      name: \"Red Blue Gradient\",\n      gradientType: assets.GradientType.LINEAR,\n      colorStops: stops,\n    },\n  ]);\n```\n\n**Kind**: static method of [colors](#module_assets-colors)\n\n<HorizontalLine />"
+    },
+    {
+      "tool": "xd_api_assets_colors_delete",
+      "owner": "assets",
+      "member": "colors.delete",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "colors",
+        "delete"
+      ],
+      "context": "edit",
+      "signature": "**colors.delete**(`colorAssets`): `number`",
+      "summary": "Delete color/gradient assets from the collection.  Returns the number of assets deleted (may be less than requested if some didn't exist).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#colorsdelete",
+      "documentation": "▸ **colors.delete**(`colorAssets`): `number`\n\nDelete color/gradient assets from the collection.  Returns the number of assets deleted (may be less than requested if some didn't exist).\n\nThe list may contain a mix of solid Color assets and/or gradient assets. Assets with the same color/gradient are\nremoved _even if their names differ_. Assets that already don't exist in the collection are silently ignored.\nTypically you will pass asset objects returned from [get()](#colorsget) directly to this function.\n\n| Param       | Type                                                                                                                                                                                                         |\n| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| colorAssets | `Color` &#124; `ColorAsset` &#124; `LinearGradient` &#124; `RadialGradient` &#124; `GradientAsset` &#124; `Array.<Color` &#124; `ColorAsset` &#124; `LinearGradient` &#124; `RadialGradient` &#124; `GradientAsset`> |\n\n**Example**\n\n```js\nvar assets = require(\"assets\"),\n  numDeleted = assets.colors.delete(new Color(\"red\"));\n```\n\n**Kind**: static method of [colors](#module_assets-colors)"
+    },
+    {
+      "tool": "xd_api_assets_character_styles_get",
+      "owner": "assets",
+      "member": "characterStyles.get",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "characterStyles",
+        "get"
+      ],
+      "context": "edit",
+      "signature": "**characterStyles.get**(): `Array.<CharacterStyleAsset>`",
+      "summary": "Get a list of all character style assets, in the order they appear in the Assets panel.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#characterstylesget",
+      "documentation": "▸ **characterStyles.get**(): `Array.<CharacterStyleAsset>`\n\nGet a list of all character style assets, in the order they appear in the Assets panel.\n\nIf there are no character style assets, an empty array is returned.\n\n**Example**\n\n```js\nvar assets = require(\"assets\"),\n  allCharacterStyles = assets.characterStyles.get();\n```\n\n**Kind**: static method of [characterStyles](#module_assets-characterStyles)\n\n<HorizontalLine />"
+    },
+    {
+      "tool": "xd_api_assets_character_styles_add",
+      "owner": "assets",
+      "member": "characterStyles.add",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "characterStyles",
+        "add"
+      ],
+      "context": "edit",
+      "signature": "**characterStyles.add**(`charStyleAssets`): `number`",
+      "summary": "Add one or more character style assets to the collection.  Returns the number of assets added (may be less than requested if duplicates already exist).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#characterstylesadd",
+      "documentation": "▸ **characterStyles.add**(`charStyleAssets`): `number`\n\nAdd one or more character style assets to the collection.  Returns the number of assets added (may be less than requested if duplicates already exist).\n\nItems are not added if a duplicate character style already exists in the collection, _regardless of its name_.\nAll character style properties must be fully specified (no properties are optional).\n\n| Param           | Type                                                       |\n| --------------- | ---------------------------------------------------------- |\n| charStyleAssets | `CharacterStyleAsset` &#124; `Array.<CharacterStyleAsset>` |\n\n**Example**\n\n```js\nvar assets = require(\"assets\"),\n  arialItalic = {\n    fontFamily: \"Arial\",\n    fontStyle: \"Italic\",\n    fontSize: 12,\n    fill: new Color(\"black\"),\n    charSpacing: 0,\n    lineSpacing: 0,\n    underline: false,\n    strikethrough: false,\n    textTransform: \"uppercase\",\n  },\n  linkTextStyle = {\n    fontFamily: \"Arial\",\n    fontStyle: \"Regular\",\n    fontSize: 12,\n    fill: new Color(\"blue\"),\n    charSpacing: 0,\n    lineSpacing: 0,\n    underline: false,\n    // (leaves optional strikethrough, textTransform, & textScript properties at default values)\n  },\n  numAdded = assets.characterStyles.add([\n    { style: arialItalic }, // No name provided: uses default name\n    { style: linkTextStyle, name: \"Link Text\" },\n  ]);\n```\n\n**Kind**: static method of [characterStyles](#module_assets-characterStyles)\n\n<HorizontalLine />"
+    },
+    {
+      "tool": "xd_api_assets_character_styles_delete",
+      "owner": "assets",
+      "member": "characterStyles.delete",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "assets"
+      },
+      "path": [
+        "characterStyles",
+        "delete"
+      ],
+      "context": "edit",
+      "signature": "**characterStyles.delete**(`charStyleAssets`): `number`",
+      "summary": "Delete one or more character style assets from the collection.  Returns the number of assets deleted (may be less than requested if some didn't exist).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/assets#characterstylesdelete",
+      "documentation": "▸ **characterStyles.delete**(`charStyleAssets`): `number`\n\nDelete one or more character style assets from the collection.  Returns the number of assets deleted (may be less than requested if some didn't exist).\n\nAssets with the same character style are removed _even if their names differ_. Assets that already don't exist in the\ncollection are silently ignored. All character style properties must be fully specified (no properties are optional).\n\nTo avoid ambiguity, pass the exact asset objects returned from [get()](#characterstylesget) directly\nto this function.\n\n| Param           | Type                                                       |\n| --------------- | ---------------------------------------------------------- |\n| charStyleAssets | `CharacterStyleAsset` &#124; `Array.<CharacterStyleAsset>` |\n\n**Example**\n\n```js\n// Delete all character style assets from the assets panel\nvar assets = require(\"assets\"),\n  allCharacterStyles = assets.characterStyles.get(),\n  numDeleted = assets.characterStyles.delete(allCharacterStyles);\n```\n\n**Kind**: static method of [characterStyles](#module_assets-characterStyles)"
+    },
+    {
+      "tool": "xd_api_clipboard_copy_text",
+      "owner": "clipboard",
+      "member": "copyText",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "clipboard"
+      },
+      "path": [
+        "copyText"
+      ],
+      "context": "panel",
+      "signature": "**copyText**(`text`)",
+      "summary": "Write plain text to the clipboard.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/clipboard#copytext",
+      "documentation": "▸ **copyText**(`text`)\n\nWrite plain text to the clipboard.\n\n| Param | Type   | Description                                                             |\n| ----- | ------ | ----------------------------------------------------------------------- |\n| text  | string | Will be automatically converted to string if a different type is passed |\n\n**Kind**: static method of [clipboard](#module_clipboard)"
+    },
+    {
+      "tool": "xd_api_cloud_get_shared_artifacts",
+      "owner": "cloud",
+      "member": "getSharedArtifacts",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "cloud"
+      },
+      "path": [
+        "getSharedArtifacts"
+      ],
+      "context": "panel",
+      "signature": "**getSharedArtifacts()**: `Array.<PrototypeArtifact|SpecsArtifact>`",
+      "summary": "Get a list of recently shared artifacts generated from this document.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/cloud#getsharedartifacts",
+      "documentation": "▸ **getSharedArtifacts()**: `Array.<PrototypeArtifact|SpecsArtifact>`\n\nGet a list of recently shared artifacts generated from this document.\nOlder artifacts may not be included even if the shared links are still live. Shared links that have\nbeen deleted from the server (File > Manage Published Links) may still be listed here, as this API\nonly provides a record of recent share actions from XD - not what the links' current status on the\nserver may be.\n\nThe list may contain a mix of PrototypeArtifact and/or SpecsArtifact, and items are listed in no\nparticular order. If nothing has been shared from this document, an empty array is returned.\n\n**Kind**: static method of [cloud](#module_cloud)"
+    },
+    {
+      "tool": "xd_api_commands_group",
+      "owner": "commands",
+      "member": "group",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "group"
+      ],
+      "context": "edit",
+      "signature": "**group**()",
+      "summary": "Wraps the selected objects in a [Group](/develop/reference/Group.md), leaving the Group selected afterward. Equivalent to _Object >",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#group",
+      "documentation": "▸ **group**()\n\nWraps the selected objects in a [Group](/develop/reference/Group.md), leaving the Group selected afterward. Equivalent to _Object >\nGroup_ in the UI.\n\n**Kind**: static method of [commands](#module_commands)\n\n**Example**\n\n```js\nlet shape1 = new Rectangle();\n// ...configure Rectangle size & appearance...\nlet label = new Text();\n// ...configure Text content & appearance...\n\n// Add both nodes to the current edit context first\nselection.insertionParent.addChild(shape1);\nselection.insertionParent.addChild(label);\n\n// Select both shapes, then run the group() command\nselection.items = [shape1, label];\ncommands.group();\nlet group = selection.items[0]; // the new Group node is what's selected afterward\n```"
+    },
+    {
+      "tool": "xd_api_commands_ungroup",
+      "owner": "commands",
+      "member": "ungroup",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "ungroup"
+      ],
+      "context": "edit",
+      "signature": "**ungroup**()",
+      "summary": "Ungroups any of the selected objects that are ungroupable containers (Group, SymbolInstance, RepeatGrid, etc.). Equivalent to",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#ungroup",
+      "documentation": "▸ **ungroup**()\n\nUngroups any of the selected objects that are ungroupable containers (Group, SymbolInstance, RepeatGrid, etc.). Equivalent to\n_Object > Ungroup_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_create_mask_group",
+      "owner": "commands",
+      "member": "createMaskGroup",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "createMaskGroup"
+      ],
+      "context": "edit",
+      "signature": "**createMaskGroup**()",
+      "summary": "Creates a masked [Group](/develop/reference/Group.md) from the selected objects, using the object that is highest in the z order as",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#createmaskgroup",
+      "documentation": "▸ **createMaskGroup**()\n\nCreates a masked [Group](/develop/reference/Group.md) from the selected objects, using the object that is highest in the z order as\nthe mask shape. The mask shape must be a leaf node or [BooleanGroup](/develop/reference/boolean-group.md). Equivalent to\n_Object > Mask With Shape_.\n\n**Kind**: static method of [commands](#module_commands)\n\n**Example**\n\n```js\nlet shape1 = new Rectangle(),\n  shape2 = new Ellipse();\n// ...configure shapes' size & appearance...\nlet maskShape = new Ellipse();\n// ...configure mask shape's size...\n\n// Create a Masked Group: add all nodes to the current edit context, select them, then run the createMaskGroup() command\nselection.insertionParent.addChild(shape1);\nselection.insertionParent.addChild(shape2);\nselection.insertionParent.addChild(maskShape); // added last: topmost in z order\nselection.items = [shape1, shape2, maskShape]; // order of selection array does not matter\ncommands.createMaskGroup();\nlet maskedGroup = selection.items[0];\n```"
+    },
+    {
+      "tool": "xd_api_commands_convert_to_path",
+      "owner": "commands",
+      "member": "convertToPath",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "convertToPath"
+      ],
+      "context": "edit",
+      "signature": "**convertToPath**()",
+      "summary": "Converts each selected object to a [Path](/develop/reference/Path.md) with the exact same visual appearance. Only applies to leaf",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#converttopath",
+      "documentation": "▸ **convertToPath**()\n\nConverts each selected object to a [Path](/develop/reference/Path.md) with the exact same visual appearance. Only applies to leaf\nnodes and [Boolean Groups](/develop/reference/boolean-group.md). Equivalent to _Object > Path > Convert to Path_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_outline_stroke",
+      "owner": "commands",
+      "member": "outlineStroke",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "outlineStroke"
+      ],
+      "context": "edit",
+      "signature": "**outlineStroke**()",
+      "summary": "Converts each selected object's stroke to a [Path](/develop/reference/Path.md) with the exact same visual appearance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#outlinestroke",
+      "documentation": "▸ **outlineStroke**()\n\n**Since**: XD 42\n\nConverts each selected object's stroke to a [Path](/develop/reference/Path.md) with the exact same visual appearance.\nOnly applies to leaf nodes, [Groups](/develop/reference/Group.md) and [Boolean Groups](/develop/reference/boolean-group.md).\nEquivalent to _Object > Path > Outline Stroke_.\n\n**Example**\n```js\nconst commands = require(\"commands\");\n\n// Newly created shape nodes.\nlet shape1 = ...,\n    shape2 = ...;\n\n// Select both shapes, then run the Outline Stroke command.\nselection.items = [shape1, shape2];\ncommands.outlineStroke();\nconsole.log(selection.items);  // [shape1, outline1, shape2, outline2]\n```\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_duplicate",
+      "owner": "commands",
+      "member": "duplicate",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "duplicate"
+      ],
+      "context": "edit",
+      "signature": "**duplicate**()",
+      "summary": "Duplicates all selected objects, leaving the duplicates selected afterward.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#duplicate",
+      "documentation": "▸ **duplicate**()\n\nDuplicates all selected objects, leaving the duplicates selected afterward.\n\n- If the objects are artboards, the duplicates are positioned to not overlap any more artboards, and are placed at the top\n  of the artboard z order.\n- If normal objects, each duplicate is in the exact same position as the original, and just above it in the z order\n  (duplicates of a multiple selection will not be contiguous in the z order if the originals were not).\n\nInteractions triggered from the selected objects are only duplicated if the user is currently in the Prototype workspace.\nEquivalent to _Edit > Duplicate_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_bring_to_front",
+      "owner": "commands",
+      "member": "bringToFront",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "bringToFront"
+      ],
+      "context": "edit",
+      "signature": "**bringToFront**()",
+      "summary": "Brings selected objects to the front of the z order. Equivalent to _Object > Arrange > Bring to Front_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#bringtofront",
+      "documentation": "▸ **bringToFront**()\n\nBrings selected objects to the front of the z order. Equivalent to _Object > Arrange > Bring to Front_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_bring_forward",
+      "owner": "commands",
+      "member": "bringForward",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "bringForward"
+      ],
+      "context": "edit",
+      "signature": "**bringForward**()",
+      "summary": "Brings each selected object one step closer to the front of the z order. Equivalent to _Object > Arrange > Bring Forward_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#bringforward",
+      "documentation": "▸ **bringForward**()\n\nBrings each selected object one step closer to the front of the z order. Equivalent to _Object > Arrange > Bring Forward_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_send_to_back",
+      "owner": "commands",
+      "member": "sendToBack",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "sendToBack"
+      ],
+      "context": "edit",
+      "signature": "**sendToBack**()",
+      "summary": "Sends selected objects to the back of the z order. Equivalent to _Object > Arrange > Send to Back_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#sendtoback",
+      "documentation": "▸ **sendToBack**()\n\nSends selected objects to the back of the z order. Equivalent to _Object > Arrange > Send to Back_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_send_backward",
+      "owner": "commands",
+      "member": "sendBackward",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "sendBackward"
+      ],
+      "context": "edit",
+      "signature": "**sendBackward**()",
+      "summary": "Sends each selected object one step closer to the back of the z order. Equivalent to _Object > Arrange > Send Backward_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#sendbackward",
+      "documentation": "▸ **sendBackward**()\n\nSends each selected object one step closer to the back of the z order. Equivalent to _Object > Arrange > Send Backward_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_left",
+      "owner": "commands",
+      "member": "alignLeft",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignLeft"
+      ],
+      "context": "edit",
+      "signature": "**alignLeft**()",
+      "summary": "Aligns all selected objects flush left. Equivalent to _Object > Align > Left_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#alignleft",
+      "documentation": "▸ **alignLeft**()\n\nAligns all selected objects flush left. Equivalent to _Object > Align > Left_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_right",
+      "owner": "commands",
+      "member": "alignRight",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignRight"
+      ],
+      "context": "edit",
+      "signature": "**alignRight**()",
+      "summary": "Aligns all selected objects flush right. Equivalent to _Object > Align > Right_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#alignright",
+      "documentation": "▸ **alignRight**()\n\nAligns all selected objects flush right. Equivalent to _Object > Align > Right_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_horizontal_center",
+      "owner": "commands",
+      "member": "alignHorizontalCenter",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignHorizontalCenter"
+      ],
+      "context": "edit",
+      "signature": "**alignHorizontalCenter**()",
+      "summary": "Aligns all selected objects along their horizontal centerlines. Equivalent to _Object > Align > Center (Horizontally)_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#alignhorizontalcenter",
+      "documentation": "▸ **alignHorizontalCenter**()\n\nAligns all selected objects along their horizontal centerlines. Equivalent to _Object > Align > Center (Horizontally)_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_top",
+      "owner": "commands",
+      "member": "alignTop",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignTop"
+      ],
+      "context": "edit",
+      "signature": "**alignTop**()",
+      "summary": "Aligns all selected objects flush top. Equivalent to _Object > Align > Top_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#aligntop",
+      "documentation": "▸ **alignTop**()\n\nAligns all selected objects flush top. Equivalent to _Object > Align > Top_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_bottom",
+      "owner": "commands",
+      "member": "alignBottom",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignBottom"
+      ],
+      "context": "edit",
+      "signature": "**alignBottom**()",
+      "summary": "Aligns all selected objects flush bottom. Equivalent to _Object > Align > Bottom_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#alignbottom",
+      "documentation": "▸ **alignBottom**()\n\nAligns all selected objects flush bottom. Equivalent to _Object > Align > Bottom_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_vertical_center",
+      "owner": "commands",
+      "member": "alignVerticalCenter",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignVerticalCenter"
+      ],
+      "context": "edit",
+      "signature": "**alignVerticalCenter**()",
+      "summary": "Aligns all selected objects along their vertical centerlines. Equivalent to _Object > Align > Center (Vertically)_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#alignverticalcenter",
+      "documentation": "▸ **alignVerticalCenter**()\n\nAligns all selected objects along their vertical centerlines. Equivalent to _Object > Align > Center (Vertically)_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_distribute_horizontal",
+      "owner": "commands",
+      "member": "distributeHorizontal",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "distributeHorizontal"
+      ],
+      "context": "edit",
+      "signature": "**distributeHorizontal**()",
+      "summary": "Distributes all selected objects evenly along the X axis. Equivalent to _Object > Distribute > Horizontally_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#distributehorizontal",
+      "documentation": "▸ **distributeHorizontal**()\n\nDistributes all selected objects evenly along the X axis. Equivalent to _Object > Distribute > Horizontally_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_distribute_vertical",
+      "owner": "commands",
+      "member": "distributeVertical",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "distributeVertical"
+      ],
+      "context": "edit",
+      "signature": "**distributeVertical**()",
+      "summary": "Distributes all selected objects evenly along the Y axis. Equivalent to _Object > Distribute > Vertically_.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#distributevertical",
+      "documentation": "▸ **distributeVertical**()\n\nDistributes all selected objects evenly along the Y axis. Equivalent to _Object > Distribute > Vertically_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_align_to_pixel_grid",
+      "owner": "commands",
+      "member": "alignToPixelGrid",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "alignToPixelGrid"
+      ],
+      "context": "edit",
+      "signature": "**alignToPixelGrid**()",
+      "summary": "Shifts all selected objects and their content so they align crisply with the pixel grid. Equivalent to _Object > Align to",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#aligntopixelgrid",
+      "documentation": "▸ **alignToPixelGrid**()\n\nShifts all selected objects and their content so they align crisply with the pixel grid. Equivalent to _Object > Align to\nPixel Grid_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_make_background",
+      "owner": "commands",
+      "member": "makeBackground",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "makeBackground"
+      ],
+      "context": "edit",
+      "signature": "**makeBackground**()",
+      "summary": "Makes a stack background.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#makebackground",
+      "documentation": "▸ **makeBackground**()\n\nMakes a stack background.\nEquivalent to _Object > Make Background_, which is available when selecting a single SceneNode that simultaneously meets the following conditions:\n- is a stack cell\n- is a valid background candidate\n- belongs to a Stack that has no background\n- the Stack contains at least two stack cells\n\nFor the example below, see [layout](/develop/reference/scene-node.md#layout) for examples of creating Stack without background.\n\n**Example**\n```js\nconst stack = ...;\n// suppose this node is a Stack containing at least two stack cells\nif (stack.layout.type === scenegraph.SceneNode.LAYOUT_STACK && stack.contentChildren.length > 1) {\n    // assume the first stack cell is a valid background candidate\n    const futureBackground = stack.contentChildren.at(0);\n\n   // suppose the Stack has no background\n   if (!stack.layout.padding.background) {\n        console.log(stack.layout.padding.background); // prints `null`\n        selection.items = [futureBackground];\n        commands.makeBackground();\n        console.log(stack.layout.padding.background.name); // prints the name of the \"featureBackground\" node\n    }\n}\n```\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_replace_background",
+      "owner": "commands",
+      "member": "replaceBackground",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "replaceBackground"
+      ],
+      "context": "edit",
+      "signature": "**replaceBackground**()",
+      "summary": "Replaces a stack background.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#replacebackground",
+      "documentation": "▸ **replaceBackground**()\n\nReplaces a stack background.\nEquivalent to _Object > Replace Background_, which is available when selecting a single SceneNode that simultaneously meets the following conditions:\n- is a stack cell\n- is a valid background candidate\n- belongs to a Stack that has a background, which is different from the selected stack cell\n- the Stack contains at least two stack cells\n\nFor the example below, see [layout](/develop/reference/scene-node.md#layout) for examples of creating Stack without background.\n\n**Example**\n```js\nconst stack = ...;\n// suppose this node is a Stack containing at least two stack cells\nif (stack.layout.type === scenegraph.SceneNode.LAYOUT_STACK && stack.contentChildren.length > 1) {\n    // assume the first stack cell is a valid background candidate\n    const futureBackground = stack.contentChildren.at(0);\n\n    // suppose the Stack contains a background, which is different from the selected one\n    if (stack.layout.padding.background && featureBackground.guid !== stack.layout.padding.background.guid) {\n        console.log(stack.layout.padding.background.name); // prints the name of the actual background node\n        selection.items = [futureBackground];\n        commands.replaceBackground();\n        console.log(stack.layout.padding.background.name); // prints the name of the \"featureBackground\" node\n    }\n}\n```\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_commands_reset3_dtransforms",
+      "owner": "commands",
+      "member": "reset3DTransforms",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "commands"
+      },
+      "path": [
+        "reset3DTransforms"
+      ],
+      "context": "edit",
+      "signature": "**reset3DTransforms**()",
+      "summary": "Resets the 3D properties (X rotation, Y rotation, Z position) of selected objects (but not their content) to 0.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/commands#reset3dtransforms",
+      "documentation": "▸ **reset3DTransforms**()\n\n**Since**: XD 47\n\nResets the 3D properties (X rotation, Y rotation, Z position) of selected objects (but not their content) to 0.\nEquivalent to _Object > Transform > Reset 3D Transforms_.\n\n**Kind**: static method of [commands](#module_commands)"
+    },
+    {
+      "tool": "xd_api_image_fill_new",
+      "owner": "ImageFill",
+      "member": "ImageFill",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "ImageFill"
+      ],
+      "context": "edit",
+      "signature": "**new ImageFill**(`fileOrDataURI`): [ImageFill](#ImageFill)",
+      "summary": "",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/image-fill#newimagefill",
+      "documentation": "▸ **new ImageFill**(`fileOrDataURI`): [ImageFill](#ImageFill)\n\n| Param         | Type                            | Description                                                                                               |\n| ------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------- |\n| fileOrDataURI | `uxp.storage.File` or `string` | File object pointing to an image file; or a string containing a `data:` URI with a base-64 encoded image. |"
+    },
+    {
+      "tool": "xd_api_image_fill_clone",
+      "owner": "ImageFill",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): [ImageFill](#ImageFill)",
+      "summary": "Returns a new copy of this ImageFill.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/image-fill#clone",
+      "documentation": "▸ **clone**(): [ImageFill](#ImageFill)\n\nReturns a new copy of this ImageFill.\n\n**Kind**: instance method of [ImageFill](#ImageFill)"
+    },
+    {
+      "tool": "xd_api_inner_shadow_new",
+      "owner": "InnerShadow",
+      "member": "InnerShadow",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "InnerShadow"
+      ],
+      "context": "edit",
+      "signature": "new InnerShadow(`?x`, `?y`, `?blur`, `?color`, `?visible`): [InnerShadow](#InnerShadow)",
+      "summary": "Creates an InnerShadow object with the x, y, blur and color properties. You may omit all properties to create an InnerShadow with default values. The `visible` argument is always optional and defaults to true.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/inner-shadow#newinnershadow",
+      "documentation": "▸ new InnerShadow(`?x`, `?y`, `?blur`, `?color`, `?visible`): [InnerShadow](#InnerShadow)\n\nCreates an InnerShadow object with the x, y, blur and color properties. You may omit all properties to create an InnerShadow with default values. The `visible` argument is always optional and defaults to true.\n\n| Param   | Type                |\n| ------- | ------------------- |\n| `x`       | `number`          |\n| `y`       | `number`          |\n| `blur`    | `number`          |\n| `color`   | [Color](/develop/reference/color.md) |\n| `visible` | `?boolean`        |"
+    },
+    {
+      "tool": "xd_api_inner_shadow_set_shadow",
+      "owner": "InnerShadow",
+      "member": "setShadow",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setShadow"
+      ],
+      "context": "edit",
+      "signature": "setShadow(`x`, `y`, `blur`, `color`, `?visible`)",
+      "summary": "Sets the x, y, blur, color, visible members for the InnerShadow object. The `visible` argument is optional and defaults to true.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/inner-shadow#setshadow",
+      "documentation": "▸ setShadow(`x`, `y`, `blur`, `color`, `?visible`)\n\nSets the x, y, blur, color, visible members for the InnerShadow object. The `visible` argument is optional and defaults to true.\n\n| Param   | Type                |\n| ------- | ------------------- |\n| `x`       | `number`          |\n| `y`       | `number`          |\n| `blur`    | `number`          |\n| `color`   | [Color](/develop/reference/color.md) |\n| `visible` | `?boolean`        |\n\n**Kind**: instance method of [InnerShadow](#InnerShadow)"
+    },
+    {
+      "tool": "xd_api_linear_gradient_new",
+      "owner": "LinearGradient",
+      "member": "LinearGradient",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "LinearGradient"
+      ],
+      "context": "edit",
+      "signature": "**new LinearGradient**(): [LinearGradient](#LinearGradient)",
+      "summary": "Create a new LinearGradient instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/linear-gradient#newlineargradient",
+      "documentation": "▸ **new LinearGradient**(): [LinearGradient](#LinearGradient)\n\nCreate a new LinearGradient instance."
+    },
+    {
+      "tool": "xd_api_linear_gradient_clone",
+      "owner": "LinearGradient",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone()**: [LinearGradient](#LinearGradient)",
+      "summary": "Returns a copy of this instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/linear-gradient#clone",
+      "documentation": "▸ **clone()**: [LinearGradient](#LinearGradient)\n\nReturns a copy of this instance.\n\n**Kind**: instance method of [LinearGradient](#LinearGradient)"
+    },
+    {
+      "tool": "xd_api_linear_gradient_get_end_points",
+      "owner": "LinearGradient",
+      "member": "getEndPoints",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getEndPoints"
+      ],
+      "context": "edit",
+      "signature": "**getEndPoints()**: `Array<number>`",
+      "summary": "Returns an array of \\[startX, startY, endX, endY\\].",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/linear-gradient#getendpoints",
+      "documentation": "▸ **getEndPoints()**: `Array<number>`\n\nReturns an array of \\[startX, startY, endX, endY\\].\n\n**Kind**: instance method of [LinearGradient](#LinearGradient)"
+    },
+    {
+      "tool": "xd_api_linear_gradient_set_end_points",
+      "owner": "LinearGradient",
+      "member": "setEndPoints",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setEndPoints"
+      ],
+      "context": "edit",
+      "signature": "**setEndPoints**(`startX`, `startY`, `endX`, `endY`)",
+      "summary": "Shorthand for setting all four start/endpoint properties.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/linear-gradient#setendpoints",
+      "documentation": "▸ **setEndPoints**(`startX`, `startY`, `endX`, `endY`)\n\nShorthand for setting all four start/endpoint properties.\n\n**Kind**: instance method of [LinearGradient](#LinearGradient)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_new",
+      "owner": "Matrix3D",
+      "member": "Matrix3D",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "Matrix3D"
+      ],
+      "context": "edit",
+      "signature": "**new Matrix3D**(`a`, `b`, `c`, `d`, `e`, `f`, `m20`, `m21`, `m02`, `m12`, `m22`, `mz`): [Matrix3D](#Matrix3D)",
+      "summary": "Creates a new 3D transform matrix with the following structure:",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#newmatrix3d",
+      "documentation": "▸ **new Matrix3D**(`a`, `b`, `c`, `d`, `e`, `f`, `m20`, `m21`, `m02`, `m12`, `m22`, `mz`): [Matrix3D](#Matrix3D)\n\nCreates a new 3D transform matrix with the following structure:\n\n```\n|  a   c  m02  e |\n|  b   d  m12  f |\n| m20 m21 m22 mz |\n|  0   0   0   1 |\n```"
+    },
+    {
+      "tool": "xd_api_matrix3_d_new_from",
+      "owner": "Matrix3D",
+      "member": "newFrom",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "scenegraph",
+        "path": [
+          "Matrix3D"
+        ]
+      },
+      "path": [
+        "newFrom"
+      ],
+      "context": "edit",
+      "signature": "**newFrom**(`m`): [Matrix3D](#Matrix3D)",
+      "summary": "Create a new Matrix3D object starting from the given Matrix2D or Matrix3D parameter.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#newfrom",
+      "documentation": "▸ **newFrom**(`m`): [Matrix3D](#Matrix3D)\n\nCreate a new Matrix3D object starting from the given Matrix2D or Matrix3D parameter.\n\n| Param    | Type                                            | Description          |\n| -------- | ----------------------------------------------- | -------------------- |\n| m        | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | The matrix to clone. |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_set_from",
+      "owner": "Matrix3D",
+      "member": "setFrom",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setFrom"
+      ],
+      "context": "edit",
+      "signature": "**setFrom**(`otherMatrix`)",
+      "summary": "Copies another matrix's values into this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#setfrom",
+      "documentation": "▸ **setFrom**(`otherMatrix`)\n\nCopies another matrix's values into this matrix.\n\n| Param       | Type                                            | Description                     |\n| ----------- | ----------------------------------------------- | ------------------------------- |\n| otherMatrix | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | The matrix to copy values from. |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_clone",
+      "owner": "Matrix3D",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): [Matrix3D](#Matrix3D)",
+      "summary": "Clone the matrix",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#clone",
+      "documentation": "▸ **clone**(): [Matrix3D](#Matrix3D)\n\nClone the matrix\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_add",
+      "owner": "Matrix3D",
+      "member": "add",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "add"
+      ],
+      "context": "edit",
+      "signature": "**add**(`m1`, `m2`): [Matrix](/develop/reference/matrix.md) | [Matrix3D](#Matrix3D)",
+      "summary": "Safely add a mixture of Matrix and Matrix3D without dropping the 3D part.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#add",
+      "documentation": "▸ **add**(`m1`, `m2`): [Matrix](/develop/reference/matrix.md) | [Matrix3D](#Matrix3D)\n\nSafely add a mixture of Matrix and Matrix3D without dropping the 3D part.\n\nReturns the addition result which is [Matrix](/develop/reference/matrix.md) if both were Matrix, and [Matrix3D](#Matrix3D) otherwise.\n\n| Param   | Type                                            | Description        |\n| ------- | ----------------------------------------------- | ------------------ |\n| m1      | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | The first matrix.  |\n| m2      | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | The second matrix. |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_clear3_d",
+      "owner": "Matrix3D",
+      "member": "clear3D",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clear3D"
+      ],
+      "context": "edit",
+      "signature": "**clear3D**()",
+      "summary": "Clears the 3D components of this matrix. Functionally equivalent to converting to a 2D matrix and then back to a 3D one.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#clear3d",
+      "documentation": "▸ **clear3D**()\n\nClears the 3D components of this matrix. Functionally equivalent to converting to a 2D matrix and then back to a 3D one.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_strict_has3_d",
+      "owner": "Matrix3D",
+      "member": "strictHas3D",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "strictHas3D"
+      ],
+      "context": "edit",
+      "signature": "**strictHas3D**(): `boolean`",
+      "summary": "Returns true if we have 3D components in this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#stricthas3d",
+      "documentation": "▸ **strictHas3D**(): `boolean`\n\nReturns true if we have 3D components in this matrix.\n\nCheck if this matrix has 3D components. An efficient of checking if new Matrix3D().setFrom(this.toMatrix()) !== this\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_has3_d",
+      "owner": "Matrix3D",
+      "member": "has3D",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "has3D"
+      ],
+      "context": "edit",
+      "signature": "**has3D**(): `boolean`",
+      "summary": "Check if this matrix has 3D components, with an epsilon.  Returns true if we have 3D components in this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#has3d",
+      "documentation": "▸ **has3D**(): `boolean`\n\nCheck if this matrix has 3D components, with an epsilon.  Returns true if we have 3D components in this matrix.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_set6",
+      "owner": "Matrix3D",
+      "member": "set6",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "set6"
+      ],
+      "context": "edit",
+      "signature": "**set6**(`a`, `b`, `c`, `d`, `e`, `f`)",
+      "summary": "Set the 2D components of this matrix and clear the 3D ones.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#set6",
+      "documentation": "▸ **set6**(`a`, `b`, `c`, `d`, `e`, `f`)\n\nSet the 2D components of this matrix and clear the 3D ones.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_set_identity",
+      "owner": "Matrix3D",
+      "member": "setIdentity",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setIdentity"
+      ],
+      "context": "edit",
+      "signature": "**setIdentity**()",
+      "summary": "Set the identity matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#setidentity",
+      "documentation": "▸ **setIdentity**()\n\nSet the identity matrix.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_is_identity",
+      "owner": "Matrix3D",
+      "member": "isIdentity",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "isIdentity"
+      ],
+      "context": "edit",
+      "signature": "**isIdentity**(): `boolean`",
+      "summary": "Check if the matrix is the identity matrix.  Returns true if the matrix is the identity matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#isidentity",
+      "documentation": "▸ **isIdentity**(): `boolean`\n\nCheck if the matrix is the identity matrix.  Returns true if the matrix is the identity matrix.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_is_invertible",
+      "owner": "Matrix3D",
+      "member": "isInvertible",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "isInvertible"
+      ],
+      "context": "edit",
+      "signature": "**isInvertible**(): `boolean`",
+      "summary": "Test if this matrix is invertible.  Returns true if we can invert this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#isinvertible",
+      "documentation": "▸ **isInvertible**(): `boolean`\n\nTest if this matrix is invertible.  Returns true if we can invert this matrix.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_invert",
+      "owner": "Matrix3D",
+      "member": "invert",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "invert"
+      ],
+      "context": "edit",
+      "signature": "**invert**(): [Matrix3D](#Matrix3D)",
+      "summary": "Return the inverse of this matrix. The original matrix is not modified.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#invert",
+      "documentation": "▸ **invert**(): [Matrix3D](#Matrix3D)\n\nReturn the inverse of this matrix. The original matrix is not modified.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_set_concat",
+      "owner": "Matrix3D",
+      "member": "setConcat",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setConcat"
+      ],
+      "context": "edit",
+      "signature": "**setConcat**(`a`, `b`): [Matrix3D](#Matrix3D)",
+      "summary": "Set this matrix to the concatenation of A * B.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#setconcat",
+      "documentation": "▸ **setConcat**(`a`, `b`): [Matrix3D](#Matrix3D)\n\nSet this matrix to the concatenation of A * B.\n\n| Param  | Type                      |\n| ------ | ------------------------- |\n| a      | [Matrix3D](#Matrix3D) |\n| b      | [Matrix3D](#Matrix3D) |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_mult_right",
+      "owner": "Matrix3D",
+      "member": "multRight",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "multRight"
+      ],
+      "context": "edit",
+      "signature": "**multRight**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)",
+      "summary": "Multiplies a passed affine transform to the right: this * M.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#multright",
+      "documentation": "▸ **multRight**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)\n\nMultiplies a passed affine transform to the right: this * M.\n\n| Param | Type                           | Description                                        |\n| ----- | ------------------------------ | -------------------------------------------------- |\n| a    | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | A Matrix or the a component of a affine transform. |\n| b    | `?number`                       | The b component of a affine transform.             |\n| c    | `?number`                       | The c component of a affine transform.             |\n| d    | `?number`                       | The d component of a affine transform.             |\n| e    | `?number`                       | The e component of a affine transform.             |\n| f    | `?number`                       | The f component of a affine transform.             |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_mult_left",
+      "owner": "Matrix3D",
+      "member": "multLeft",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "multLeft"
+      ],
+      "context": "edit",
+      "signature": "**multLeft**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)",
+      "summary": "Multiplies a passed affine transform to the left: this * M.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#multleft",
+      "documentation": "▸ **multLeft**(`a`, `b`, `c`, `d`, `e`, `f`): [Matrix3D](#Matrix3D)\n\nMultiplies a passed affine transform to the left: this * M.\n\n| Param | Type                           | Description                                        |\n| ----- | ------------------------------ | -------------------------------------------------- |\n| a    | [Matrix](/develop/reference/matrix.md) &#124; [Matrix3D](#Matrix3D) | A Matrix or the a component of a affine transform. |\n| b    | `?number`                       | The b component of a affine transform.             |\n| c    | `?number`                       | The c component of a affine transform.             |\n| d    | `?number`                       | The d component of a affine transform.             |\n| e    | `?number`                       | The e component of a affine transform.             |\n| f    | `?number`                       | The f component of a affine transform.             |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_translate",
+      "owner": "Matrix3D",
+      "member": "translate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "translate"
+      ],
+      "context": "edit",
+      "signature": "**translate**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)",
+      "summary": "Translate the matrix",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#translate",
+      "documentation": "▸ **translate**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)\n\nTranslate the matrix\n\n| Param | Type     | Description         |\n| ----- | -------- | ------------------- |\n| tx    | `number` | translate on X axis |\n| ty    | `number` | translate on y axis |\n| tz    | `number` | translate on z axis |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_translate_left",
+      "owner": "Matrix3D",
+      "member": "translateLeft",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "translateLeft"
+      ],
+      "context": "edit",
+      "signature": "**translateLeft**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)",
+      "summary": "Translate the matrix, but in global coordinates. Mathematically, this is the same thing as adding the delta directly to the translation column (last column) of the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#translateleft",
+      "documentation": "▸ **translateLeft**(`tx`, `ty`, `tz`): [Matrix3D](#Matrix3D)\n\nTranslate the matrix, but in global coordinates. Mathematically, this is the same thing as adding the delta directly to the translation column (last column) of the matrix.\n\n| Param | Type     |\n| ----- | -------- |\n| tx    | `number` |\n| ty    | `number` |\n| tz    | `number` |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_translate_with_point",
+      "owner": "Matrix3D",
+      "member": "translateWithPoint",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "translateWithPoint"
+      ],
+      "context": "edit",
+      "signature": "**translateWithPoint**(`point`): [Matrix3D](#Matrix3D)",
+      "summary": "Translate with Point.  Returns the modified matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#translatewithpoint",
+      "documentation": "▸ **translateWithPoint**(`point`): [Matrix3D](#Matrix3D)\n\nTranslate with Point.  Returns the modified matrix.\n\n| Param | Type                                                        | Description                                                                                       |\n| ----- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |\n| point | `{x: number, y: number}` &#124; `{x: number, y: number, z: number}` | the point reprezenting horizontal and vertical translation (and optionally z translation as well).|\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_get_translate",
+      "owner": "Matrix3D",
+      "member": "getTranslate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getTranslate"
+      ],
+      "context": "edit",
+      "signature": "**getTranslate**(): `Array`",
+      "summary": "Get the translate component of this matrix, as an array.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#gettranslate",
+      "documentation": "▸ **getTranslate**(): `Array`\n\nGet the translate component of this matrix, as an array.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_scale",
+      "owner": "Matrix3D",
+      "member": "scale",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "scale"
+      ],
+      "context": "edit",
+      "signature": "**scale**(`scale`, `sy`, `sz`): [Matrix3D](#Matrix3D)",
+      "summary": "Scale the matrix",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#scale",
+      "documentation": "▸ **scale**(`scale`, `sy`, `sz`): [Matrix3D](#Matrix3D)\n\nScale the matrix\n\n| Param | Type      | Description                                                                 |\n| ----- | --------- | --------------------------------------------------------------------------- |\n| scale | `number`  | The scale value on X axis                                                   |\n| sy    | `?number` | The scale value on Y axis; if undefined, the scale value will be used       |\n| sz    | `?number` | The scale value on Z axis; if undefined, the matrix will not be scaled on Z |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_rotate",
+      "owner": "Matrix3D",
+      "member": "rotate",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotate"
+      ],
+      "context": "edit",
+      "signature": "**rotate**(`a`, `x`, `y`): [Matrix3D](#Matrix3D)",
+      "summary": "Rotate the matrix around the Z axis (optionally, around a point).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#rotate",
+      "documentation": "▸ **rotate**(`a`, `x`, `y`): [Matrix3D](#Matrix3D)\n\nRotate the matrix around the Z axis (optionally, around a point).\n\n| Param | Type      | Description                                               |\n| ----- | --------- | --------------------------------------------------------- |\n| a     | `number`  | Angle in degrees                                          |\n| x     | `?number` | The x coordinate of the point used as center of rotation. |\n| y     | `?number` | The y coordinate of the point used as center of rotation. |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_rotate_x",
+      "owner": "Matrix3D",
+      "member": "rotateX",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotateX"
+      ],
+      "context": "edit",
+      "signature": "**rotateX**(`a`): [Matrix3D](#Matrix3D)",
+      "summary": "Rotate the matrix around the X axis.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#rotatex",
+      "documentation": "▸ **rotateX**(`a`): [Matrix3D](#Matrix3D)\n\nRotate the matrix around the X axis.\n\n| Param | Type      | Description             |\n| ----- | --------- | ----------------------- |\n| a     | `number`  | Angle in degrees        |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_rotate_y",
+      "owner": "Matrix3D",
+      "member": "rotateY",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotateY"
+      ],
+      "context": "edit",
+      "signature": "**rotateY**(`a`): [Matrix3D](#Matrix3D)",
+      "summary": "Rotate the matrix around the Y axis.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#rotatey",
+      "documentation": "▸ **rotateY**(`a`): [Matrix3D](#Matrix3D)\n\nRotate the matrix around the Y axis.\n\n| Param | Type      | Description             |\n| ----- | --------- | ----------------------- |\n| a     | `number`  | Angle in degrees        |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_x",
+      "owner": "Matrix3D",
+      "member": "x",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "x"
+      ],
+      "context": "edit",
+      "signature": "**x**(`x`, `y`, `z`): `number`",
+      "summary": "Returns the x coordinate for a given point after transformation described by the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#x",
+      "documentation": "▸ **x**(`x`, `y`, `z`): `number`\n\nReturns the x coordinate for a given point after transformation described by the matrix.\n\n**See**: [Matrix3D.y](#y), [Matrix3D.z](#z)\n\n| Param | Type      | Description                         |\n| ----- | --------- | ----------------------------------- |\n| x     | `number`  | The x coordinate of the given point |\n| y     | `number`  | The y coordinate of the given point |\n| z     | `?number` | The z coordinate of the given point |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_y",
+      "owner": "Matrix3D",
+      "member": "y",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "y"
+      ],
+      "context": "edit",
+      "signature": "**y**(`x`, `y`, `z`): `number`",
+      "summary": "Returns the y coordinate for a given point after transformation described by the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#y",
+      "documentation": "▸ **y**(`x`, `y`, `z`): `number`\n\nReturns the y coordinate for a given point after transformation described by the matrix.\n\n**See**: [Matrix3D.x](#x), [Matrix3D.z](#z)\n\n| Param | Type      | Description                         |\n| ----- | --------- | ----------------------------------- |\n| x     | `number`  | The x coordinate of the given point |\n| y     | `number`  | The y coordinate of the given point |\n| z     | `?number` | The z coordinate of the given point |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_z",
+      "owner": "Matrix3D",
+      "member": "z",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "z"
+      ],
+      "context": "edit",
+      "signature": "**z**(`x`, `y`, `z`): `number`",
+      "summary": "Returns the z coordinate for a given point after transformation described by the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#z",
+      "documentation": "▸ **z**(`x`, `y`, `z`): `number`\n\nReturns the z coordinate for a given point after transformation described by the matrix.\n\n**See**: [Matrix3D.x](#x), [Matrix3D.y](#y)\n\n| Param | Type      | Description                         |\n| ----- | --------- | ----------------------------------- |\n| x     | `number`  | The x coordinate of the given point |\n| y     | `number`  | The y coordinate of the given point |\n| z     | `?number` | The z coordinate of the given point |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_transform_point",
+      "owner": "Matrix3D",
+      "member": "transformPoint",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "transformPoint"
+      ],
+      "context": "edit",
+      "signature": "**transformPoint**(`point`): `{x:number, y:number}`",
+      "summary": "Transforms a 2D point using the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#transformpoint",
+      "documentation": "▸ **transformPoint**(`point`): `{x:number, y:number}`\n\nTransforms a 2D point using the matrix.\n\n| Param | Type                    |\n| ----- | ----------------------- |\n| point | `{x:number, y:number}` |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_transform_origin",
+      "owner": "Matrix3D",
+      "member": "transformOrigin",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "transformOrigin"
+      ],
+      "context": "edit",
+      "signature": "**transformOrigin**(): `{x:number, y:number}`",
+      "summary": "Transform the point (0, 0).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#transformorigin",
+      "documentation": "▸ **transformOrigin**(): `{x:number, y:number}`\n\nTransform the point (0, 0).\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_transform_rect",
+      "owner": "Matrix3D",
+      "member": "transformRect",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "transformRect"
+      ],
+      "context": "edit",
+      "signature": "**transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`",
+      "summary": "Transforms a rectangle using the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#transformrect",
+      "documentation": "▸ **transformRect**(`rect`): `{x:number, y:number, width:number, height:number}`\n\nTransforms a rectangle using the matrix.\n\n| Param | Type                                                 |\n| ----- | ---------------------------------------------------- |\n| rect  | `{x:number, y:number, width:number, height:number}` |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_has_skew",
+      "owner": "Matrix3D",
+      "member": "hasSkew",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "hasSkew"
+      ],
+      "context": "edit",
+      "signature": "**hasSkew**(): `boolean`",
+      "summary": "Check if the matrix will introduce any skew on the XY plane.  Returns true, if the matrix contains skew.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#hasskew",
+      "documentation": "▸ **hasSkew**(): `boolean`\n\nCheck if the matrix will introduce any skew on the XY plane.  Returns true, if the matrix contains skew.\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_has_skew_xz",
+      "owner": "Matrix3D",
+      "member": "hasSkewXZ",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "hasSkewXZ"
+      ],
+      "context": "edit",
+      "signature": "**hasSkewXZ**(): `boolean`",
+      "summary": "Check if the matrix will introduce any skew on the XZ plane.  Returns true, if the matrix contains skew.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#hasskewxz",
+      "documentation": "▸ **hasSkewXZ**(): `boolean`\n\nCheck if the matrix will introduce any skew on the XZ plane.  Returns true, if the matrix contains skew.\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_has_skew_yz",
+      "owner": "Matrix3D",
+      "member": "hasSkewYZ",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "hasSkewYZ"
+      ],
+      "context": "edit",
+      "signature": "**hasSkewYZ**(): `boolean`",
+      "summary": "Check if the matrix will introduce any skew on the YZ plane.  Returns true, if the matrix contains skew.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#hasskewyz",
+      "documentation": "▸ **hasSkewYZ**(): `boolean`\n\nCheck if the matrix will introduce any skew on the YZ plane.  Returns true, if the matrix contains skew.\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_is_translation_only",
+      "owner": "Matrix3D",
+      "member": "isTranslationOnly",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "isTranslationOnly"
+      ],
+      "context": "edit",
+      "signature": "**isTranslationOnly**(): `boolean`",
+      "summary": "Returns true if there are no scale, skew, or rotation values, and the matrix is all translation. (Although identity is still considered all translation.) This is equivalent to `this.strictEquals(new Matrix3D().translate(...this.getTranslate()))`",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#istranslationonly",
+      "documentation": "▸ **isTranslationOnly**(): `boolean`\n\nReturns true if there are no scale, skew, or rotation values, and the matrix is all translation. (Although identity is still considered all translation.) This is equivalent to `this.strictEquals(new Matrix3D().translate(...this.getTranslate()))`\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_get_rotation",
+      "owner": "Matrix3D",
+      "member": "getRotation",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getRotation"
+      ],
+      "context": "edit",
+      "signature": "**getRotation**(): `number`",
+      "summary": "Get the rotation of this matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#getrotation",
+      "documentation": "▸ **getRotation**(): `number`\n\nGet the rotation of this matrix.\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_flip",
+      "owner": "Matrix3D",
+      "member": "flip",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "flip"
+      ],
+      "context": "edit",
+      "signature": "**flip**(`flipInfo`, `width`, `height`)",
+      "summary": "Performs a flip to the matrix according to the passed FlipInfo. If the width and height of an object on which the transform matrix would be applied is passed, the required translation is performed to keep the object in place.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#flip",
+      "documentation": "▸ **flip**(`flipInfo`, `width`, `height`)\n\nPerforms a flip to the matrix according to the passed FlipInfo. If the width and height of an object on which the transform matrix would be applied is passed, the required translation is performed to keep the object in place.\n\n| Param    | Type                             | Description                                                                                                    |\n| -------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------- |\n| flipInfo | \\{flipX: boolean, flipY: boolean} | flipX - Specifies if the object is flipped horizontally, FlipY - Specifies if the object is flipped vertically |\n| width    | `?number`                        | The width of the node on which the matrix is to be applied                                                     |\n| height   | `?number`                        | The height of the node on which the matrix is to be applied                                                    |\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_equals",
+      "owner": "Matrix3D",
+      "member": "equals",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "equals"
+      ],
+      "context": "edit",
+      "signature": "**equals**(`otherMatrix`): `boolean`",
+      "summary": "Compare a matrix for equality with a tolerance.  Returns true if current matrix is identical up to ZERO_TOLERANCE with otherMatrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#equals",
+      "documentation": "▸ **equals**(`otherMatrix`): `boolean`\n\nCompare a matrix for equality with a tolerance.  Returns true if current matrix is identical up to ZERO_TOLERANCE with otherMatrix.\n\n| Param       | Type                      | Description                 |\n| ----------- | ------------------------- | --------------------------- |\n| otherMatrix | [Matrix3D](#Matrix3D) | the matrix to compare with. |\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_strict_equals",
+      "owner": "Matrix3D",
+      "member": "strictEquals",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "strictEquals"
+      ],
+      "context": "edit",
+      "signature": "**strictEquals**(`otherMatrix`): `boolean`",
+      "summary": "Compare a matrix with strict equality / zero tolerance.  Returns true if current matrix is identical.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#strictequals",
+      "documentation": "▸ **strictEquals**(`otherMatrix`): `boolean`\n\nCompare a matrix with strict equality / zero tolerance.  Returns true if current matrix is identical.\n\n| Param       | Type                      | Description                 |\n| ----------- | ------------------------- | --------------------------- |\n| otherMatrix | [Matrix3D](#Matrix3D) | the matrix to compare with. |\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_to_transform_string",
+      "owner": "Matrix3D",
+      "member": "toTransformString",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "toTransformString"
+      ],
+      "context": "edit",
+      "signature": "**toTransformString**(): `string`",
+      "summary": "Returns transform string that represents given matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#totransformstring",
+      "documentation": "▸ **toTransformString**(): `string`\n\nReturns transform string that represents given matrix.\n\n**Kind**: instance method of [3DMatrix](#3DMatrix)"
+    },
+    {
+      "tool": "xd_api_matrix3_d_round_to_single_precision",
+      "owner": "Matrix3D",
+      "member": "roundToSinglePrecision",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "roundToSinglePrecision"
+      ],
+      "context": "edit",
+      "signature": "**roundToSinglePrecision**(): [Matrix3D](#Matrix3D)",
+      "summary": "Rounds all the values held inside the matrix to single point precision and return the matrix.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/matrix3-d#roundtosingleprecision",
+      "documentation": "▸ **roundToSinglePrecision**(): [Matrix3D](#Matrix3D)\n\nRounds all the values held inside the matrix to single point precision and return the matrix.\n\n**Kind**: instance method of [Matrix3D](#Matrix3D)"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_get_all",
+      "owner": "PerPluginStorage",
+      "member": "getAll",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getAll"
+      ],
+      "context": "edit",
+      "signature": "**getAll**(): `Object< string`, `Object<string`, `string> >`",
+      "summary": "Returns a map where key is plugin ID and value is a nested map containing all the shared metadata for that plugin ID (i.e. the result of calling `getForPluginId()` with that ID).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#getall",
+      "documentation": "▸ **getAll**(): `Object< string`, `Object<string`, `string> >`\n\nReturns a map where key is plugin ID and value is a nested map containing all the shared metadata for that plugin ID (i.e. the result of calling `getForPluginId()` with that ID).\n\nThis map is a clone of the stored metadata, so modifying it has no effect.\n\n**Example**\n\n```js\nlet allSharedMetadata = node.sharedPluginData.getAll();\nconsole.log(\n  \"Plugin A's 'foo' value:\",\n  allSharedMetadata[\"A\"] && allSharedMetadata[\"A\"].foo\n);\nconsole.log(\n  \"All of plugin B's shared metadata on this node:\",\n  allSharedMetadata[\"B\"]\n);\nconsole.log(\n  \"List of plugins storing shared metadata on this node:\",\n  Object.keys(allSharedMetadata)\n);\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_get_for_plugin_id",
+      "owner": "PerPluginStorage",
+      "member": "getForPluginId",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getForPluginId"
+      ],
+      "context": "edit",
+      "signature": "**getForPluginId**(`pluginId`): `Object<string`, `string>`",
+      "summary": "Returns a map of key-value string pairs containing all shared metadata stored on this node by the given plugin. May be an empty object (zero keys), but is never null.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#getforpluginid",
+      "documentation": "▸ **getForPluginId**(`pluginId`): `Object<string`, `string>`\n\nReturns a map of key-value string pairs containing all shared metadata stored on this node by the given plugin. May be an empty object (zero keys), but is never null.\n\nThis map is a clone of the stored metadata, so modifying it has no effect.\n\n| Param    | Type     |\n| -------- | -------- |\n| pluginId | `string` |\n\n**Example**\n\n```js\nconst MY_PLUGIN_ID = \"<your manifest's plugin ID here>\";\nlet mySharedMetadata = node.sharedPluginData.getForPluginId(MY_PLUGIN_ID);\nconsole.log(\n  \"My shared 'foo' & 'bar' values:\",\n  mySharedMetadata.foo,\n  mySharedMetadata.bar\n);\n\nconsole.log(\n  \"Plugin B's shared 'foo' value:\",\n  node.sharedPluginData.getForPluginId(\"B\").foo\n);\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_keys",
+      "owner": "PerPluginStorage",
+      "member": "keys",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "keys"
+      ],
+      "context": "edit",
+      "signature": "**keys**(`pluginId`): `Array<string>`",
+      "summary": "Returns a list of all keys stored on this node by the given plugin. May be empty (length zero), but is never null.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#keys",
+      "documentation": "▸ **keys**(`pluginId`): `Array<string>`\n\nReturns a list of all keys stored on this node by the given plugin. May be empty (length zero), but is never null.\n\n| Param    | Type     |\n| -------- | -------- |\n| pluginId | `string` |\n\n**Example**\n\n```js\nconsole.log(\n  \"All properties stored by plugin A on this node:\",\n  node.sharedPluginData.keys(\"A\")\n);\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_get_item",
+      "owner": "PerPluginStorage",
+      "member": "getItem",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getItem"
+      ],
+      "context": "edit",
+      "signature": "**getItem**(`pluginId`, `key`): `?string`",
+      "summary": "Returns the value stored under the given key on this node by the given plugin, or undefined if the plugin hasn't stored anything under the given key.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#getitem",
+      "documentation": "▸ **getItem**(`pluginId`, `key`): `?string`\n\nReturns the value stored under the given key on this node by the given plugin, or undefined if the plugin hasn't stored anything under the given key.\n\nBecause metadata is stored separately per plugin, two plugins can store two different values under the same key.\n\n| Param    | Type     |\n| -------- | -------- |\n| pluginId | `string` |\n| key      | `string` |\n\n**Example**\n\n```js\n// These are two different values, stored independently per plugin\nconsole.log(\n  \"Plugin A's 'foo' value:\",\n  node.sharedPluginData.getItem(\"A\", \"foo\")\n);\nconsole.log(\n  \"Plugin B's 'foo' value:\",\n  node.sharedPluginData.getItem(\"B\", \"foo\")\n);\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_set_item",
+      "owner": "PerPluginStorage",
+      "member": "setItem",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setItem"
+      ],
+      "context": "edit",
+      "signature": "**setItem**(`pluginId`, `key`, `value`)",
+      "summary": "Set a metadata key which can be read by any other plugin.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#setitem",
+      "documentation": "▸ **setItem**(`pluginId`, `key`, `value`)\n\nSet a metadata key which can be read by any other plugin.\n\n| Param    | Type                    | Description                                                      |\n| -------- | ----------------------- | ---------------------------------------------------------------- |\n| pluginId | `string`                | _Must_ be equal to your plugin's ID.                             |\n| key      | `string`                |                                                                  |\n| value    | `string` or `undefined` | If undefined, behaves as if you'd called `removeItem()` instead. |\n\n**Example**\n\n```js\nconst MY_PLUGIN_ID = \"<your manifest's plugin ID here>\";\nnode.sharedPluginData.setItem(MY_PLUGIN_ID, \"foo\", \"42\");\n\nnode.sharedPluginData.setItem(\"other_plugin_id\", \"foo\", \"42\");\n// ^ ERROR: other plugin's metadata is read-only\n\nconsole.log(node.sharedPluginData.getItem(MY_PLUGIN_ID, \"foo\")); // \"42\"\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_remove_item",
+      "owner": "PerPluginStorage",
+      "member": "removeItem",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "removeItem"
+      ],
+      "context": "edit",
+      "signature": "**removeItem**(`pluginId`, `key`)",
+      "summary": "Clears a shared metadata key stored by your plugin.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#removeitem",
+      "documentation": "▸ **removeItem**(`pluginId`, `key`)\n\nClears a shared metadata key stored by your plugin.\n\n| Param    | Type     | Description                          |\n| -------- | -------- | ------------------------------------ |\n| pluginId | `string` | _Must_ be equal to your plugin's ID. |\n| key      | `string` | &nbsp;                               |\n\n**Example**\n\n```js\nconst MY_PLUGIN_ID = \"<your manifest's plugin ID here>\";\nnode.sharedPluginData.setItem(MY_PLUGIN_ID, \"foo\", \"42\");\nconsole.log(node.sharedPluginData.getItem(MY_PLUGIN_ID, \"foo\")); // \"42\"\n\nnode.sharedPluginData.removeItem(MY_PLUGIN_ID, \"foo\");\nconsole.log(node.sharedPluginData.getItem(MY_PLUGIN_ID, \"foo\")); // undefined\n```"
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_to_string",
+      "owner": "PerPluginStorage",
+      "member": "toString",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "toString"
+      ],
+      "context": "edit",
+      "signature": "**toString**(): `string`",
+      "summary": "Provided for convenience: you can `console.log(node.sharedPluginData)` to see the value of `getAll()`.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#tostring",
+      "documentation": "▸ **toString**(): `string`\n\nProvided for convenience: you can `console.log(node.sharedPluginData)` to see the value of `getAll()`."
+    },
+    {
+      "tool": "xd_api_per_plugin_storage_to_json",
+      "owner": "PerPluginStorage",
+      "member": "toJSON",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "toJSON"
+      ],
+      "context": "edit",
+      "signature": "**toJSON**(): `Object`",
+      "summary": "Provided for convenience: you can include a PerPluginStorage object inside data you are going to convert to JSON, even though it is not a plain JavaScript object. Returns the same value as `getAll()`.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/per-plugin-storage#tojson",
+      "documentation": "▸ **toJSON**(): `Object`\n\nProvided for convenience: you can include a PerPluginStorage object inside data you are going to convert to JSON, even though it is not a plain JavaScript object. Returns the same value as `getAll()`.\n\n**Example**\n\n```js\nlet myData = {\n  foo: 42,\n  bar: \"Some other data\",\n  metadata: node.sharedPluginData,\n};\nlet jsonString = JSON.stringify(myData);\n```"
+    },
+    {
+      "tool": "xd_api_radial_gradient_new",
+      "owner": "RadialGradient",
+      "member": "RadialGradient",
+      "kind": "constructor",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "RadialGradient"
+      ],
+      "context": "edit",
+      "signature": "**new RadialGradient**(): [RadialGradient](#RadialGradient)",
+      "summary": "Create a new RadialGradient instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/radial-gradient#newradialgradient",
+      "documentation": "▸ **new RadialGradient**(): [RadialGradient](#RadialGradient)\n\nCreate a new RadialGradient instance."
+    },
+    {
+      "tool": "xd_api_radial_gradient_clone",
+      "owner": "RadialGradient",
+      "member": "clone",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "clone"
+      ],
+      "context": "edit",
+      "signature": "**clone**(): [RadialGradient](#RadialGradient)",
+      "summary": "Returns a copy of this instance.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/radial-gradient#clone",
+      "documentation": "▸ **clone**(): [RadialGradient](#RadialGradient)\n\nReturns a copy of this instance.\n\n**Kind**: instance method of [RadialGradient](#RadialGradient)"
+    },
+    {
+      "tool": "xd_api_radial_gradient_get_center_point",
+      "owner": "RadialGradient",
+      "member": "getCenterPoint",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "getCenterPoint"
+      ],
+      "context": "edit",
+      "signature": "**getCenterPoint**(): `{x:number, y:number}`",
+      "summary": "Returns a point (cx, cy) representing the gradient center. The values are multiple of the object's bounding box: 0 ≤ cx, cy ≤ 1 to position",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/radial-gradient#getcenterpoint",
+      "documentation": "▸ **getCenterPoint**(): `{x:number, y:number}`\n\nReturns a point (cx, cy) representing the gradient center. The values are multiple of the object's bounding box: 0 ≤ cx, cy ≤ 1 to position\nthe gradient inside the object's bounding box, or the values may be < 0 or > 1 for a gradient outside the object's bounding box.\n\n**Kind**: instance method of [RadialGradient](#RadialGradient)"
+    },
+    {
+      "tool": "xd_api_radial_gradient_set_center_point",
+      "owner": "RadialGradient",
+      "member": "setCenterPoint",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "setCenterPoint"
+      ],
+      "context": "edit",
+      "signature": "**setCenterPoint**(`cx`, `cy`)",
+      "summary": "Method for setting the gradient center.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/radial-gradient#setcenterpoint",
+      "documentation": "▸ **setCenterPoint**(`cx`, `cy`)\n\nMethod for setting the gradient center.\n\n**Kind**: instance method of [RadialGradient](#RadialGradient)"
+    },
+    {
+      "tool": "xd_api_repeat_grid_attach_text_data_series",
+      "owner": "RepeatGrid",
+      "member": "attachTextDataSeries",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "attachTextDataSeries"
+      ],
+      "context": "edit",
+      "signature": "**attachTextDataSeries**(`textNode`, `textValues`)",
+      "summary": "Attach a sequence of text values to the instances of a given text node across all the cells of a Repeat Grid. The sequence is",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/repeat-grid#attachtextdataseries",
+      "documentation": "▸ **attachTextDataSeries**(`textNode`, `textValues`)\n\nAttach a sequence of text values to the instances of a given text node across all the cells of a Repeat Grid. The sequence is\nrepeated as necessary to cover all the grid cells. This is a persistent data binding, so if the Repeat Grid is resized _later_\nto increase the number of grid cells, items from this sequence will be used to fill the text values of the new cells.\n\nYou can call this API from either of _two different edit contexts_:\n\n- Edit context where the RepeatGrid node is in scope (where properties of the RepeatGrid node itself could be edited) - e.g.\n  when the RepeatGrid is selected\n- Edit context where textNode is in scope (where properties of the textNode could be edited) - e.g. when textNode is selected\n  or when the user has otherwise drilled down into the grid cell containing it.\n\n| Param      | Type            | Description                                                                                                                                                                                                                         |\n| ---------- | ----------------| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| textNode   | [Text](/develop/reference/text.md) | A Text node exemplar that would be in scope for editing if the current edit context was one of this RepeatGrid's cells. The data series will be bound to this text node and all corresponding copies of it in the other grid cells. |\n| textValues | `Array<string>` | Array of one or more strings. Empty strings are ignored.                                                                                                                                                                            |\n\n**Kind**: instance method of [RepeatGrid](#repeatgrid)"
+    },
+    {
+      "tool": "xd_api_repeat_grid_attach_image_data_series",
+      "owner": "RepeatGrid",
+      "member": "attachImageDataSeries",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "attachImageDataSeries"
+      ],
+      "context": "edit",
+      "signature": "**attachImageDataSeries**(`shapeNode`, `images`)",
+      "summary": "Attach a sequence of image fills to the instances of a given shape node across all the cells of a Repeat Grid. The sequence is",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/repeat-grid#attachimagedataseries",
+      "documentation": "▸ **attachImageDataSeries**(`shapeNode`, `images`)\n\nAttach a sequence of image fills to the instances of a given shape node across all the cells of a Repeat Grid. The sequence is\nrepeated as necessary to cover all the grid cells. This is a persistent data binding, so if the Repeat Grid is resized _later_\nto increase the number of grid cells, items from this sequence will be used to set the image fill in the new cells.\n\nYou can call this API from either of _two different edit contexts_:\n\n- Edit context where the RepeatGrid node is in scope (where properties of the RepeatGrid node itself could be edited) - e.g.\n  when the RepeatGrid is selected\n- Edit context where shapeNode is in scope (where properties of the shapeNode could be edited) - e.g. when shapeNode is selected\n  or when the user has otherwise drilled down into the grid cell containing it.\n\n| Param     | Type               | Description                                                                                                                                                                                                                                                                                                            |\n| --------- | -------------------| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| shapeNode | [GraphicNode](/develop/reference/graphic-node.md) | A shape node exemplar that would be in scope for editing if the current edit context was one of this RepeatGrid's cells. The image series will be bound to this node and all corresponding copies of it in the other grid cells. Must be a node type that supports image fills (e.g. Rectangle, but not Text or Line). |\n| images    | `Array<`[ImageFill](/develop/reference/image-fill.md)`>` | Array of one or more ImageFills.                                                                                                                                                                                                                                                                                       |\n\n**Kind**: instance method of [RepeatGrid](#repeatgrid)"
+    },
+    {
+      "tool": "xd_api_root_node_add_child",
+      "owner": "RootNode",
+      "member": "addChild",
+      "kind": "method",
+      "defaultTarget": {
+        "$global": "root"
+      },
+      "path": [
+        "addChild"
+      ],
+      "context": "edit",
+      "signature": "**addChild**(`node`, `index`)",
+      "summary": "Adds a child node to this container node. You can only add leaf nodes this way; to create structured subtrees of content,",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/root-node#addchild",
+      "documentation": "▸ **addChild**(`node`, `index`)\n\nAdds a child node to this container node. You can only add leaf nodes this way; to create structured subtrees of content,\nuse [commands](/develop/reference/commands.md).\n\n| Param | Type         | Description                                                                                               |\n| ----- | ------------ | --------------------------------------------------------------------------------------------------------- |\n| node  | [SceneNode](/develop/reference/scene-node.md) | Child to add |\n| index | `?number`    | Optional: index to insert child at. Child is appended to end of children list (top of z order) otherwise. |\n\n**Kind**: instance method of [RootNode](#rootnode) and other container nodes"
+    },
+    {
+      "tool": "xd_api_root_node_add_child_after",
+      "owner": "RootNode",
+      "member": "addChildAfter",
+      "kind": "method",
+      "defaultTarget": {
+        "$global": "root"
+      },
+      "path": [
+        "addChildAfter"
+      ],
+      "context": "edit",
+      "signature": "**addChildAfter**(`node`, `relativeTo`)",
+      "summary": "Inserts a child node after the given reference node.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/root-node#addchildafter",
+      "documentation": "▸ **addChildAfter**(`node`, `relativeTo`)\n\nInserts a child node after the given reference node.\n\n| Param      | Type         | Description                                              |\n| ---------- | ------------ | -------------------------------------------------------- |\n| node       | [SceneNode](/develop/reference/scene-node.md) | Child to add                                             |\n| relativeTo | [SceneNode](/develop/reference/scene-node.md) | New child is added immediately after this existing child |\n\n**Kind**: instance method of [RootNode](#rootnode) and other container nodes"
+    },
+    {
+      "tool": "xd_api_root_node_add_child_before",
+      "owner": "RootNode",
+      "member": "addChildBefore",
+      "kind": "method",
+      "defaultTarget": {
+        "$global": "root"
+      },
+      "path": [
+        "addChildBefore"
+      ],
+      "context": "edit",
+      "signature": "**addChildBefore**(`node`, `relativeTo`)",
+      "summary": "Inserts a child node before the given reference node.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/root-node#addchildbefore",
+      "documentation": "▸ **addChildBefore**(`node`, `relativeTo`)\n\nInserts a child node before the given reference node.\n\n| Param      | Type         | Description                                               |\n| ---------- | ------------ | --------------------------------------------------------- |\n| node       | [SceneNode](/develop/reference/scene-node.md) | Child to add                                              |\n| relativeTo | [SceneNode](/develop/reference/scene-node.md) | New child is added immediately before this existing child |\n\n**Kind**: instance method of [RootNode](#rootnode) and other container nodes"
+    },
+    {
+      "tool": "xd_api_root_node_remove_all_children",
+      "owner": "RootNode",
+      "member": "removeAllChildren",
+      "kind": "method",
+      "defaultTarget": {
+        "$global": "root"
+      },
+      "path": [
+        "removeAllChildren"
+      ],
+      "context": "edit",
+      "signature": "**removeAllChildren**()",
+      "summary": "Removes all children from this node. Equivalent to calling removeFromParent() on each child in turn, but faster.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/root-node#removeallchildren",
+      "documentation": "▸ **removeAllChildren**()\n\nRemoves all children from this node. Equivalent to calling removeFromParent() on each child in turn, but faster.\n\n**Kind**: instance method of [RootNode](#rootnode) and other container nodes"
+    },
+    {
+      "tool": "xd_api_scene_node_list_for_each",
+      "owner": "SceneNodeList",
+      "member": "forEach",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "forEach"
+      ],
+      "context": "edit",
+      "signature": "**forEach**(`callback`, `thisArg`)",
+      "summary": "Iterate all children in the list.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#foreach",
+      "documentation": "▸ **forEach**(`callback`, `thisArg`)\n\nIterate all children in the list.\n\n| Param    | Type                            | Description                                            |\n| -------- | ------------------------------- | ------------------------------------------------------ |\n| callback | `function(SceneNode, number)` | Callback, passed each child node and its index.        |\n| thisArg  | `?Object`                       | Optional value for `this` when executing the callback. |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_list_for_each_right",
+      "owner": "SceneNodeList",
+      "member": "forEachRight",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "forEachRight"
+      ],
+      "context": "edit",
+      "signature": "**forEachRight**(`callback`, `thisArg`)",
+      "summary": "Iterate all children in the list, in reverse order (highest z order to lowest).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#foreachright",
+      "documentation": "▸ **forEachRight**(`callback`, `thisArg`)\n\nIterate all children in the list, in reverse order (highest z order to lowest).\n\n| Param    | Type                            | Description                                            |\n| -------- | ------------------------------- | ------------------------------------------------------ |\n| callback | `function(SceneNode, number)` | Callback, passed each child node and its index.        |\n| thisArg  | `?Object`                       | Optional value for `this` when executing the callback. |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_list_filter",
+      "owner": "SceneNodeList",
+      "member": "filter",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "filter"
+      ],
+      "context": "edit",
+      "signature": "**filter**(`callback`, `thisArg`): `Array.<`[SceneNode](/develop/reference/scene-node.md)`>`",
+      "summary": "Iterates all children and returns an array of just the children that passed the filter function's test.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#filter",
+      "documentation": "▸ **filter**(`callback`, `thisArg`): `Array.<`[SceneNode](/develop/reference/scene-node.md)`>`\n\nIterates all children and returns an array of just the children that passed the filter function's test.\n\n| Param    | Type                                     | Description                                            |\n| -------- | ---------------------------------------- | ------------------------------------------------------ |\n| callback | `function(SceneNode, number): boolean` | Filter function, passed each child node and its index. |\n| thisArg  | `?Object`                                | Optional value for `this` when executing the callback. |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_list_map",
+      "owner": "SceneNodeList",
+      "member": "map",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "map"
+      ],
+      "context": "edit",
+      "signature": "**map**(`callback`, `thisArg`): `Array.<*>`",
+      "summary": "Iterates all children and returns an array of the map function's result value for each child node.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#map",
+      "documentation": "▸ **map**(`callback`, `thisArg`): `Array.<*>`\n\nIterates all children and returns an array of the map function's result value for each child node.\n\n| Param    | Type                               | Description                                            |\n| -------- | ---------------------------------- | ------------------------------------------------------ |\n| callback | `function(SceneNode, number): *` | Map function, passed each child node and its index.    |\n| thisArg  | `?Object`                          | Optional value for `this` when executing the callback. |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_list_some",
+      "owner": "SceneNodeList",
+      "member": "some",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "some"
+      ],
+      "context": "edit",
+      "signature": "**some**(`callback`, `thisArg`): `boolean`",
+      "summary": "Iterates children until the test returns true for at least one child.  Returns true if the test function returned true for at least one child.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#some",
+      "documentation": "▸ **some**(`callback`, `thisArg`): `boolean`\n\nIterates children until the test returns true for at least one child.  Returns true if the test function returned true for at least one child.\n\n| Param    | Type                                     | Description                                            |\n| -------- | ---------------------------------------- | ------------------------------------------------------ |\n| callback | `function(SceneNode, number): boolean` | Test function, passed each child node and its index.   |\n| thisArg  | `?Object`                                | Optional value for `this` when executing the callback. |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_list_at",
+      "owner": "SceneNodeList",
+      "member": "at",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "at"
+      ],
+      "context": "edit",
+      "signature": "**at**(`index`): [SceneNode](/develop/reference/scene-node.md)",
+      "summary": "Returns the child node at the specified index in the list, or null if index is out of bounds.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node-list#at",
+      "documentation": "▸ **at**(`index`): [SceneNode](/develop/reference/scene-node.md)\n\nReturns the child node at the specified index in the list, or null if index is out of bounds.\n\nNote: calling `at()` repeatedly (e.g. in a `for` loop) is not as fast as using SceneNodeList's iteration methods such as `forEach()`, `some()`, or `map()`.\n\n| Param | Type     |\n| ----- | -------- |\n| index | `number` |\n\n**Kind**: instance method of [SceneNodeList](#SceneNodeList)"
+    },
+    {
+      "tool": "xd_api_scene_node_reset_to_auto_constraints",
+      "owner": "SceneNode",
+      "member": "resetToAutoConstraints",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "resetToAutoConstraints"
+      ],
+      "context": "edit",
+      "signature": "**resetToAutoConstraints**()",
+      "summary": "Erase any overridden Responsive Resize layout settings, restoring the default behavior where XD will automatically guess the best layout settings for this node the next time its parent is resized. This function does not change the node's _current_ size & position, however.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#resettoautoconstraints",
+      "documentation": "▸ **resetToAutoConstraints**()\n\n**Since**: XD 29\n\nErase any overridden Responsive Resize layout settings, restoring the default behavior where XD will automatically guess the best layout settings for this node the next time its parent is resized. This function does not change the node's _current_ size & position, however.\n\nCalling this will cause [hasCustomConstraints](#hascustomconstraints) to become false.\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_remove_from_parent",
+      "owner": "SceneNode",
+      "member": "removeFromParent",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "removeFromParent"
+      ],
+      "context": "edit",
+      "signature": "**removeFromParent**()",
+      "summary": "Remove this node from its parent, effectively deleting it from the document.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#removefromparent",
+      "documentation": "▸ **removeFromParent**()\n\nRemove this node from its parent, effectively deleting it from the document.\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_move_in_parent_coordinates",
+      "owner": "SceneNode",
+      "member": "moveInParentCoordinates",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "moveInParentCoordinates"
+      ],
+      "context": "edit",
+      "signature": "**moveInParentCoordinates**(`deltaX`, `deltaY`, ?`deltaZ`)",
+      "summary": "Move the node by the given number of pixels along the parent's X/Y axes (if this node has no rotation, this is identical to",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#moveinparentcoordinates",
+      "documentation": "▸ **moveInParentCoordinates**(`deltaX`, `deltaY`, ?`deltaZ`)\n\n**Updated** XD 40\n\nMove the node by the given number of pixels along the parent's X/Y axes (if this node has no rotation, this is identical to\nmoving the node along its own local X/Y axes). This is equivalent to modifying the value returned by 'translation' and then\nsetting it back.\n\nThe third parameter, deltaZ (optional), allows the movement of the object on Z axis.\n\nFor an overview of node positioning & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n| Param | Type | Description |\n| ------- | -------- |-------------------------------------------------|\n| deltaX | `number` | Amount to move along X axis |\n| deltaY | `number` | Amount to move along Y axis |\n| ?deltaZ | `number` | Optional: number of pixels to change depth with |\n\n**See**\n- [placeInParentCoordinates](#placeinparentcoordinates)\n- [translation](#translation)\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_place_in_parent_coordinates",
+      "owner": "SceneNode",
+      "member": "placeInParentCoordinates",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "placeInParentCoordinates"
+      ],
+      "context": "edit",
+      "signature": "**placeInParentCoordinates**(`registrationPoint`, `parentPoint`)",
+      "summary": "Move the node so the given point in its local coordinates is placed at the given point in its parent's coordinates (taking into account",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#placeinparentcoordinates",
+      "documentation": "▸ **placeInParentCoordinates**(`registrationPoint`, `parentPoint`)\n\nMove the node so the given point in its local coordinates is placed at the given point in its parent's coordinates (taking into account\nany rotation on this node, etc.).\n\nFor an overview of node positioning & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n| Param | Type | Description |\n| ----------------- | ------------------- | --------------------------------------------------------------------------- |\n| registrationPoint | [Point](/develop/reference/scenegraph.md#typedef-point) | Point in this node's local coordinate space to align with parentPoint |\n| parentPoint | [Point](/develop/reference/scenegraph.md#typedef-point) | Point in this node's parent's coordinate space to move registrationPoint to |\n\n**Example**\n\n```js\n// Place this node's top-left corner at the centerpoint of its parent\nlet parentCenter = node.parent.localCenterPoint; // parent's center in parent's coordinates\nlet nodeBounds = node.localBounds; // node's bounds in its own local coordinates\nlet nodeTopLeft = { x: nodeBounds.x, y: nodeBounds.y }; // node's top left corner in its own local coordinates\nnode.placeInParentCoordinates(nodeTopLeft, parentCenter);\n```\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_place_in_parent_coordinates3_d",
+      "owner": "SceneNode",
+      "member": "placeInParentCoordinates3D",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "placeInParentCoordinates3D"
+      ],
+      "context": "edit",
+      "signature": "**placeInParentCoordinates3D**(`registrationPoint`, `parentPoint`)",
+      "summary": "Move the node so the given point in its local coordinates is placed at the given point in its parent's coordinates (taking into account any rotation on this node, etc.).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#placeinparentcoordinates3d",
+      "documentation": "▸ **placeInParentCoordinates3D**(`registrationPoint`, `parentPoint`)\n\n**Since** XD 40\n\nMove the node so the given point in its local coordinates is placed at the given point in its parent's coordinates (taking into account any rotation on this node, etc.).\n\nIf a 2D point is passed as parameter for either registrationPoint or parentPoint it will be treated as a 3D point with z = 0 (a point in node's plane).\n\nFor an overview of node positioning & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n| Param | Type | Description |\n| ----------------- | --------------------- | ------------------------------------------------------------------------------------ |\n| registrationPoint | [Point](/develop/reference/scenegraph.md#typedef-point) | 2D or 3D point in this node's local coordinate space to align with parentPoint |\n| parentPoint | [Point](/develop/reference/scenegraph.md#typedef-point) | 2D or 3D point in this node's parent's coordinate space to move registrationPoint to |\n\n**Example**\n\n```js\n// Place this node's top-left corner at the centerpoint of its parent, 100px deeper on Z axis\nvar parentCenter = node.parent.localCenterPoint;  // parent's center in parent's coordinates\nvar nodeBounds = node.localBounds;  // node's bounds in its own local coordinates\nvar nodeTopLeft = {x: nodeBounds.x, y: nodeBounds.y, z:100};  // node's top left corner in its own local coordinates\nnode.placeInParentCoordinates3D(nodeTopLeft, parentCenter);\n```\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_move_zdepth",
+      "owner": "SceneNode",
+      "member": "moveZDepth",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "moveZDepth"
+      ],
+      "context": "edit",
+      "signature": "**moveZDepth**(`deltaZ`)",
+      "summary": "Move the node by the given number of pixels along the parent's Z axis (if this node has no 3D rotation, this is identical to moving the node along its own local Z axis).",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#movezdepth",
+      "documentation": "▸ **moveZDepth**(`deltaZ`)\n\n**Since** XD 40\n\nMove the node by the given number of pixels along the parent's Z axis (if this node has no 3D rotation, this is identical to moving the node along its own local Z axis).\n\n| Param | Type |\n| ---------- | ---------------|\n| deltaZ | `number` |\n\nFor an overview of node positioning & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n**See**:\n- [zDepth](#zdepth),\n- [placeInParentCoordinates3D](#placeinparentcoordinates3d)\n- [moveInParentCoordinates](#moveinparentcoordinates)\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_rotate_around",
+      "owner": "SceneNode",
+      "member": "rotateAround",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotateAround"
+      ],
+      "context": "edit",
+      "signature": "**rotateAround**(`deltaAngle`, `rotationCenter`)",
+      "summary": "Rotate the node clockwise by the given number of degrees around the given point in the plugin's local coordinate space. If this node",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#rotatearound",
+      "documentation": "▸ **rotateAround**(`deltaAngle`, `rotationCenter`)\n\nRotate the node clockwise by the given number of degrees around the given point in the plugin's local coordinate space. If this node\nalready has nonzero rotation, this operation _adds_ to its existing angle.\n\n| Param | Type | Description |\n| -------------- | ----------------- | ---------------------------------------------------- |\n| deltaAngle | `number` | In degrees. |\n| rotationCenter | [Point](/develop/reference/scenegraph.md#typedef-point) | Point to rotate around, in node's local coordinates. |\n\nFor an overview of node transforms & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n**Example**\n\n```js\n// Rotate the node 45 degrees clockwise around its centerpoint\nnode.rotateAround(45, node.localCenterPoint);\n\n// Ignoring the node's previous angle, set its rotation to exactly 180 degrees\nlet rotationDelta = 180 - node.rotation;\nnode.rotateAround(rotationDelta, node.localCenterPoint);\n```\n\n**See**: [rotation](#rotation)\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_rotate_xaround",
+      "owner": "SceneNode",
+      "member": "rotateXAround",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotateXAround"
+      ],
+      "context": "edit",
+      "signature": "**rotateXAround**(`deltaAngle`, `rotationCenter`)",
+      "summary": "Rotate the node around X axis by the given number of degrees around the given point in the plugin's local coordinate space. If this node already has nonzero rotation on X axis, this operation _adds_ to its existing angle. The rotation around Z and the rotation around Y are left unmodified. The rotations around the 3D axes are applied in the followi",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#rotatexaround",
+      "documentation": "▸ **rotateXAround**(`deltaAngle`, `rotationCenter`)\n\n**Since** XD 40\n\nRotate the node around X axis by the given number of degrees around the given point in the plugin's local coordinate space. If this node already has nonzero rotation on X axis, this operation _adds_ to its existing angle. The rotation around Z and the rotation around Y are left unmodified. The rotations around the 3D axes are applied in the following order: rotation around X axis is applied first, followed by rotation around Y and then rotation around Z (2D rotation)\n\nFor an overview of node transforms & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n**See** [rotationx](#rotationx)\n\n| Param | Type | Description |\n| -------------- | --------- | ---------------------------------------------------- |\n| deltaAngle | `number` | In degrees |\n| rotationCenter | [Point](/develop/reference/scenegraph.md#typedef-point) | Point to rotate around, in node's local coordinates. |\n\n**Example**\n\n```js\n// Rotate the node 30 degrees on X axis around its centerpoint\nnode.rotateXAround(30, node.localCenterPoint);\n\n// Ignoring the node's previous angle, set its rotation to exactly 180 degrees on X axis\nvar rotationDelta = 180 - node.rotationX;\nnode.rotateXAround(rotationDelta, node.localCenterPoint);\n```\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_rotate_yaround",
+      "owner": "SceneNode",
+      "member": "rotateYAround",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "rotateYAround"
+      ],
+      "context": "edit",
+      "signature": "**rotateYAround**(`deltaAngle`, `rotationCenter`)",
+      "summary": "Rotate the node around Y axis by the given number of degrees around the given point in the plugin's local coordinate space. If this node already has nonzero rotation on Y axis, this operation _adds_ to its existing angle. The rotation around Z and the rotation around X are left unmodified. The rotations around the 3D axes are applied in the followi",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#rotateyaround",
+      "documentation": "▸ **rotateYAround**(`deltaAngle`, `rotationCenter`)\n\n**Since** XD 40\n\nRotate the node around Y axis by the given number of degrees around the given point in the plugin's local coordinate space. If this node already has nonzero rotation on Y axis, this operation _adds_ to its existing angle. The rotation around Z and the rotation around X are left unmodified. The rotations around the 3D axes are applied in the following order: rotation around X axis is applied first, followed by rotation around Y and then rotation around Z (2D rotation)\n\nFor an overview of node transforms & coordinate systems, see [Coordinate spaces](/develop/plugin-development/xd-concepts/coordinate-spaces-and-units.md).\n\n**See** [rotationy](#rotationy)\n\n| Param | Type | Description |\n| -------------- | --------- | ---------------------------------------------------- |\n| deltaAngle | `number` | In degrees |\n| rotationCenter | [Point](/develop/reference/scenegraph.md#typedef-point) | Point to rotate around, in node's local coordinates. |\n\n**Example**\n\n```js\n// Rotate the node 30 degrees on X axis around its centerpoint\nnode.rotateYAround(30, node.localCenterPoint);\n\n// Ignoring the node's previous angle, set its rotation to exactly 180 degrees on Y axis\nvar rotationDelta = 180 - node.rotationY;\nnode.rotateYAround(rotationDelta, node.localCenterPoint);\n```\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scene_node_resize",
+      "owner": "SceneNode",
+      "member": "resize",
+      "kind": "method",
+      "defaultTarget": null,
+      "path": [
+        "resize"
+      ],
+      "context": "edit",
+      "signature": "**resize**(`width`, `height`)",
+      "summary": "Attempts to change `localBounds.width` & `height` to match the specified sizes. The result is not guaranteed to",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scene-node#resize",
+      "documentation": "▸ **resize**(`width`, `height`)\n\nAttempts to change `localBounds.width` & `height` to match the specified sizes. The result is not guaranteed to\nmatch your requested size, since some nodes have limits on their ability to resize.\n\nNote that _resizing_ is different from simply _rescaling_ the content:\n\n- Styles like stroke weight and corner radius stay the same size, so the ratio of their size relative to the\n  resized shape will change.\n- If this node is a Group, resizing may invoke XD's Responsive Resize feature, which rearranges items using a\n  fluid layout and may change only the _position_ (not size) of some children.\n- Some content cannot be resized at all, or cannot stretch to change its aspect ratio.\n\nRescaling, by contrast, is the effect seen when you zoom in on the view in XD, or when you export a node at\na higher DPI multiplier.\n\n_Note:_ Currenty this function does not respect the \"aspect ratio lock\" setting in XD's Properties panel. This\nmay be changed/fixed later.\n\n| Param | Type |\n| ------ | -------- |\n| width | `number` |\n| height | `number` |\n\n**Example**\n\n```js\n// Double the width of this node\nlet originalBounds = node.localBounds;\nnode.resize(originalBounds.width * 2, originalBounds.height);\n```\n\n**Kind**: instance method of [SceneNode](#scenenode)"
+    },
+    {
+      "tool": "xd_api_scenegraph_get_node_by_guid",
+      "owner": "scenegraph",
+      "member": "getNodeByGUID",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "scenegraph"
+      },
+      "path": [
+        "getNodeByGUID"
+      ],
+      "context": "edit",
+      "signature": "**getNodeByGUID**(`guid`): [SceneNode](/develop/reference/scene-node.md)",
+      "summary": "Returns the scenenode in this document that has the given [node GUID](/develop/reference/scene-node.md#guid). Returns undefined if no such node exists connected",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/scenegraph#getnodebyguid",
+      "documentation": "▸ **getNodeByGUID**(`guid`): [SceneNode](/develop/reference/scene-node.md)\n\n**Since**: XD 28\n\nReturns the scenenode in this document that has the given [node GUID](/develop/reference/scene-node.md#guid). Returns undefined if no such node exists connected\nto the scenegraph tree (detached/orphan nodes will not be found). This provides a fast way of persistently remembering a node across plugin\noperations and even across document open/closes.\n\n| Param | Type   | Description                                                                                   |\n| ----- | ------ | --------------------------------------------------------------------------------------------- |\n| guid  | string | SceneNode GUID -- must be all lowercase, as returned by the [guid getter](/develop/reference/scene-node.md#guid) |\n\n**Example**\n\n```js\nlet node = scenegraph.selection.items[0];\nlet guid = node.guid;\n\n// ...later on:\nlet sameNode = scenegraph.getNodeByGUID(guid);\nif (sameNode) {\n  // ^ Always check if node still exists - user may have deleted it\n  console.log(\"Found node again!\", sameNode);\n}\n```\n\n**Kind**: static method of [scenegraph](#scenegraph)"
+    },
+    {
+      "tool": "xd_api_selection_is_in_edit_context",
+      "owner": "selection",
+      "member": "isInEditContext",
+      "kind": "method",
+      "defaultTarget": {
+        "$global": "selection"
+      },
+      "path": [
+        "isInEditContext"
+      ],
+      "context": "edit",
+      "signature": "**isInEditContext**(`node`): `boolean`",
+      "summary": "Returns true if the node is accessible for editing in the scope of the current edit context.",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/selection#isineditcontext",
+      "documentation": "▸ **isInEditContext**(`node`): `boolean`\n\n**Since**: XD 28\n\nReturns true if the node is accessible for editing in the scope of the current edit context.\nIf false, the node cannot be edited given the user's current selection.\nNodes that are currently selected are always in the current edit context.\n\n| Param | Type       |\n| ----- | ---------- |\n| node  | SceneNode |\n\n**Kind**: instance method of [selection](#selection)"
+    },
+    {
+      "tool": "xd_api_viewport_scroll_into_view",
+      "owner": "viewport",
+      "member": "scrollIntoView",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "viewport"
+      },
+      "path": [
+        "scrollIntoView"
+      ],
+      "context": "panel",
+      "signature": "**scrollIntoView**(`node`) | (`x`, `y`, `width`, `height`)",
+      "summary": "Smoothly pan the viewport to bring the entire given region into view. If the region is already fully in view, does",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/viewport#scrollintoview",
+      "documentation": "▸ **scrollIntoView**(`node`) | (`x`, `y`, `width`, `height`)\n\nSmoothly pan the viewport to bring the entire given region into view. If the region is already fully in view, does\nnothing. If the given region is too large to fit entirely in view, it is simply centered (zoom remains unchanged).\n\nThe region can be defined by passing a SceneNode, or by explicitly specifying a rectangle in global coordinates.\n\n| Param | Type       |\n| ----- | ---------- |\n| node  | [SceneNode](/develop/reference/scene-node.md) |\n\n| Param  | Type   |\n| ------ | ------ |\n| x      | number |\n| y      | number |\n| width  | number |\n| height | number |\n\n**Kind**: static method of [viewport](#viewport)"
+    },
+    {
+      "tool": "xd_api_viewport_scroll_to_center",
+      "owner": "viewport",
+      "member": "scrollToCenter",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "viewport"
+      },
+      "path": [
+        "scrollToCenter"
+      ],
+      "context": "panel",
+      "signature": "**scrollToCenter**(`x`, `y`)",
+      "summary": "Smoothly pan the viewport to center on a specific point in the document's global coordinates. Even if the point is",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/viewport#scrolltocenter",
+      "documentation": "▸ **scrollToCenter**(`x`, `y`)\n\nSmoothly pan the viewport to center on a specific point in the document's global coordinates. Even if the point is\nalready in view, the view pans until it is centered.\n\n| Param | Type   |\n| ----- | ------ |\n| x     | number |\n| y     | number |\n\n**Kind**: static method of [viewport](#viewport)"
+    },
+    {
+      "tool": "xd_api_viewport_zoom_to_rect",
+      "owner": "viewport",
+      "member": "zoomToRect",
+      "kind": "method",
+      "defaultTarget": {
+        "$module": "viewport"
+      },
+      "path": [
+        "zoomToRect"
+      ],
+      "context": "panel",
+      "signature": "**zoomToRect**(`node`) | (`x`, `y`, `width`, `height`)",
+      "summary": "Zoom & pan the view as needed so the given region fills the viewport (with some padding). If the region is large, zooms",
+      "url": "https://developer.adobe.com/xd/uxp/develop/reference/viewport#zoomtorect",
+      "documentation": "▸ **zoomToRect**(`node`) | (`x`, `y`, `width`, `height`)\n\nZoom & pan the view as needed so the given region fills the viewport (with some padding). If the region is large, zooms\nout as needed so it fits entirely in view. If the region is smaller, zooms _in_ so the region fills the entire viewport -\nmay zoom in past 100% to achieve this.\n\nThe region can be defined by passing a SceneNode, or by explicitly specifying a rectangle in global coordinates.\n\n| Param | Type       |\n| ----- | ---------- |\n| node  | [SceneNode](/develop/reference/scene-node.md) |\n\n| Param  | Type   |\n| ------ | ------ |\n| x      | number |\n| y      | number |\n| width  | number |\n| height | number |\n\n**Kind**: static method of [viewport](#viewport)"
+    }
+  ]
+}

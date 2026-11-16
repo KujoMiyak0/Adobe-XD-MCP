@@ -1,0 +1,36 @@
+{
+  "id": "XDMCP001",
+  "name": "Adobe XD MCP Bridge",
+  "version": "0.1.0",
+  "description": "Connects the open XD document to the local Adobe XD MCP server.",
+  "summary": "Live document bridge for Codex MCP",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "author": "Local",
+  "host": {
+    "app": "XD",
+    "minVersion": "21.0"
+  },
+  "uiEntryPoints": [
+    {
+      "type": "menu",
+      "label": "绘制参考首页（新画板）",
+      "commandId": "drawReferenceHomepage"
+    },
+    {
+      "type": "panel",
+      "label": "XD MCP Bridge",
+      "panelId": "xdMcpBridge"
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "http://127.0.0.1",
+        "http://localhost"
+      ]
+    }
+  }
+}
