@@ -9,6 +9,18 @@
 - XD 面板中的操作需要用户点击“应用这组修改”；接口可用性仍受 XD 版本、权限和编辑上下文限制。
 - 核心接口与 Adobe 官方文档逐项核对一致；不表示 UXP 平台全部接口已封装或全部方法已通过运行测试。
 
+### 已测试环境
+
+| 项目 | 已验证版本 / 环境 |
+|---|---|
+| 操作系统 | Windows（其他操作系统尚未验证） |
+| Adobe XD | **57.0.12.14** |
+| Node.js | **24.20.0**（本次 v0.1 构建与自动测试环境） |
+
+在 Adobe XD 57.0.12.14 中，已验证桥接连接、代表性原生接口调用和可编辑界面制作；145 个核心方法通过运行时可调用性检查，**不表示每个方法的全部行为都已逐一执行验证**。本次 v0.1 构建及 23 项自动测试通过。
+
+插件 manifest 声明的最低宿主版本为 XD 21.0，这只是加载门槛，**不代表 XD 21 或其他未测试版本已通过兼容验证**。
+
 ### 中文快速开始
 
 1. 安装 Node.js 24 或更新版本，在项目目录运行 `npm ci`、`npm run build`。
@@ -27,7 +39,7 @@ A local MCP server that reads saved `.xd` files and connects to the currently op
 ## Requirements
 
 - Node.js 24 or newer
-- Adobe XD 21 or newer for the development panel; the live bridge is prepared for XD 57
+- Tested Adobe XD version: **57.0.12.14** on Windows. The plugin manifest declares XD 21.0 as its minimum host version; compatibility with other versions has not been verified.
 - Codex or another local stdio MCP host
 
 ## Build
