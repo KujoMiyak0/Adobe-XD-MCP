@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.1.1 — 2026-12-18
+
+### 简体中文
+
+- **支持 XD → Figma 可编辑转换。** 通过 Figma 插件导入本地 `.xd` 生成的迁移包，将画板转换为 Frame，保留可编辑文字、图层结构、图片和支持的原型连线。
+- 支持预览 Figma 回传、检查冲突和局部更新。新增 XD 文件版本对比、原型路径检查及字体与颜色检查。
+- 修复嵌套图层漏读和长文档文字截断。新增 30 个 MCP 工具，共 198 个，其中 21 个用于 XD 与 Figma 联动。
+
+### English
+
+- **Convert XD designs to editable Figma layers.** The Figma plugin imports a package built from a local `.xd` file. Artboards become frames with editable text, layer hierarchy, images and supported prototype links.
+- Preview changes before sending them back to XD, check for conflicts and update selected layers. Compare XD revisions, trace prototype paths and check fonts and colors.
+- Fixed missed nested layers and truncated text extraction in large documents. This release adds 30 MCP tools for a total of 198, including 21 for XD and Figma.
+
+[转换指南](docs/figma-bridge.md) · [Figma plugin quick start](figma-plugin/README.md) · [Release v0.1.1](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/tag/v0.1.1)
+
 ## v0.1 — 2026-11-16
 
 - 首次 GitHub 发布，统一发布版本为 0.1.0。

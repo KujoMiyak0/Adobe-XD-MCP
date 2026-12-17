@@ -1,22 +1,29 @@
 {
   "name": "adobe-xd-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Local MCP server for inspecting saved Adobe XD files and bridging the open XD document.",
+  "description": "Local MCP server for converting XD designs to editable Figma layers, inspecting .xd files and editing open XD documents.",
   "type": "module",
   "scripts": {
     "dev": "tsx src/index.ts",
-    "build": "tsc -p tsconfig.json && node scripts/build-capture.mjs",
+    "build": "tsc -p tsconfig.json && node scripts/build-capture.mjs && npm run build:figma",
+    "build:figma": "tsc -p figma-plugin/tsconfig.json && node scripts/build-figma.mjs",
+    "prepare:figma": "node scripts/prepare-figma.mjs",
     "start": "node dist/index.js",
     "test": "npm run build && node --test"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",
     "jszip": "^3.10.2",
+    "pngjs": "^7.0.0",
+    "svgpath": "^2.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
     "@types/node": "^24.19.2",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

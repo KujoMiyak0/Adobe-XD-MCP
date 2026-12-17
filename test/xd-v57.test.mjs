@@ -20,6 +20,7 @@ test("reads XD 57 manifest-based artboards, layers, fills, and text", async () =
           name: "Phone Screen",
           path: "artboard-1",
           "uxdesign#bounds": { x: 12, y: 34, width: 400, height: 800 },
+          "uxdesign#viewport": { height: 725 },
           children: [{ name: "graphics", components: [{ path: "graphicContent.agc", rel: "primary" }] }]
         }]
       }]
@@ -44,7 +45,8 @@ test("reads XD 57 manifest-based artboards, layers, fills, and text", async () =
             name: "Greeting",
             transform: { tx: 16, ty: 24 },
             text: { rawText: "Hello XD" },
-            style: { fill: { type: "solid", color: { mode: "RGB", value: { r: 10, g: 20, b: 30 } } } }
+            style: { font: { family: "Demo", style: "Medium", size: 17 },
+              fill: { type: "solid", color: { mode: "RGB", value: { r: 10, g: 20, b: 30 } } } }
           }
         ] }
       }]
@@ -62,9 +64,11 @@ test("reads XD 57 manifest-based artboards, layers, fills, and text", async () =
       y: 34,
       width: 400,
       height: 800,
+      viewportHeight: 725,
       elementCount: 2
     });
     assert.ok(document.colors.some(color => color.value === "#0C0203"));
+    assert.equal(document.colors.find(color => color.value === "#0C0203").occurrences, 1);
 
     const layers = await listXDLayerSummaries(filePath, "Phone Screen");
     assert.equal(layers.artboardName, "Phone Screen");
@@ -73,6 +77,9 @@ test("reads XD 57 manifest-based artboards, layers, fills, and text", async () =
     const text = await extractXDText(filePath, "Phone Screen");
     assert.equal(text.textCount, 1);
     assert.equal(text.textLayers[0].text, "Hello XD");
+    assert.equal(text.textLayers[0].fontFamily, "Demo");
+    assert.equal(text.textLayers[0].fontStyle, "Medium");
+    assert.equal(text.textLayers[0].fontSize, 17);
   } finally {
     if (previousRoots === undefined) delete process.env.XD_MCP_ALLOWED_ROOTS;
     else process.env.XD_MCP_ALLOWED_ROOTS = previousRoots;

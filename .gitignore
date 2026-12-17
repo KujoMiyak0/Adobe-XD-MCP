@@ -4,4 +4,5 @@ dist/
 .npm-cache/
 
 scripts/capture-xd.exe
+figma-plugin/code.js
 *.log

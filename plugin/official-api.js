@@ -2,13 +2,15 @@
 const nativeHandles = new Map();
 const handlePrefix = Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
 let nextHandle = 0;
-function retainNative(value) {
+function retainNative(value, documentGuid) {
   if (value === null || (typeof value !== "object" && typeof value !== "function")) return value;
   let id;
-  nativeHandles.forEach(function (object, key) { if (object === value) id = key; });
+  nativeHandles.forEach(function (entry, key) {
+    if (entry.value === value && entry.documentGuid === documentGuid) id = key;
+  });
   if (!id) {
     id = handlePrefix + "_" + (++nextHandle);
-    nativeHandles.set(id, value);
+    nativeHandles.set(id, { value: value, documentGuid: documentGuid });
     if (nativeHandles.size > 512) nativeHandles.delete(nativeHandles.keys().next().value);
   }
   const result = { $handle: id, type: value.constructor && value.constructor.name || typeof value };
@@ -32,7 +34,9 @@ function runAPIProgram(program, context) {
       object = vars[value.$ref];
     } else if (Object.prototype.hasOwnProperty.call(value, "$handle")) {
       if (!nativeHandles.has(value.$handle)) throw new Error("原生对象引用已失效；请重新创建对象或读取图层。");
-      object = nativeHandles.get(value.$handle);
+      const entry = nativeHandles.get(value.$handle);
+      if (entry.documentGuid !== context.documentGuid) throw new Error("原生对象引用不属于当前文档，请在当前文档中重新获取。");
+      object = entry.value;
     } else if (value.$module) object = context.require(value.$module);
     else if (value.$node) object = context.require("scenegraph").getNodeByGUID(value.$node);
     else if (value.$global) {
@@ -118,7 +122,7 @@ function runAPIProgram(program, context) {
       catch (error) { throw new Error("API 步骤 " + (i + 1) + "：" + error.message); }
     }
     if (program.returns !== undefined) result = resolve(program.returns, variables, 0);
-    if (program.returnReference) return retainNative(result === undefined ? null : result);
+    if (program.returnReference) return retainNative(result === undefined ? null : result, context.documentGuid);
     let json;
     try { json = JSON.stringify(result === undefined ? null : result); }
     catch (error) { throw new Error("返回值必须为 JSON；请返回属性或 guid，避免原生对象和循环引用。"); }

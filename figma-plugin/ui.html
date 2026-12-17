@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--figma-color-bg, #fff);
+        color: var(--figma-color-text, #272331);
+        font:
+          13px/1.55 Inter,
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      header {
+        display: flex;
+        gap: 14px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #9494a53b;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border-radius: 7px;
+        padding: 7px 11px;
+        background: none;
+        border: 1px solid #9494a56a;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: #ae357f;
+      }
+      header button {
+        border: 0;
+        padding: 5px;
+        background: none;
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+      }
+      header button[aria-pressed="true"] {
+        font-weight: 650;
+        border-bottom-color: #b32475;
+      }
+      section {
+        padding: 15px 18px 6px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 4px 0 12px;
+      }
+      select,
+      input[type="text"] {
+        background: var(--figma-color-bg, #fff);
+        border: 1px solid #9894a858;
+        border-radius: 6px;
+        padding: 7px 9px;
+        max-width: 100%;
+      }
+      input[type="file"] {
+        max-width: 100%;
+      }
+      .primary {
+        background: #a51a68;
+        color: white;
+        font-weight: 600;
+        border-color: #a51a68;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 12px 0;
+      }
+      label {
+        display: block;
+        margin-bottom: 7px;
+      }
+      #message {
+        margin: 0 18px;
+        padding: 10px;
+        background: #9979ac10;
+        border-radius: 8px;
+        overflow: auto;
+        max-height: 220px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+      #message[role="alert"] {
+        border: 1px solid #b42748;
+      }
+      small {
+        opacity: 0.83;
+      }
+      footer {
+        padding: 6px 18px 14px;
+      }
+      input[type="checkbox"] {
+        accent-color: #a51a68;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="inTab" aria-pressed="true">导入与更新</button
+      ><button id="outTab" aria-pressed="false">导出给 XD</button>
+    </header>
+    <section>
+      <label for="key">文件标识 <small>可选，更新时与目标快照保持一致</small></label
+      ><input id="key" type="text" style="width: 100%" placeholder="Figma 文件 key，留空使用本地标识" />
+    </section>
+    <section id="incoming">
+      <h2>先预览，再写入</h2>
+      <p>选择 MCP 生成的 JSON 包。首次迁移建议使用空白测试文件。仅更新包会修改已有图层。</p>
+      <input id="file" aria-label="选择迁移包或更新包" type="file" accept=".json,application/json" />
+      <div class="row">
+        <button id="apply" class="primary" disabled>确认应用</button><button id="cancel">取消预览</button>
+      </div>
+    </section>
+    <section id="outgoing" hidden>
+      <h2>导出可比较的快照</h2>
+      <div class="row">
+        <select id="scope" aria-label="导出范围">
+          <option value="selection">仅选中图层</option>
+          <option value="page">当前页</option>
+          <option value="file">整份设计文件</option></select
+        ><button id="capture" class="primary">生成快照</button>
+      </div>
+      <label><input type="checkbox" id="images" /> 包含引用的原图，可能含裁切区域外的内容</label
+      ><label><input type="checkbox" id="fonts" /> 包含此环境中的可用字体名称</label>
+      <div class="row"><button id="render">选区导出 1× PNG</button><button id="fontList">导出字体名单</button></div>
+    </section>
+    <div id="message" role="status" aria-live="polite">等待读取文件。插件没有网络访问权限。</div>
+    <footer>
+      <div class="row"><button id="save" hidden>保存结果</button></div>
+      <small>回执包含对象编号及失败项。更新前请保留上次的两端快照。</small>
+    </footer>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let batch = "",
+        output = null,
+        working = false;
+      function msg(text, error = false) {
+        $("message").textContent = text;
+        $("message").setAttribute("role", error ? "alert" : "status");
+      }
+      function tab(mode) {
+        $("incoming").hidden = !mode;
+        $("outgoing").hidden = mode;
+        $("inTab").setAttribute("aria-pressed", String(mode));
+        $("outTab").setAttribute("aria-pressed", String(!mode));
+      }
+      $("inTab").onclick = () => tab(true);
+      $("outTab").onclick = () => tab(false);
+      function lock(value) {
+        working = value;
+        for (const k of ["cancel", "capture", "render", "fontList", "file", "inTab", "outTab"])
+          $(k).disabled = value;
+        $("apply").disabled = value || !batch;
+      }
+      function send(type, extra = {}) {
+        if (working) return;
+        output = null;
+        $("save").hidden = true;
+        lock(true);
+        msg("正在处理…");
+        parent.postMessage({ pluginMessage: { type, key: $("key").value.trim(), ...extra } }, "*");
+      }
+      $("file").onchange = async (e) => {
+        const f = e.target.files[0];
+        batch = "";
+        $("apply").disabled = true;
+        if (!f) return;
+        try {
+          if (f.size > 209715200) throw Error("文件超过 200 MiB，请分批。");
+          send("preview", { json: await f.text() });
+        } catch (err) {
+          msg(err.message, true);
+        }
+      };
+      $("cancel").onclick = () => {
+        batch = "";
+        $("file").value = "";
+        send("cancel");
+      };
+      $("apply").onclick = () => {
+        if (batch) send("apply", { batch });
+      };
+      $("capture").onclick = () =>
+        send("capture", { scope: $("scope").value, images: $("images").checked, fonts: $("fonts").checked });
+      $("render").onclick = () => send("render");
+      $("fontList").onclick = () => send("fonts");
+      function receiptText(r) {
+        const status =
+          {
+            review: "已完成，有待复核项",
+            updated: "更新完成",
+            imported: "已导入",
+            partial: "有部分导入失败",
+            "already-imported": "同一批次已导入，未重复创建",
+          }[r.status] || r.status;
+        const failed = r.failures || r.failed || [];
+        const summary = r.mapping
+          ? "画板 " +
+            (r.completed || []).length +
+            " · 对象 " +
+            Object.keys(r.mapping).length +
+            " · 失败 " +
+            failed.length
+          : "已更新 " + (r.completed || []).length + " · 已跳过 " + (r.unchanged || 0) + " · 失败 " + failed.length;
+        const lines = [status, summary];
+        if (r.links)
+          lines.push("连线 " + r.links.applied + " · 跳过 " + r.links.skipped.length + " · 失败 " + r.links.failed);
+        if (r.samples?.created)
+          lines.push("验收副本 " + r.samples.created + " · 布局待查 " + r.samples.issues.length);
+        const overlay = (r.warnings || []).filter((w) => w.includes("Verify overlay backdrop"));
+        if (overlay.length) lines.push("请在演示模式检查 " + overlay.length + " 处弹层的背景与位置。");
+        const details = [
+          ...failed.map((x) => x.reason),
+          ...(r.warnings || []).filter((w) => !overlay.includes(w)),
+        ].map((w) =>
+          w.replace(
+            /^(\d+) theme pairs and (\d+) conflicting colors deferred\.$/,
+            "保留 $1 对主题页和 $2 组颜色，待核对后再绑定。"
+          )
+        );
+        return lines.concat(details.slice(0, 8)).join("\n");
+      }
+      onmessage = (e) => {
+        const data = e.data?.pluginMessage;
+        if (e.source !== parent || !data) return;
+        if (data.type === "progress") {
+          msg("完成 " + data.done + " / " + data.total + "，失败 " + data.failures);
+          return;
+        }
+        if (data.type === "preview") {
+          const p = data.preview;
+          batch = p.batch;
+          msg(
+            "当前文件　" +
+              data.file +
+              " / " +
+              data.page +
+              "\n来源　" +
+              p.name +
+              "\n" +
+              p.roots +
+              " 个画框 · " +
+              p.nodes +
+              " 个图层 · " +
+              p.assets +
+              " 项资源 · " +
+              p.wires +
+              " 条连线\n" +
+              (p.changes
+                ? "将修改原图层 " + p.changes + " 项，示例\n" + JSON.stringify(p.example, null, 2)
+                : p.placement === "selection"
+                  ? "放到当前所选容器"
+                  : "新建独立迁移页") +
+              "\n" +
+              p.warnings.join("\n")
+          );
+        } else if (data.type === "error") {
+          if (!data.canRetry) batch = "";
+          msg(data.message, true);
+        } else if (data.type === "clear") {
+          msg("已取消，未修改设计。");
+        } else {
+          if (data.type === "receipt") {
+            batch = "";
+            $("file").value = "";
+          }
+          const r = data.result || {};
+          const png = data.png ? Uint8Array.from(atob(data.png), (c) => c.charCodeAt(0)) : null;
+          output = {
+            blob: png
+              ? new Blob([png], { type: "image/png" })
+              : new Blob([JSON.stringify(r)], { type: "application/json" }),
+            name: "xd-figma-" + data.type + (png ? ".png" : ".json"),
+          };
+          $("save").hidden = false;
+          $("save").textContent =
+            "保存" +
+            ({ receipt: "导入回执", snapshot: "设计快照", png: " PNG", fonts: "字体名单" }[data.type] || "结果");
+          msg(
+            data.type === "receipt"
+              ? receiptText(r)
+              : "已生成 " + (output.blob.size / 1024).toFixed(1) + " KiB，请点击保存。"
+          );
+        }
+        lock(false);
+      };
+      $("save").onclick = () => {
+        if (!output) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(output.blob);
+        a.download = output.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      };
+    </script>
+  </body>
+</html>

@@ -1,8 +1,9 @@
+import type { JSONType } from "zod/v4";
 import { readFileSync } from "node:fs";
 import type { XDLiveCommandOperation } from "./live.js";
-export type CoreAPI = {tool:string;owner:string;member:string;kind:"method"|"constructor";defaultTarget:unknown;path:string[];context:"edit"|"panel";signature:string;summary:string;url:string;documentation:string};
+export type CoreAPI = {tool:string;owner:string;member:string;kind:"method"|"constructor";defaultTarget:JSONType;path:string[];context:"edit"|"panel";signature:string;summary:string;url:string;documentation:string};
 export const coreAPIs: CoreAPI[] = JSON.parse(readFileSync(new URL("../data/core-api-methods.json",import.meta.url),"utf8")).entries;
-type Call = {target?:unknown;args?:unknown[];setup?:Record<string,unknown>[];returns?:unknown;context?:"edit"|"panel"};
+type Call = {target?:JSONType;args?:JSONType[];setup?:Record<string,JSONType>[];returns?:JSONType;context?:"edit"|"panel"};
 export function buildCoreAPIProgram(def:CoreAPI,call:Call): Extract<XDLiveCommandOperation,{type:"official_api"}> {
   const target = def.defaultTarget ?? call.target;
   if (target === undefined || target === null) throw new Error(`${def.owner}.${def.member} requires target: use a $node GUID, $handle, or a setup $ref.`);

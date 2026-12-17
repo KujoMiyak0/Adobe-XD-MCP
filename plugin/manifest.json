@@ -1,7 +1,7 @@
 {
   "id": "XDMCP001",
   "name": "Adobe XD MCP Bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects the open XD document to the local Adobe XD MCP server.",
   "summary": "Live document bridge for Codex MCP",
   "languages": [
