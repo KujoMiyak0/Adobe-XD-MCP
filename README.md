@@ -1,50 +1,56 @@
 # Adobe XD MCP
 
-**简体中文** | [English](README.en.md)
+**简体中文** · [English](README.en.md) · [v0.1.1 发布页](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/tag/v0.1.1) · [更新日志](CHANGELOG.md)
 
-## v0.1.1 支持 XD → Figma 可编辑转换
+## XD → Figma 可编辑转换
 
-把本地 `.xd` 画板转换为 Figma Frame，保留图层结构、可编辑文字、形状、图片和支持的原型连线。你可以先转换一张画板，在 Figma 中继续编辑，再预览要回传给 XD 的修改。
+把本地 `.xd` 文件里的画板转成 Figma 画框（Frame），保留图层结构、可编辑文字、图片和支持的原型连线。MCP 读取已保存的文件，生成 JSON 迁移包。Figma 插件预览并创建图层。**转换时可以关闭 Adobe XD，源文件保持不变。**
 
-[下载完整工具包](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/Adobe-XD-MCP-v0.1.1.zip) · [下载 Figma 插件与示例](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/XD-to-Figma-Plugin-v0.1.1.zip) · [更新日志](CHANGELOG.md)
+| 你想做什么 | 下载 | 在 Figma 中导入的插件清单 |
+|---|---|---|
+| 试用示例，或导入已有的 JSON 迁移包 | [Figma 插件与示例](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/XD-to-Figma-Plugin-v0.1.1.zip) | `XD-to-Figma-Plugin/manifest.json` |
+| 转换自己的 `.xd` 文件，或使用 XD 编辑工具 | [完整工具包](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/Adobe-XD-MCP-v0.1.1.zip) | `Adobe-XD-MCP/figma-plugin/manifest.json` |
 
-**已修复 Figma 插件卡在“正在处理”的问题。** 早期 v0.1.1 用户请关闭插件，在原插件目录同时替换 `code.js` 和 `ui.html`，保留已配置的 `manifest.json`，再重新打开插件。
+完整工具包已包含 Figma 插件，无需同时下载两个包。[校验下载文件](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/SHA256SUMS.txt)
 
-1. 配置 MCP 后，用 `xd_figma_inspect` 检查画板，用 `xd_figma_package` 生成 JSON 迁移包。读取已保存的文件时可关闭 XD。
-2. 在 Figma 桌面端导入 `figma-plugin/manifest.json`，打开空白设计文件并运行插件。
-3. 在“导入与更新”中选择 JSON 包，预览后点击“确认应用”。检查字体、蒙版和原型播放，再保存导入回执。
+## 先试用三张示例画板
 
-[插件快速开始](figma-plugin/README.md) · [双向迁移指南](docs/figma-bridge.md) · [130 项功能索引](docs/figma-features.md)
+1. 解压下载包。在 Figma 桌面端的开发插件菜单中导入上表对应的 `manifest.json`。
+2. 打开空白设计文件，运行 **XD MCP · Figma Bridge**。选择 **导入与更新**，加载清单同目录的 `demo-package.json`。
+3. 预览应显示 **3 张画板、47 个源对象、14 条原型连线**。核对目标文件后点击 **确认应用**，完成后点击 **保存导入回执**。可试着编辑文字，再预览收件箱中 Open 和 Close 的弹层交互。
 
-### XD 文件分析与编辑
+**如果早期 v0.1.1 插件卡在“正在处理”**，请关闭面板，在原插件目录同时替换 `code.js` 和 `ui.html`，保留自己的 `manifest.json`，再重新运行。若已经确认写入，请先检查画布，避免重复操作。[插件安装与排查](figma-plugin/README.md)
 
-- 通过 [XD 工具](docs/xd-workflows.md)比较两个版本、检查原型路径、核对字体与颜色，或在打开的 XD 文档中编辑图层。
-- 共 **198 个 MCP 工具**，包含 145 个 XD 核心方法、10 个构造函数、22 个辅助工具及 21 个 XD 与 Figma 联动工具。
-- 可以直接查询选区、画板、图层、资源和交互。编辑、回传和通用原生调用需要在 XD 面板确认。回传到 XD 的原型连线需按清单手工补齐。
+## 转换自己的 XD 文件
 
-### 已测试环境
+[配置本地 MCP](#configure-the-mcp-server) 后，可以把下面这段话交给 AI 客户端。请将路径和画板名换成实际值，输入文件和输出目录都必须在 `XD_MCP_ALLOWED_ROOTS` 允许的范围内。请先建好输出目录，并使用新的文件名。
 
-| 项目 | 已验证版本 / 环境 |
-|---|---|
-| 操作系统 | Windows（其他操作系统尚未验证） |
-| Adobe XD | **57.0.12.14**（此前验证的桥接与原生调用） |
-| Figma 桌面端 | **126.13.5**（导入、回执、快照和原型播放） |
-| Node.js | **24.20.0**（v0.1.1 构建与自动化测试） |
+> 对 `C:/Designs/App.xd` 调用 `xd_figma_inspect`，把 `section` 依次设为 `boards` 和 `risks`，检查画板和风险。确认存在 Inbox 和 Message 后，用 `xd_figma_package` 将这两张画板和它们之间的原型连线导出到 `C:/Designs/Inbox.json`。保留可编辑图层，不修改源文件。
 
-**125 项自动化测试全部通过。** 在 Windows 版 Figma 中实测了两组合成样本，并用 MCP 核对导出的快照和回执。
+<details>
+<summary>查看对应的 xd_figma_package 参数</summary>
 
-| 样本 | 画板 | 匹配的源对象 | 写入的原型连线 |
-|---|---:|---:|---:|
-| 本地 `.xd` 经 MCP 转换 | 2 | 18/18 | 2/2 |
-| 随包示例 `demo-package.json` | 3 | 47/47 | 14/14 |
+```json
+{
+  "path": "C:/Designs/App.xd",
+  "scope": { "boards": ["Inbox", "Message"] },
+  "settings": { "strategy": "editable", "interactions": true },
+  "output": "C:/Designs/Inbox.json"
+}
+```
 
-实测了页面跳转、返回、拖拽和弹层开关。示例文件仅允许一种变量模式，插件保留了原色。两处弹层使用默认居中位置，拖拽跳转使用 300 毫秒智能动画。请按回执复核效果。本轮未在 XD 编辑器中实测回写。此前已对 145 个 XD 核心方法做过可调用性检查。
+</details>
 
-XD 插件声明最低加载版本为 21.0。其他 XD 版本和操作系统的兼容性尚未验证。
+在 Figma 中按示例步骤导入 `Inbox.json`。跨画板跳转需要同时选中目标画板。检查字体、蒙版、布局和原型播放效果。若回执显示 `review`，调用 `xd_figma_receipt`，将 `section` 设为 `warnings` 查看提示。导入前请确认目标文件的共享范围，Figma 可能将设计同步到云端。
 
-### 中文快速开始
+<a name="configure-the-mcp-server"></a>
 
-准备 Node.js 24 或更新版本及本地 MCP 客户端。使用完整发布包时，解压后进入 `Adobe-XD-MCP`，运行 `npm ci`。如需从源码构建，请使用 Git 执行以下命令。
+## 配置本地 MCP
+
+准备 Node.js 24 或更新版本，以及支持本地标准输入输出（stdio）的 MCP 客户端。解压完整工具包，进入 `Adobe-XD-MCP` 目录运行 `npm ci`。发布包已编译好。
+
+<details>
+<summary>从 GitHub 源码构建</summary>
 
 ```powershell
 git clone https://github.com/KujoMiyak0/Adobe-XD-MCP.git
@@ -53,48 +59,9 @@ npm ci
 npm run build
 ```
 
-1. 配置 MCP 客户端，让 `node` 启动本项目的 `dist/index.js`。将 `XD_MCP_ALLOWED_ROOTS` 设为允许读写的设计目录。
-2. 如果只需将已保存的 XD 文件转入 Figma，继续按[插件快速开始](figma-plugin/README.md)操作即可。
-3. 如需实时编辑或回传到 XD，在 XD 的“插件 → 开发 → 显示开发文件夹”中创建 `Adobe XD MCP Bridge` 目录，复制完整的 `plugin/` 内容，包括 `live-read.js` 和 `figma-return.js`。
-4. 升级时先停止旧的本地桥接进程，再重连 MCP、重新加载开发插件并打开 XD MCP Bridge 面板。打开文档后，`xd_live_status` 应返回 `connected: true` 和 `supportsLiveQueries: true`。
+</details>
 
-客户端配置示例见下方 [Configure the MCP server](#configure-the-mcp-server)。请将示例中的项目路径和设计目录改为本机实际路径。若客户端无法找到 `node`，将 `command` 改为 Node.js 可执行文件的完整路径；配置后重载 MCP 连接。
-
-打开 XD 文档并保持桥接面板打开，让 AI 先调用 `xd_live_status` 检查连接，再读取文档、提交修改。收到任务后在面板点击“应用这组修改”，通过 `xd_live_edit_status` 检查执行结果，最后在 XD 中保存。
-
-发布 ZIP 包含源码、编译文件和插件；不包含 `node_modules`，首次使用仍需 `npm ci`。Windows 截图依赖系统 .NET Framework 编译器；其他系统不提供该截图功能。
-
-第三方文档索引来自 AdobeDocs/uxp-xd，相关许可证保留于 `data/AdobeDocs-LICENSE`。本项目与 Adobe 官方没有隶属关系。
-
-
-A local MCP server that reads saved `.xd` files and connects to the currently open Adobe XD document through a development plugin panel.
-
-## Requirements
-
-- Node.js 24 or newer
-- Tested Adobe XD version: **57.0.12.14** on Windows. The plugin manifest declares XD 21.0 as its minimum host version; compatibility with other versions has not been verified.
-- Codex or another local stdio MCP host
-
-## Build
-
-```powershell
-npm ci
-npm run build
-```
-
-## Install the XD panel
-
-The panel files are in `plugin/`. In Adobe XD, choose **Plugins > Development > Show Develop Folder**, then copy the `plugin` folder contents into a folder named `Adobe XD MCP Bridge` there. Reload development plugins, then choose **Plugins > XD MCP Bridge**. Keep the panel open while using live tools.
-
-Use **Show Develop Folder** in XD to find the development plugin directory on your own machine.
-
-The plugin connects only to `127.0.0.1:18743`; its manifest declares loopback network access. A shared background bridge binds to loopback and requires a bearer token. Multiple MCP instances use that same bridge, so they do not compete for the port. The background process continues after MCP clients exit; after changing bridge code or its token, stop the `dist/live-host.js` process so the next client starts the new version. The default token is local to this development build; set `XD_MCP_BRIDGE_TOKEN` for both the MCP process and `plugin/main.js` if you need a different value.
-
-## Configure the MCP server
-
-Use a local stdio MCP entry pointed at `dist/index.js`. The server starts the loopback bridge on port `18743` by default; override it with `XD_MCP_BRIDGE_PORT` if needed. Keep the bridge port consistent with `plugin/main.js`.
-
-Example Codex configuration:
+以 Codex 为例，在配置中填写实际的 `dist/index.js` 路径和允许访问的设计目录。Windows 上多个目录用分号分隔。若客户端找不到 `node`，请填写其完整路径。保存后重新加载 MCP 连接。
 
 ```toml
 [mcp_servers.adobe_xd]
@@ -103,116 +70,41 @@ args = ["C:/Tools/Adobe-XD-MCP/dist/index.js"]
 startup_timeout_sec = 20
 
 [mcp_servers.adobe_xd.env]
-XD_MCP_ALLOWED_ROOTS = "C:\\Designs"
+XD_MCP_ALLOWED_ROOTS = "C:/Designs"
 XD_MCP_BRIDGE_PORT = "18743"
 ```
 
-Restart or reload the MCP connection after building a new version.
+调用 `xd_figma_features`，返回功能索引即表示已连接。读取本地文件无需连接 XD 面板。[其他客户端的 JSON 配置](README.en.md#configure-the-mcp-server)
 
-## MCP tools
+## 在 XD 中编辑或接收 Figma 修改
 
-Use [the XD ↔ Figma guide](docs/figma-bridge.md) for the 21 additional workflows, local plugin bundle, approval steps and known limitations. Search the feature index with `xd_figma_features`.
+1. 在 XD 中打开“插件 → 开发 → 显示开发文件夹”。新建 `Adobe XD MCP Bridge` 目录，把项目 `plugin/` 下的全部文件复制进去，包括 `live-read.js` 和 `figma-return.js`。
+2. 重新加载开发插件，打开 XD 文档和 **XD MCP Bridge** 面板。调用 `xd_live_status`，检查 `connected` 和 `supportsLiveQueries` 是否均为 `true`。
+3. 查看选区、画板或图层后提交编辑。回传时，在 Figma 中选择 **导出给 XD** 保存快照，用 `xd_figma_return` 预览更改，再生成回传文件。在 XD 面板确认后应用并自行保存文档。原型连线需按清单手动补齐。
 
-Saved-file tools:
+升级桥接服务后，停止旧的 `dist/live-host.js` 进程并重连 MCP。若修改端口或令牌，请保持 MCP 与 `plugin/main.js` 的设置一致。
 
-- `xd_inspect_document`: document name, artboards, dimensions, element counts, and colors.
-- `xd_list_artboards`: artboard names, positions, dimensions, and element counts.
-- `xd_extract_colors`: unique fill and stroke colors.
-- `xd_list_layers`: names, types, positions, sizes, text, and basic colors.
-- `xd_extract_text`: search and page through text layers, including those in groups. Returns available font details.
-- `xd_audit_prototype`: trace paths from one or more start boards and flag links or screens for review.
-- `xd_compare_documents`: compare artboards, layers, explicit text and prototype links between two saved files.
-- `xd_audit_styles`: inventory font families, sizes and solid paints. Check them against optional style allowlists.
-- `xd_list_components`: component definitions, state IDs, artboard placements and usage counts.
-- `xd_list_interactions`: saved prototype links, transition counts and unresolved source or destination IDs.
+## 验证结果与限制
 
-Windows screen capture:
+**125 项自动化测试全部通过。** 在 Windows 上使用 Node.js 24.20.0 构建，并在 Figma 桌面端 126.13.5 中实测导入和原型播放。
 
-- `xd_capture_window`: capture visible pixels within the foreground XD window as a PNG. XD must be in the foreground and entirely on the desktop. Always-on-top windows can appear in the capture. This does not change or save the XD document. The helper builds with the Windows .NET Framework C# compiler during `npm run build`.
-Live-document tools:
+| 实机导入的合成样本 | 画板 | 匹配的源对象 | 写入的原型连线 |
+|---|---:|---:|---:|
+| 本地 `.xd` 经 MCP 转换 | 2 | 18/18 | 2/2 |
+| 随包 `demo-package.json` | 3 | 47/47 | 14/14 |
 
-- `xd_live_status`: whether the XD panel is connected and which document it has open.
-- `xd_live_get_document`: paged layers with an optional subtree, text/name filter and depth limit.
-- `xd_live_get_selection`: current selection, focused artboard, insertion parent and edit context.
-- `xd_live_list_artboards`: live artboard bounds and viewport heights.
-- `xd_live_list_assets`: color and gradient assets and character styles.
-- `xd_live_list_interactions`: native prototype links and starting artboards for flows.
-- `xd_live_queue_edit`: queue one operation for the open XD document.
-- `xd_live_queue_batch`: queue 1 to 100 operations for preview and application as one XD edit batch.
-- `xd_live_edit_status`: retrieve queued, delivered, completed, failed or dismissed status. Check `result.created` for GUIDs from creation operations.
+实测了页面跳转、返回、拖拽和弹层开关。示例文件只允许一种变量模式，因此保留了原色。两处弹层默认居中，拖拽跳转采用 300 毫秒智能动画。连线按回执和快照核对，播放测试覆盖了其中的典型交互。
 
-The live read tools use a fixed set of read-only requests. Editing and general native API calls require an Apply click. For document-sensitive operations, pass `expectedDocumentGuid` from `xd_live_status.document.guid`. See [examples and compatibility notes](docs/xd-workflows.md).
+此前在 Windows 版 XD 57.0.12.14 上验证了面板连接和部分原生调用。本轮未在 XD 编辑器中实测回写。XD 面板清单声明最低版本为 21.0，其他版本及操作系统尚未验证。窗口截图仅支持 Windows。
 
-Supported live operations include:
+<a name="mcp-tools"></a>
 
-- `create_artboard`, `set_viewport_height`, `create_line`, `set_position`, `set_selection` and `set_layer_properties`.
+## 工具与文档
 
-- Change fill, text, and stroke color/width/enabled state.
-- `set_text_style`: set font family, style, size, or line spacing on a text layer.
-- `set_corner_radius`: set all rectangle corners; `set_fill_enabled` toggles an existing fill without deleting it.
-- `rename_node`, `group_nodes` (selects its targets), and `duplicate_artboard` (selects the duplicate).
-- Rectangle creation accepts `radius` and `fillEnabled`; text creation accepts `fontFamily`, `fontStyle`, and `lineSpacing`. New shapes without a fill are transparent.
-- Move or resize a layer; resize an artboard.
-- Create rectangles, ellipses, and text; delete a layer or an artboard (the final artboard is protected).
-- Align and distribute multiple selected layers; bring layers forward/front or send them backward/back.
+共 **198 个 MCP 工具**，包括 145 个 XD 核心方法、10 个构造函数、22 个辅助工具和 21 个 XD 与 Figma 联动工具。联动工具覆盖 [130 项功能索引](docs/figma-features.md)，可用 `xd_figma_features` 按中文关键词检索。
 
-Example batch request:
+- [XD 与 Figma 迁移指南](docs/figma-bridge.md)涵盖分批转换、原型检查、回传和局部更新。
+- [XD 工具使用指南](docs/xd-workflows.md)涵盖版本比较、字体和颜色检查、选区读取与批量编辑。
+- [英文工具与 API 参考](README.en.md#mcp-tools) · [核心 API 核对表](docs/core-api-audit.csv)
 
-```json
-{
-  "operations": [
-    { "type": "move_node", "targetGuid": "layer-guid-1", "dx": 12, "dy": 0 },
-    { "type": "set_stroke", "targetGuid": "layer-guid-2", "color": "#3366FF", "width": 2 },
-    { "type": "arrange", "targetGuids": ["layer-guid-1", "layer-guid-2"], "action": "alignLeft" }
-  ]
-}
-```
-
-The XD Bridge panel previews a queued batch. The user must click **Apply this batch** before it changes the document; changes in a batch run in one XD edit transaction. XD's arrange commands operate on the selected nodes and may update selection. Group resizing can invoke XD responsive resizing, so the resulting child positions or sizes may differ from a simple geometric scale.
-
-## File access and format limits
-
-Set `XD_MCP_ALLOWED_ROOTS` to one or more allowed folders, separated by `;` on Windows or `:` on macOS/Linux. Saved-file parsing supports the legacy `manifest` + `artwork.agc` layout and XD 57's per-artboard `graphicContent.agc` layout. Adobe does not provide a compatibility guarantee for the internal `.xd` container format, so unsupported layouts return an error instead of being modified.
-
-## References
-
-- [Adobe XD panel quick start](https://developer.adobe.com/xd/uxp/develop/tutorials/quick-start-panel/)
-- [Adobe XD `application.editDocument()` API](https://developer.adobe.com/xd/uxp/develop/reference/application)
-- [Adobe XD scenegraph API](https://developer.adobe.com/xd/uxp/develop/reference/scenegraph/)
-- [Adobe XD SceneNode API](https://developer.adobe.com/xd/uxp/develop/reference/scene-node)
-- [Adobe XD commands API](https://developer.adobe.com/xd/uxp/develop/reference/commands)
-- [Adobe XD GraphicNode API](https://developer.adobe.com/xd/uxp/develop/reference/graphic-node)
-- [Adobe XD Artboard API](https://developer.adobe.com/xd/uxp/develop/reference/artboard)
-
-
-## Native official API access
-
-`xd_official_api_reference` searches 432 bundled Adobe XD/UXP reference pages and returns official links and source revision. Index coverage is not a runtime support guarantee.
-
-`xd_live_queue_api_program` queues structured native calls without eval or Function. A program contains `steps` and optional `returns`. Steps support `get`, `set`, `call`, `construct`, `inspect`, and `callback`; `saveAs` saves native objects for later steps. Paths are arrays, so native method receivers are preserved.
-
-Values may reference `{$module:"scenegraph"}`, `{$node:"guid"}`, `{$ref:"savedName"}`, or `{$global:"selection"}` (also root/document/window). Add `path:[...]` to address nested properties. Each step has `action`, `target`, `path`, `args`, or `value` as applicable. Callback steps have `steps` and optional `returns`; callback arguments are available as `{$ref:"arguments",path:[0]}`. Top-level calls await promises. Callback steps run synchronously and may return a final promise, but cannot await intermediate promises. Introspection lists property descriptors without invoking getters.
-
-Use `context:"edit"` for `application.editDocument` and `context:"panel"` outside an edit batch. Both require the XD Apply button. Panel context is not read-only. No native permissions, version checks, edit contexts, or startup/manifest requirements are bypassed. Files, exports, networking and dialogs keep native behavior and are not necessarily covered by Undo. Return JSON properties/GUIDs rather than native objects; results are limited to 262144 characters. Up to 200 top-level steps are supported.
-
-Example program (panel context):
-
-```json
-{"steps":[{"action":"get","target":{"$module":"application"},"path":["version"],"saveAs":"version"},{"action":"inspect","target":{"$module":"scenegraph"},"saveAs":"members"}],"returns":{"version":{"$ref":"version"},"members":{"$ref":"members"}}}
-```
-
-This is a general native SDK entry point, not a separately typed wrapper and exhaustive live test for every official member. Plugin lifecycle registration still belongs in startup/manifest code. Arbitrary JavaScript strings are deliberately not an execution format: XD 57 rejected code generation during the real runtime test. Reload development plugins after installation and refresh the Codex MCP connection to discover the new tools.
-
-## Individual XD core tools
-
-All 145 method entries counted from the bundled core reference now have separate `xd_api_<owner>_<member>` tools. Ten documented constructors have `xd_api_<class>_new` tools. The 22 supporting tools and 21 XD ↔ Figma tools bring the total to 198. The 145 count deduplicates documented overload headings, and does not include UXP platform methods or properties.
-
-These tools preserve native signatures through positional `args`. Module methods target their official module automatically; instance methods require `target` as `$node`, `$handle`, or a `$ref` created in `setup`. `setup` can create native values or callbacks before the method runs. The full source signatures, parameter tables and official URLs are retained in `data/core-api-methods.json`. Regenerate with `python scripts/generate-core-api.py --docs <AdobeDocs/uxp-xd checkout>` at the revision used by the reference index.
-
-Native object results return a `$handle` descriptor; scalars return their native JSON value. Use that descriptor as a later target or argument. References belong to the active document GUID and plugin session. They cannot be reused for a different document. Refresh references after reopening a document or reloading the plugin. The registry keeps 512 objects and expires the oldest when full. Return specific JSON with `returns` referencing `$ref:result` when a handle is not needed.
-
-For example, queue `xd_api_color_new` with `args:["#123456"]`. After applying, `xd_live_edit_status` returns `value:{$handle:...}`. Pass it to `xd_api_color_to_hex` with `args:[true]`. For `xd_api_rectangle_set_all_corner_radii`, use `target:{$node:"<GUID>"}` and `args:[8]`.
-
-`application.editDocument` always defaults to panel context so it is not nested in another edit transaction. Synchronous setup retains the original UI event call stack; top-level asynchronous calls still await promises. Wrappers do not bypass native edit context, version, file access or selection rules. Existence checks and routing tests do not constitute an end-to-end test of every native method, especially export/import, clipboard and deletion APIs.
-
-Runtime correction: AdobeDocs labels `Matrix3D.newFrom` as an instance method; XD 57.0.12.14 exposes it as `scenegraph.Matrix3D.newFrom`. The generated wrapper uses that verified static location. Its real invocation preserved the source Matrix translation values (7, 9).
+文档索引来自 [AdobeDocs/uxp-xd](https://github.com/AdobeDocs/uxp-xd)，遵循[原许可证](data/AdobeDocs-LICENSE)。本项目与 Adobe 官方没有隶属关系。
