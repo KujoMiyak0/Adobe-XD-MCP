@@ -3,6 +3,7 @@ import { inspectPackage, runImport } from "./importer.js";
 import { capture } from "./snapshot.js";
 
 type Request = {
+  requestId?: number;
   type: "preview" | "apply" | "capture" | "fonts" | "render" | "cancel";
   json?: string;
   key?: string;
@@ -11,12 +12,17 @@ type Request = {
   images?: boolean;
   fonts?: boolean;
 };
-const post = (data: unknown) => figma.ui.postMessage(data);
 figma.showUI(__html__, { width: 416, height: 590, themeColors: true, title: "XD MCP ↔ Figma" });
 let pending: Package | undefined,
   busy = false;
 figma.ui.onmessage = async (request: Request) => {
-  if (busy) return;
+  const requestId = request?.requestId;
+  const post = (data: unknown) =>
+    figma.ui.postMessage(requestId === undefined ? data : Object.assign({ requestId }, data));
+  if (busy) {
+    post({ type: "error", message: "上一次操作仍在进行，请稍后再试。", canRetry: false });
+    return;
+  }
   busy = true;
   try {
     if (request.type === "cancel") {

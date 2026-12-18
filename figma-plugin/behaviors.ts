@@ -92,7 +92,9 @@ function action(w: Wire, nodes: Lookup): Action {
     navigation: w.action as Navigation,
     destinationId: target.id,
     transition: transition(w),
-    ...(w.action === "OVERLAY" && w.position ? { overlayRelativePosition: w.position } : {}),
+    ...(w.action === "OVERLAY" && w.position && target.type === "FRAME" && target.overlayPositionType === "MANUAL"
+      ? { overlayRelativePosition: w.position }
+      : {}),
     resetScrollPosition: !w.preserve,
   };
 }
@@ -116,8 +118,12 @@ export async function wireUp(pkg: Package, nodes: Lookup, warnings: string[]) {
       if (w.action === "CHANGE_TO" && pkg.settings.stateLinks === false) throw Error("State reactions disabled");
       const act = action(w, nodes);
       add(w.source, { trigger: trigger(w), actions: [act] });
-      if (w.action === "OVERLAY" && w.position)
-        warnings.push(w.id + " · Verify overlay backdrop and manual placement in preview.");
+      if (w.action === "OVERLAY" && w.position) {
+        const note = act.type === "NODE" && act.overlayRelativePosition
+          ? "Verify overlay backdrop and manual placement in preview."
+          : `Check overlay placement. Figma uses its default position. Source offset (${w.position.x}, ${w.position.y}).`;
+        warnings.push(w.id + " · " + note);
+      }
     } catch (e) {
       skipped.push(w.id);
       warnings.push(w.id + " · " + coded(e));
@@ -136,8 +142,21 @@ export async function wireUp(pkg: Package, nodes: Lookup, warnings: string[]) {
       for (const r of reactions)
         try {
           if (!node || !("setReactionsAsync" in node)) throw e;
-          await node.setReactionsAsync([...valid, r]);
-          valid.push(r);
+          try {
+            await node.setReactionsAsync([...valid, r]);
+            valid.push(r);
+          } catch (why) {
+            const a = r.actions?.[0];
+            if (r.trigger?.type !== "ON_DRAG" || a?.type !== "NODE" || a.navigation !== "NAVIGATE" || a.transition)
+              throw why;
+            const animated: Reaction = {
+              trigger: r.trigger,
+              actions: [{ ...a, transition: { type: "SMART_ANIMATE", duration: 0.3, easing: { type: "EASE_OUT" } } }],
+            };
+            await node.setReactionsAsync([...valid, animated]);
+            valid.push(animated);
+            warnings.push(id + " · ON_DRAG required SMART_ANIMATE (300 ms). Verify in presentation mode.");
+          }
           applied++;
         } catch (why) {
           failed++;
@@ -269,7 +288,14 @@ export async function styleSystem(pkg: Package, nodes: Lookup, warnings: string[
       const coll = figma.variables.createVariableCollection("XD · Themes " + pkg.batch.slice(0, 8)),
         light = coll.defaultModeId;
       coll.renameMode(light, "Light");
-      const dark = coll.addMode("Dark");
+      let dark: string;
+      try {
+        dark = coll.addMode("Dark");
+      } catch (e) {
+        // The new collection is still empty. Keep the original fills on single-mode plans.
+        coll.remove();
+        throw e;
+      }
       function primitive(hex: string) {
         let v = vars.get(hex);
         if (v) return v;

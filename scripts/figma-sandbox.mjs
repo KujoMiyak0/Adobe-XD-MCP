@@ -69,6 +69,7 @@ export function sandbox(opts = {}) {
       )
         this.children = [];
       if (["FRAME", "COMPONENT", "INSTANCE", "COMPONENT_SET"].includes(type)) {
+        this.overlayPositionType = opts.overlayPositionType ?? "CENTER";
         this.layoutMode = "NONE";
         this.layoutWrap = "NO_WRAP";
         this.clipsContent = false;
@@ -94,7 +95,7 @@ export function sandbox(opts = {}) {
       }
       if (type === "COMPONENT") {
         this.key = "key" + this.id;
-        this.componentPropertyDefinitions = {};
+        this.definitions = {};
       }
       if (type === "INSTANCE") this.componentProperties = {};
       if (type === "TEXT") {
@@ -124,6 +125,17 @@ export function sandbox(opts = {}) {
     }
     set cornerRadius(v) {
       this.topLeftRadius = this.topRightRadius = this.bottomLeftRadius = this.bottomRightRadius = v;
+    }
+    set primaryAxisAlignItems(value) {
+      this.alignment = value;
+      if (opts.shrinkOnDistribute && value === "SPACE_BETWEEN" && this.layoutMode === "HORIZONTAL") {
+        const width = this.children.reduce((sum, n) => sum + n.width, 0);
+        this.x += (this.width - width) / 2;
+        this.width = width;
+      }
+    }
+    get primaryAxisAlignItems() {
+      return this.alignment;
     }
     get relativeTransform() {
       return [
@@ -166,9 +178,11 @@ export function sandbox(opts = {}) {
       return this.shared[ns + "." + k] ?? "";
     }
     setPluginData(k, v) {
+      if (!figma.pluginId) throw Error("Cannot set private plugin data in a plugin without an ID.");
       this.data[k] = v;
     }
     getPluginData(k) {
+      if (!figma.pluginId) throw Error("Cannot get private plugin data in a plugin without an ID.");
       return this.data[k] ?? "";
     }
     findAll(fn = () => true) {
@@ -202,18 +216,28 @@ export function sandbox(opts = {}) {
       if (this.type !== "COMPONENT") throw Error("Not a component");
       const instance = this.copy("INSTANCE");
       instance.master = this;
+      for (const [key, prop] of Object.entries(this.definitions))
+        instance.componentProperties[key] = { type: prop.type, value: prop.defaultValue };
       page.appendChild(instance);
       return instance;
     }
     async getMainComponentAsync() {
       return this.master ?? null;
     }
+    get componentPropertyDefinitions() {
+      if (this.parent?.type === "COMPONENT_SET") throw Error("Read property definitions on the component set");
+      return this.definitions;
+    }
     setProperties(o) {
-      this.componentProperties = Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { value: v }]));
+      for (const [name, value] of Object.entries(o)) {
+        if (!Object.hasOwn(this.componentProperties, name)) throw Error("No such property: " + name);
+        this.componentProperties[name].value = value;
+      }
     }
     addComponentProperty(n, type, d) {
-      this.componentPropertyDefinitions[n] = { type, defaultValue: d };
-      return n + "#" + this.id;
+      const key = n + "#" + this.id;
+      this.componentPropertyDefinitions[key] = { type, defaultValue: d };
+      return key;
     }
     setBoundVariable(f, v) {
       this.boundVariables[f] = { type: "VARIABLE_ALIAS", id: v.id };
@@ -235,6 +259,10 @@ export function sandbox(opts = {}) {
       for (const r of reactions)
         for (const a of r.actions ?? []) {
           if (a.type === "NODE" && !byId.get(a.destinationId)) throw Error("missing destination");
+          if (a.overlayRelativePosition && byId.get(a.destinationId)?.overlayPositionType !== "MANUAL")
+            throw Error("Overlay coordinates require MANUAL mode");
+          if (opts.dragNeedsTransition && r.trigger.type === "ON_DRAG" && !a.transition)
+            throw Error("Reaction at index 0 was invalid");
           if (a.type === "NODE" && a.navigation === "CHANGE_TO" && byId.get(a.destinationId).type !== "COMPONENT")
             throw Error("not a variant");
         }
@@ -326,13 +354,15 @@ export function sandbox(opts = {}) {
     g.width = Math.max(...xs) - x;
     g.height = Math.max(...ys) - y;
     for (const c of children.slice()) {
-      c.x -= x;
-      c.y -= y;
+      // Groups and booleans share their containing frame's coordinates.
+      c.x += type === "COMPONENT_SET" ? -x : dx;
+      c.y += type === "COMPONENT_SET" ? -y : dy;
       g.appendChild(c);
     }
     return g;
   }
   const figma = {
+    pluginId: opts.noId ? undefined : "test-plugin",
     mixed,
     root,
     ui: {
@@ -384,7 +414,9 @@ export function sandbox(opts = {}) {
     },
     combineAsVariants(children, parent) {
       if (children.some((n) => n.type !== "COMPONENT")) throw Error("invalid variant");
-      return group(children, parent, "COMPONENT_SET");
+      const set = group(children, parent, "COMPONENT_SET");
+      set.definitions = Object.assign({}, ...children.map((n) => n.definitions));
+      return set;
     },
     createTextStyle() {
       const v = { id: id() };
@@ -423,6 +455,9 @@ export function sandbox(opts = {}) {
           id: id(),
           name,
           modes: [],
+          remove() {
+            collections.splice(collections.indexOf(this), 1);
+          },
           renameMode(k, n) {
             this.modes.find((m) => m.modeId === k).name = n;
           },

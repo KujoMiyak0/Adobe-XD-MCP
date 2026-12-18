@@ -52,6 +52,7 @@ export function applyLayout(node: SceneNode, item: Item, spec: Settings, lookup:
     const child = lookup.get(id);
     return child && child.parent?.id === node.id ? [{ child, x: child.x, y: child.y }] : [];
   });
+  const { x, y, width, height } = node;
   node.layoutMode = plan.axis;
   [node.paddingTop, node.paddingRight, node.paddingBottom, node.paddingLeft] = plan.pad;
   node.itemSpacing = plan.gap;
@@ -59,6 +60,12 @@ export function applyLayout(node: SceneNode, item: Item, spec: Settings, lookup:
   if (plan.wrap && plan.axis === "HORIZONTAL") node.layoutWrap = "WRAP";
   node.primaryAxisSizingMode = plan.hug ? "AUTO" : "FIXED";
   node.counterAxisSizingMode = plan.hug ? "AUTO" : "FIXED";
+  // Enabling SPACE_BETWEEN can shrink a fixed frame to the sum of its children.
+  if (!plan.hug) {
+    if (node.width !== width || node.height !== height) node.resizeWithoutConstraints(width, height);
+    if (node.x !== x) node.x = x;
+    if (node.y !== y) node.y = y;
+  }
   for (const { child, x, y } of fixed) {
     if ("layoutPositioning" in child) {
       child.layoutPositioning = "ABSOLUTE";

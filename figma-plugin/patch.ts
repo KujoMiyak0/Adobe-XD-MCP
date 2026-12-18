@@ -1,4 +1,5 @@
 import { coded, equalValue, hexPattern, type Change, type Item, type Package } from "../src/figma/model.js";
+import { setLocalPosition } from "./coordinates.js";
 import { common, localKey } from "./snapshot.js";
 import { loadExistingFonts, minSide, session, setRadii, solid } from "./drawing.js";
 
@@ -98,7 +99,8 @@ export async function applyPatch(pkg: Package, fileKey?: string) {
       key = c.source + "." + c.field;
     try {
       if (c.field === "name") n.name = String(v);
-      else if (c.field === "x" || c.field === "y") n[c.field] = Number(v);
+      else if (c.field === "x") setLocalPosition(n, Number(v));
+      else if (c.field === "y") setLocalPosition(n, undefined, Number(v));
       else if (c.field === "visible" || c.field === "locked") n[c.field] = Boolean(v);
       else if (c.field === "opacity" && "opacity" in n) n.opacity = Number(v);
       else if ((c.field === "width" || c.field === "height") && "resize" in n)

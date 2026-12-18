@@ -1,4 +1,5 @@
 import { coded, indexDoc, type Package } from "../src/figma/model.js";
+import { localBounds, setLocalPosition } from "./coordinates.js";
 import { loadExistingFonts, minSide, type session } from "./drawing.js";
 export async function makeSamples(
   pkg: Package,
@@ -35,17 +36,19 @@ export async function makeSamples(
     for (const n of items) {
       const p = n.parent;
       if (!p || !("width" in p) || !("height" in p)) continue;
-      if (n.x < -0.5 || n.y < -0.5 || n.x + n.width > p.width + 0.5 || n.y + n.height > p.height + 0.5)
+      const box = localBounds(n);
+      if (box.left < -0.5 || box.top < -0.5 || box.right > p.width + 0.5 || box.bottom > p.height + 0.5)
         issues.push({ frame: root.id, layer: n.id, kind: "bounds" });
       if (n.type === "TEXT" && n.hasMissingFont) issues.push({ frame: root.id, layer: n.id, kind: "missing-font" });
       if ("children" in p && n.type === "TEXT") {
         const prior = p.children[p.children.indexOf(n) - 1];
+        if (prior?.type !== "TEXT") continue;
+        const other = localBounds(prior);
         if (
-          prior?.type === "TEXT" &&
-          prior.x + prior.width > n.x + 1 &&
-          prior.y + prior.height > n.y + 1 &&
-          n.x + n.width > prior.x + 1 &&
-          n.y + n.height > prior.y + 1
+          other.right > box.left + 1 &&
+          other.bottom > box.top + 1 &&
+          box.right > other.left + 1 &&
+          box.bottom > other.top + 1
         )
           issues.push({ frame: root.id, layer: n.id, kind: "text-overlap" });
       }
@@ -68,12 +71,13 @@ export async function makeSamples(
       if (node?.type !== "COMPONENT") continue;
       try {
         const sample = make(node, 0, y + 34, def.name);
+        const owner = node.parent?.type === "COMPONENT_SET" ? node.parent : node;
         caption(
           def.name +
             " / " +
             (def.stateName ?? "Default") +
             " · " +
-            Object.keys(node.componentPropertyDefinitions ?? {}).join(" / "),
+            Object.keys(owner.componentPropertyDefinitions ?? {}).join(" / "),
           0,
           y
         );
@@ -109,8 +113,7 @@ export async function makeSamples(
               if ("layoutMode" in n && n.type !== "INSTANCE") n.layoutMode = "NONE";
               const src = ix.by.get(n.getSharedPluginData("xd_mcp", "source"));
               if (src && n !== flat && n.parent?.type !== "INSTANCE") {
-                n.x = src.x;
-                n.y = src.y;
+                setLocalPosition(n, src.x, src.y);
                 if ("resize" in n && n.type !== "GROUP")
                   n.resize(minSide(src.width), n.type === "LINE" ? 0 : minSide(src.height));
               }

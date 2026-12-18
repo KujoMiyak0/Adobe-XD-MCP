@@ -153,7 +153,9 @@
       const $ = (id) => document.getElementById(id);
       let batch = "",
         output = null,
-        working = false;
+        working = false,
+        requestId = 0,
+        timer;
       function msg(text, error = false) {
         $("message").textContent = text;
         $("message").setAttribute("role", error ? "alert" : "status");
@@ -168,33 +170,58 @@
       $("outTab").onclick = () => tab(false);
       function lock(value) {
         working = value;
+        if (!value) clearTimeout(timer);
         for (const k of ["cancel", "capture", "render", "fontList", "file", "inTab", "outTab"])
           $(k).disabled = value;
         $("apply").disabled = value || !batch;
       }
-      function send(type, extra = {}) {
+      function resetPreview() {
+        batch = "";
+        $("file").value = "";
+        lock(false);
+      }
+      async function send(type, extra = {}) {
         if (working) return;
         output = null;
         $("save").hidden = true;
         lock(true);
-        msg("正在处理…");
-        parent.postMessage({ pluginMessage: { type, key: $("key").value.trim(), ...extra } }, "*");
-      }
-      $("file").onchange = async (e) => {
-        const f = e.target.files[0];
-        batch = "";
-        $("apply").disabled = true;
-        if (!f) return;
+        const preview = type === "preview";
+        if (preview) $("cancel").disabled = false;
+        msg(preview ? "正在读取迁移包…" : type === "apply" ? "正在写入，请勿重复应用…" : "正在处理…");
+        const id = ++requestId;
+        timer = setTimeout(() => {
+          if (!working || requestId !== id) return;
+          if (type === "apply") {
+            msg("正在等待写入回执。请先检查画布，不要重复应用。长时间未响应时请重新打开插件核对结果。");
+            return;
+          }
+          resetPreview();
+          msg("等待插件响应超时。请重试，或关闭插件并重新打开。", true);
+        }, 60000);
         try {
-          if (f.size > 209715200) throw Error("文件超过 200 MiB，请分批。");
-          send("preview", { json: await f.text() });
+          if (preview) {
+            if (extra.size > 209715200) throw Error("文件超过 200 MiB，请分批。");
+            const json = await extra.text();
+            if (!working || requestId !== id) return;
+            extra = { json };
+            msg("正在生成预览…");
+          }
+          parent.postMessage({ pluginMessage: { type, requestId: id, key: $("key").value.trim(), ...extra } }, "*");
         } catch (err) {
+          if (!working || requestId !== id) return;
+          resetPreview();
           msg(err.message, true);
         }
+      }
+      $("file").onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f || working) return;
+        batch = "";
+        return send("preview", f);
       };
       $("cancel").onclick = () => {
-        batch = "";
-        $("file").value = "";
+        if ($("cancel").disabled) return;
+        resetPreview();
         send("cancel");
       };
       $("apply").onclick = () => {
@@ -213,6 +240,7 @@
             partial: "有部分导入失败",
             "already-imported": "同一批次已导入，未重复创建",
           }[r.status] || r.status;
+        if (r.status === "already-imported") return status;
         const failed = r.failures || r.failed || [];
         const summary = r.mapping
           ? "画板 " +
@@ -234,19 +262,47 @@
           ...(r.warnings || []).filter((w) => !overlay.includes(w)),
         ].map((w) =>
           w.replace(
-            /^(\d+) theme pairs and (\d+) conflicting colors deferred\.$/,
-            "保留 $1 对主题页和 $2 组颜色，待核对后再绑定。"
-          )
+              /^(\d+) theme pairs and (\d+) conflicting colors deferred\.$/,
+              "保留 $1 对主题页和 $2 组颜色，待核对后再绑定。"
+            )
+            .replace(
+              "Check overlay placement. Figma uses its default position. Source offset",
+              "弹层采用 Figma 默认位置，请在演示模式核对原偏移"
+            )
+            .replace(
+              "ON_DRAG required SMART_ANIMATE (300 ms). Verify in presentation mode.",
+              "拖拽已改用 300 毫秒智能动画，请在演示模式复核。"
+            )
+            .replace(
+              /^Theme modes unavailable\..*Limited to 1 modes only.*$/,
+              "此文件仅支持一种主题模式，已保留原始颜色。"
+            )
         );
         return lines.concat(details.slice(0, 8)).join("\n");
       }
       onmessage = (e) => {
         const data = e.data?.pluginMessage;
-        if (e.source !== parent || !data) return;
+        // Figma Desktop can relay replies from the editor above the panel's immediate parent.
+        const fromEditor = e.source === window.top && e.origin === "https://www.figma.com";
+        if (!e.isTrusted || (e.source !== parent && !fromEditor)) return;
+        if (!working || data?.requestId !== requestId) return;
         if (data.type === "progress") {
           msg("完成 " + data.done + " / " + data.total + "，失败 " + data.failures);
           return;
         }
+        try {
+          showReply(data);
+        } catch (err) {
+          resetPreview();
+          output = null;
+          $("save").hidden = true;
+          const hint = data.type === "receipt" ? "已收到写入结果，请先核对画布，勿重复应用。" : "";
+          msg(hint + "无法显示或保存结果。" + err.message, true);
+        } finally {
+          lock(false);
+        }
+      };
+      function showReply(data) {
         if (data.type === "preview") {
           const p = data.preview;
           batch = p.batch;
@@ -275,7 +331,7 @@
               p.warnings.join("\n")
           );
         } else if (data.type === "error") {
-          if (!data.canRetry) batch = "";
+          if (!data.canRetry) resetPreview();
           msg(data.message, true);
         } else if (data.type === "clear") {
           msg("已取消，未修改设计。");
@@ -302,8 +358,7 @@
               : "已生成 " + (output.blob.size / 1024).toFixed(1) + " KiB，请点击保存。"
           );
         }
-        lock(false);
-      };
+      }
       $("save").onclick = () => {
         if (!output) return;
         const a = document.createElement("a");

@@ -8,19 +8,22 @@ import {
   type Snapshot,
   type Wire,
 } from "../src/figma/model.js";
+import { localTransform } from "./coordinates.js";
+import { storedKey } from "./document-data.js";
 const rgba = (c: RGB | RGBA, a?: number) => colorHex(c.r, c.g, c.b, a ?? ("a" in c ? c.a : 1));
 function fill(ps: readonly Paint[] | PluginAPI["mixed"]) {
   if (ps === figma.mixed) return;
   for (const p of ps) if (p.type === "SOLID" && p.visible !== false) return rgba(p.color, p.opacity);
 }
 export function common(node: SceneNode, parent?: string): Item {
+  const [[a, c, x], [b, d, y]] = localTransform(node);
   const n: Item = {
     id: node.id,
     name: node.name,
     kind: node.type,
     parent,
-    x: round(node.x),
-    y: round(node.y),
+    x: round(x),
+    y: round(y),
     width: round(node.width),
     height: round(node.height),
     source: node.getSharedPluginData("xd_mcp", "source") || undefined,
@@ -30,12 +33,11 @@ export function common(node: SceneNode, parent?: string): Item {
   const flags = ["symbol", "state", "role", "fallback", "ref"] as const;
   for (const k of flags) {
     const val = node.getSharedPluginData("xd_mcp", k);
+    // Figma instances may inherit the master's shared metadata.
+    if (node.type === "INSTANCE" && k === "role" && val === "definition") continue;
     if (val) n[k] = val;
   }
-  if ("relativeTransform" in node) {
-    const [[a, c], [b, d]] = node.relativeTransform;
-    if (a !== 1 || b || c || d !== 1) n.matrix = [a, b, c, d];
-  }
+  if (a !== 1 || b || c || d !== 1) n.matrix = [a, b, c, d];
   if ("opacity" in node) n.opacity = node.opacity;
   if ("blendMode" in node) n.blend = node.blendMode;
   if ("isMask" in node && node.isMask) n.mask = true;
@@ -159,7 +161,7 @@ export async function itemOf(node: SceneNode, parent?: string) {
 }
 export function localKey(supplied?: string) {
   if (supplied && !/^[A-Za-z0-9_-]{3,160}$/.test(supplied)) throw Error("Invalid file key.");
-  return supplied || figma.root.getPluginData("xdLocalKey") || "offline-" + figma.currentPage.id.replace(/:/g, "-");
+  return supplied || storedKey() || "offline-" + figma.currentPage.id.replace(/:/g, "-");
 }
 function interactions(node: SceneNode) {
   const result: Wire[] = [];

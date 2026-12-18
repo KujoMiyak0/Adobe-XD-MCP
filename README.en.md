@@ -8,6 +8,8 @@ Turn artboards from a local `.xd` file into Figma frames with editable text, sha
 
 [Download the full package](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/Adobe-XD-MCP-v0.1.1.zip) · [Get the Figma plugin and sample](https://github.com/KujoMiyak0/Adobe-XD-MCP/releases/download/v0.1.1/XD-to-Figma-Plugin-v0.1.1.zip) · [Changelog](CHANGELOG.md)
 
+**Fixed a freeze at “正在处理” (Processing) in Figma.** If you installed the earlier v0.1.1 build, close the plugin, replace both `code.js` and `ui.html` in its existing folder, keep your configured `manifest.json` and reopen the plugin.
+
 1. After configuring the MCP server, inspect artboards with `xd_figma_inspect` and create a JSON package with `xd_figma_package`. XD can stay closed when reading a saved file.
 2. In the Figma desktop app, import `figma-plugin/manifest.json`, open a blank design file and run the plugin.
 3. Choose **导入与更新** (Import and update), select the JSON package, preview it and click **确认应用** (Apply). Check fonts, masks and prototype playback, then save the receipt.
@@ -26,9 +28,17 @@ Turn artboards from a local `.xd` file into Figma frames with editable text, sha
 |---|---|
 | Operating system | Windows only |
 | Adobe XD | **57.0.12.14** for previous bridge and native API checks |
+| Figma desktop | **126.13.5** for import, receipts, snapshots and prototype playback |
 | Node.js | **24.20.0** for the v0.1.1 build and automated tests |
 
-**Tested on Windows only.** All 105 automated tests passed for v0.1.1. Conversion checks used a real local XD file, offline plugin code and simulated APIs. End-to-end testing in the actual XD and Figma editors is still pending. Earlier tests in XD 57.0.12.14 covered bridge connectivity, representative native calls and editable screens. All 145 core methods passed callability checks.
+**All 125 automated tests passed.** We imported two synthetic samples in Figma for Windows and checked the exported snapshots and receipts with the MCP server.
+
+| Sample | Artboards | Source objects matched | Prototype links applied |
+|---|---:|---:|---:|
+| Local `.xd` converted with the MCP server | 2 | 18/18 | 2/2 |
+| Bundled `demo-package.json` | 3 | 47/47 | 14/14 |
+
+Playback checks covered navigation, back, drag, and opening and closing overlays. The demo file allowed one variable mode, so the plugin kept the original colors. Two overlays used the default centered position. Drag navigation used a 300 ms Smart Animate transition. Review the receipt for these adjustments. This run did not test writing back to the XD editor. Earlier checks covered the callability of all 145 core XD methods.
 
 The XD plugin declares 21.0 as its minimum loading version. Compatibility with other XD versions and operating systems remains unverified.
 

@@ -110,6 +110,7 @@ test("I05 I06 I09 I10 I11 I12 applies only approved fields, detects concurrent w
   node(a, "dark-row1").text = "Second";
   node(a, "light-bg").fill = "#FF00DD";
   const n = (id) => app.byId.get(imported.mapping[id]);
+  const frameX = n("light-row0").x;
   n("light-row0").x += 7;
   const current = await capture(),
     plan = sync(a, current, base, {}, other);
@@ -129,7 +130,8 @@ test("I05 I06 I09 I10 I11 I12 applies only approved fields, detects concurrent w
   const updated = await app.run(pkg, "DemoKey");
   assert.equal(updated.verified.length, 3);
   assert.equal(n("light-row0").characters, "Approved");
-  assert.equal(n("light-row0").x, node(other, "light-row0").x + 7);
+  assert.equal(n("light-row0").x, frameX + 7);
+  assert.equal(node(await capture(), "light-row0").x, node(other, "light-row0").x + 7);
   assert.equal(n("light-toggle").type, "INSTANCE");
   const played = await app.run(pkg, "DemoKey");
   assert.equal(played.unchanged, 3);
@@ -182,4 +184,22 @@ test("I04 I05 I10 descendants of changed component definitions flag dependent in
   b.version = "newer";
   assert.notEqual(plan().batch, first.batch);
   assert.ok(indexDoc(b).by.has(first.changes[0].target));
+});
+
+test("position patches on group children translate to the frame and can be replayed or reversed", async () => {
+  const base = fixture(), app = sandbox();
+  const r = await app.run((await buildPackage(base)).package, "DemoKey");
+  const snapshot = (await app.send({ type: "capture", scope: "page" })).result;
+  const source = structuredClone(base);
+  node(source, "grid-item2").x = 96;
+  const plan = sync(source, snapshot, base, {}, snapshot);
+  const update = updatePackage(plan, source, snapshot);
+  const undo = updatePackage(plan, source, snapshot, true);
+  const target = app.byId.get(r.mapping["grid-item2"]);
+  assert.equal(target.x, 120);
+  assert.equal((await app.run(update, "DemoKey")).verified.length, 1);
+  assert.deepEqual([target.x, target.y], [116, 80]);
+  assert.equal((await app.run(update, "DemoKey")).unchanged, 1);
+  assert.equal((await app.run(undo, "DemoKey")).verified.length, 1);
+  assert.deepEqual([target.x, target.y], [120, 80]);
 });

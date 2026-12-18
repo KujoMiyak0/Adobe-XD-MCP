@@ -4,6 +4,7 @@ import { styleSystem, wireUp } from "./behaviors.js";
 import { applyPatch } from "./patch.js";
 import { localKey } from "./snapshot.js";
 import { makeSamples } from "./samples.js";
+import { ensureLocalKey, readCheckpoint, writeCheckpoint } from "./document-data.js";
 
 type BridgeHost = { post: (data: unknown) => void };
 export function inspectPackage(pkg: Package) {
@@ -112,7 +113,7 @@ export async function runImport(pkg: Package, host: BridgeHost, key?: string) {
   if (s.recovery) {
     const rec = s.recovery;
     if (localKey(key) !== rec.fileKey) throw Error("Retry needs the original Figma document.");
-    const checkpoint = figma.root.getPluginData("xdBatch" + rec.batch);
+    const checkpoint = readCheckpoint(rec.batch);
     if (!checkpoint || JSON.parse(checkpoint).state !== "partial")
       throw Error("Missing original partial checkpoint.");
     for (const [id, ref] of Object.entries({ ...rec.roots, ...rec.references })) {
@@ -136,9 +137,8 @@ export async function runImport(pkg: Package, host: BridgeHost, key?: string) {
   if (s.placement === "selection" && (selection.length !== 1 || !target || !asContainer(target)))
     throw Error("Select exactly one editable frame or component as the import container.");
   await draw.preload(doc.nodes);
-  const batch = "xdBatch" + pkg.batch;
   // Never use an arbitrary path, URL or JS from the package. Checkpoints refer only to plugin-owned roots.
-  const previous = figma.root.getPluginData(batch);
+  const previous = readCheckpoint(pkg.batch);
   if (previous) {
     const prev = JSON.parse(previous) as { page: string; state: string; roots: string[] };
     const pg = await figma.getNodeByIdAsync(prev.page);
@@ -162,16 +162,12 @@ export async function runImport(pkg: Package, host: BridgeHost, key?: string) {
     main.name = "XD · " + doc.name + " · " + pkg.batch.slice(0, 8);
     await figma.setCurrentPageAsync(main);
   }
-  if (!figma.root.getPluginData("xdLocalKey"))
-    figma.root.setPluginData(
-      "xdLocalKey",
-      key || "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9)
-    );
+  ensureLocalKey(key);
   const rootIds: string[] = [];
   function checkpoint(state: string) {
     const stamp = JSON.stringify({ page: main.id, state, roots: rootIds });
     if (stamp.length > 85000) throw Error("Too many roots for a single checkpoint. Import smaller batches.");
-    figma.root.setPluginData(batch, stamp);
+    writeCheckpoint(pkg.batch, stamp);
   }
   checkpoint("started");
   const pages = new Map<string, PageNode>(),
@@ -324,7 +320,17 @@ export async function runImport(pkg: Package, host: BridgeHost, key?: string) {
       if (node.type === "INSTANCE") {
         if (n.overrides)
           try {
-            node.setProperties(n.overrides);
+            // Figma appends a unique #id to non-variant properties. Never guess between duplicate names.
+            const keys = Object.keys(node.componentProperties);
+            const resolved: [string, string | boolean][] = [];
+            for (const [name, value] of Object.entries(n.overrides)) {
+              const candidates = keys.includes(name)
+                ? [name]
+                : keys.filter((k) => k.replace(/#[0-9:]+$/, "") === name.replace(/#[0-9:]+$/, ""));
+              if (candidates.length === 1) resolved.push([candidates[0], value]);
+              else warnings.push("Override " + n.id + " · No unique component property for " + name);
+            }
+            if (resolved.length) node.setProperties(Object.fromEntries(resolved));
           } catch (e) {
             warnings.push("Override " + n.id + " · " + coded(e));
           }

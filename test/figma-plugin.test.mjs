@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { fixture, folder, imageBytes, linked } from "../scripts/figma-fixture.mjs";
 import { sandbox } from "../scripts/figma-sandbox.mjs";
 import { buildPackage } from "../dist/figma/package.js";
@@ -257,7 +259,7 @@ test("E02 E03 E04 E05 E06 E07 creates masters, nested instances, text overrides,
   assert.equal(n("def-on").name, "State=on");
   assert.equal(n("light-toggle").type, "INSTANCE");
   assert.equal(n("light-child").characters, "Custom");
-  assert.equal(n("light-toggle").componentProperties.Title.value, "Open");
+  assert.equal(n("light-toggle").componentProperties[r.properties["label-off"]].value, "Open");
   assert.equal(n("label-off").characters, "off");
   assert.equal(n("label-off").componentPropertyReferences.characters, r.properties["label-off"]);
   assert.equal(n("label-on").componentPropertyReferences.visible, r.properties["label-on"]);
@@ -305,9 +307,10 @@ test("E09 E10 E11 E12 E15 G07 applies two modes with semantic aliases, style reu
   assert.equal(other.r.style.colors, 0);
   assert.ok(other.r.warnings.some((t) => t.includes("Theme modes unavailable")));
   assert.equal(other.n("light").fills[0].type, "SOLID");
+  assert.ok(!other.app.collections.some((c) => c.name.includes("Themes")));
 });
 test("F02 F03 F04 F05 F06 F07 F08 F09 F10 preserves destinations, timing, gesture semantics and flow starts in reaction requests", async () => {
-  const { app, r, n } = await run();
+  const { app, r, n } = await run({}, fixture(), { overlayPositionType: "MANUAL" });
   const reaction = (id) => n(id).reactions[0],
     act = (id) => reaction(id).actions[0];
   assert.equal(r.links.applied, 14);
@@ -469,4 +472,160 @@ test("C04 split surrogate pairs and combining marks retain valid text and are se
   assert.equal(r.warnings.filter((v) => v.includes("grapheme boundary")).length, 2);
   assert.equal(n("left").characters, "😀e\u0301");
   assert.equal(n("left").ranges.length, 0);
+});
+
+test("a local manifest without an ID supports import, duplicate detection and snapshots across pages", async () => {
+  const app = sandbox({ noId: true });
+  const pkg = (await buildPackage(fixture())).package;
+  const initial = app.figma.currentPage;
+  const r = await app.run(pkg);
+  assert.equal(r.failures.length, 0);
+  assert.equal(r.completed.length, 3);
+  assert.match(r.fileKey, /^local-/);
+  await app.figma.setCurrentPageAsync(initial);
+  const snapshot = await app.send({ type: "capture", scope: "file" });
+  assert.equal(snapshot.result.id, r.fileKey);
+  assert.equal((await app.run(pkg)).status, "already-imported");
+  assert.equal(app.figma.root.children.length, 2);
+});
+
+test("only an identified plugin persists an explicitly entered file key, and only privately", async () => {
+  const pkg = (await buildPackage(fixture())).package;
+  for (const noId of [true, false]) {
+    const app = sandbox({ noId });
+    const receipt = await app.run(pkg, "UserProvidedKey");
+    assert.equal(receipt.fileKey, "UserProvidedKey");
+    assert.ok(!JSON.stringify(app.figma.root.shared).includes("UserProvidedKey"));
+    const snapshot = (await app.send({ type: "capture", scope: "file" })).result;
+    if (noId) assert.match(snapshot.id, /^local-/);
+    else assert.equal(snapshot.id, "UserProvidedKey");
+  }
+});
+
+test("batch recovery without an ID checks prior partial imports and skips completed boards", async () => {
+  const broken = fixture();
+  delete indexDoc(broken).by.get("light-icon").path;
+  const app = sandbox({ noId: true });
+  const partial = await app.run((await buildPackage(broken)).package);
+  assert.equal(partial.status, "partial");
+  const retry = (await buildPackage(fixture(), {}, {}, undefined, partial)).package;
+  const resumed = await app.run(retry);
+  assert.deepEqual(resumed.completed, ["light"]);
+  assert.equal(resumed.failures.length, 0);
+  assert.equal(resumed.fileKey, partial.fileKey);
+});
+
+test("a Figma instance inheriting its master's shared data is never exported as a definition", async () => {
+  const { app, n } = await run();
+  const instance = n("light-toggle");
+  const master = await instance.getMainComponentAsync();
+  assert.equal(master.getSharedPluginData("xd_mcp", "role"), "definition");
+  instance.setSharedPluginData("xd_mcp", "role", "definition");
+  const { result } = await app.send({ type: "capture", scope: "page" });
+  const item = result.nodes.find((node) => node.id === instance.id);
+  assert.equal(item.kind, "INSTANCE");
+  assert.equal(item.main, master.id);
+  assert.equal(item.role, undefined);
+  assert.equal(result.nodes.find((node) => node.id === master.id).role, "definition");
+});
+
+test("desktop overlays keep the link on centered frames and drag keeps its trigger on constrained hosts", async () => {
+  const { r, n } = await run({}, fixture(), { dragNeedsTransition: true });
+  assert.equal(r.links.failed, 0);
+  assert.equal(r.links.applied, 14);
+  const overlay = n("light-button").reactions[0].actions[0];
+  assert.equal(overlay.navigation, "OVERLAY");
+  assert.equal(overlay.destinationId, n("sheet").id);
+  assert.equal(overlay.overlayRelativePosition, undefined);
+  assert.ok(r.warnings.some((v) => v.includes("12, 16") && v.includes("overlay")));
+  const drag = n("sheet-header").reactions[0];
+  assert.equal(drag.trigger.type, "ON_DRAG");
+  assert.equal(drag.actions[0].destinationId, n("dark").id);
+  assert.equal(drag.actions[0].transition.type, "SMART_ANIMATE");
+  assert.ok(r.warnings.some((v) => v.includes("ON_DRAG") && v.includes("SMART_ANIMATE")));
+  const normal = await run();
+  assert.equal(normal.n("sheet-header").reactions[0].actions[0].transition, null);
+});
+
+test("desktop component sheets read variant properties on the set and preserve unknown-property warnings", async () => {
+  const { r, n, app } = await run({ settings: { overview: true } });
+  assert.equal(n("light-child").characters, "Custom");
+  assert.ok(r.warnings.some((w) => w.includes("Override light-toggle") && w.includes("Title")));
+  assert.ok(!r.warnings.some((w) => w.includes("Component sheet")));
+  const sheet = app.byId.get(r.samples.page);
+  assert.ok(sheet.children.some((q) => q.type === "TEXT" && q.characters.includes("def-off")));
+  assert.ok(sheet.children.some((q) => q.type === "TEXT" && q.characters.includes("def-on")));
+});
+
+test("the packaged demo imports without unresolved properties, missing links or empty theme collections", async (t) => {
+  const file = await folder(t);
+  execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/figma-demo.mjs", import.meta.url)), file("demo")], {
+    windowsHide: true,
+  });
+  const pkg = JSON.parse(await fs.readFile(file("demo/demo-package.json"), "utf8"));
+  assert.deepEqual(pkg.document.wires.filter((w) => w.trigger === "AFTER_TIMEOUT").map((w) => w.delay), [10, 10]);
+  assert.equal(pkg.document.nodes.find((n) => n.id === "left").text, "Back");
+  const get = (id) => pkg.document.nodes.find((n) => n.id === id);
+  const hover = get(pkg.document.wires.find((w) => w.trigger === "ON_HOVER").source);
+  for (const wire of pkg.document.wires.filter((w) => w.action === "OVERLAY")) {
+    const button = get(wire.source), sheet = get(wire.to), board = get(button.parent);
+    const centerY = ((board.viewport ?? board.height) - sheet.height) / 2;
+    for (const top of [centerY, wire.position.y]) {
+      const y = top + hover.y;
+      assert.ok(button.y + button.height <= y || button.y >= y + hover.height, "hover would dismiss the overlay on open");
+    }
+    assert.ok(hover.y + hover.height <= sheet.height);
+  }
+  const app = sandbox({ noId: true, singleMode: true, dragNeedsTransition: true });
+  const r = await app.run(pkg);
+  assert.equal(r.completed.length, 3);
+  assert.equal(Object.keys(r.mapping).length, 47);
+  assert.equal(r.links.applied, 14);
+  assert.equal(r.links.failed, 0);
+  assert.deepEqual(r.links.skipped, []);
+  assert.deepEqual(r.failures, []);
+  assert.ok(!r.warnings.some((w) => /^(Override |Component sheet )/.test(w)));
+  assert.ok(!r.warnings.some((w) => w.includes("conflicting colors")));
+  assert.ok(r.properties["label-off"]);
+  assert.equal(app.byId.get(r.mapping["light-toggle"]).componentProperties[r.properties["label-off"]].value, "Custom");
+  assert.ok(!app.collections.some((c) => c.name.includes("Themes")));
+  assert.equal((await app.run(pkg)).status, "already-imported");
+});
+
+test("desktop group coordinates stay local in snapshots, QA copies and checks without hiding real overflow", async () => {
+  const d = fixture();
+  d.nodes.push({ id: "past-edge", name: "Overflow", kind: "RECTANGLE", parent: "sheet", x: 378, y: 20, width: 8, height: 6 });
+  const { r, app, n } = await run({ autoLayout: true, settings: { review: true, compareLayout: true } }, d);
+  const pair = (v) => [v.x, v.y];
+  assert.deepEqual(pair(n("grid-item2")), [120, 80]);
+  const snap = (await app.send({ type: "capture", scope: "page" })).result;
+  const item = (id) => snap.nodes.find((v) => v.id === r.mapping[id]);
+  assert.deepEqual(pair(item("sheet-grid")), [20, 80]);
+  assert.deepEqual(pair(item("grid-item1")), [0, 0]);
+  assert.deepEqual(pair(item("grid-item2")), [100, 0]);
+  const sources = r.samples.issues.filter((q) => q.kind === "bounds")
+    .map((q) => app.byId.get(q.layer).getSharedPluginData("xd_mcp", "source"));
+  assert.deepEqual(sources, ["past-edge"]);
+  const qa = app.byId.get(r.samples.page);
+  const copies = qa.findAll((q) => q.getSharedPluginData("xd_mcp", "source") === "grid-item2");
+  assert.deepEqual(copies.map(pair), [[120, 80], [120, 80]]);
+});
+
+test("fixed distributed headers keep the source origin and width when auto layout shrinks to content", async () => {
+  const { n } = await run({ autoLayout: true }, fixture(), { shrinkOnDistribute: true });
+  const header = n("sheet-header");
+  assert.equal(header.primaryAxisAlignItems, "SPACE_BETWEEN");
+  assert.deepEqual([header.x, header.y, header.width, header.height], [20, 15, 340, 25]);
+  assert.equal(n("light-button").primaryAxisSizingMode, "AUTO");
+});
+
+test("rotated groups export the child's transform in the direct parent's coordinates", async () => {
+  const { app, n } = await run();
+  const group = n("sheet-grid"), child = n("grid-item2");
+  group.relativeTransform = [[0, -1, 150], [1, 0, 80]];
+  child.relativeTransform = [[0, -1, 140], [1, 0, 180]];
+  const snap = (await app.send({ type: "capture", scope: "page" })).result;
+  const exported = snap.nodes.find((q) => q.id === child.id);
+  assert.deepEqual([exported.x, exported.y], [100, 10]);
+  assert.equal(exported.matrix, undefined);
 });
